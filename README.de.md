@@ -15,6 +15,16 @@ Gmlets („Gamelets“) sind winzige Open-Source-Browserspiele für Ladebildschi
 
 ## Schnellstart
 
+Am schnellsten geht es mit einer Zeile über das CDN jsDelivr, ganz ohne Download:
+
+```html
+<div id="gmlet" style="width:400px;height:300px"></div>
+<script src="https://cdn.jsdelivr.net/gh/monsterminister/gmlets@main/games/snake/snake.js"></script>
+<script>Gmlet.snake(document.getElementById('gmlet'), { lang: 'de' });</script>
+```
+
+Dabei wird die Datei von einem externen Server geladen. Wenn es ganz ohne externe Requests gehen soll (z. B. wegen DSGVO), nimm eine eigene Kopie:
+
 ```html
 <div id="gmlet" style="width:400px;height:300px"></div>
 <script src="snake.js"></script>
@@ -42,6 +52,12 @@ python3 -m http.server 8080
 ```
 
 Dann <http://localhost:8080> öffnen.
+
+Jedes Spiel hat außerdem eine eigene Seite (z. B. [games/snake/](https://monsterminister.github.io/gmlets/games/snake/)) mit dem Code zum Einbinden. Diese Seiten, die Spieleliste auf der Spielwiese und die `sitemap.xml` werden aus `games/games.json` erzeugt:
+
+```bash
+python3 tools/build_pages.py
+```
 
 ## Kategorien
 

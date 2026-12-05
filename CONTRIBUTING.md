@@ -84,4 +84,4 @@ Add your game to `games/games.json`:
 }
 ```
 
-The `id` must match the function name (`Gmlet.mygame`). Tags are keys from the `tags` list at the top of `games.json`; add a new one there if you need it. Test the game in the playground in all sizes, in both languages and in "As loading screen" mode, then open a pull request.
+The `id` must match the function name (`Gmlet.mygame`). Tags are keys from the `tags` list at the top of `games.json`; add a new one there if you need it. Then run `python3 tools/build_pages.py` to generate the game's own page and update the sitemap. Test the game in the playground in all sizes, in both languages and in "As loading screen" mode, then open a pull request.

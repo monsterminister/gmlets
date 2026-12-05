@@ -3,9 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gmlets – Tiny games for waiting times</title>
-  <meta name="description" content="Open source mini games to copy and embed: for loading screens, waiting times and installations.">
-  <link rel="stylesheet" href="assets/app.css?v=5">
+  <title>Gmlets: tiny embeddable JavaScript games for loading screens</title>
+  <meta name="description" content="Free open source mini games for loading screens, waiting times and 404 pages. Embed them with one line of code: no dependencies, no build step, MIT licensed.">
+  <link rel="canonical" href="https://monsterminister.github.io/gmlets/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gmlets">
+  <meta property="og:title" content="Gmlets: tiny games for waiting times">
+  <meta property="og:description" content="Free open source mini games for loading screens and waiting times. Embed them with one line of code.">
+  <meta property="og:url" content="https://monsterminister.github.io/gmlets/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="assets/app.css?v=6">
   <script>
     document.documentElement.dataset.theme = localStorage.gmletsTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.lang = localStorage.gmletsLang || 'en';
@@ -39,7 +46,7 @@
           <p id="g-desc"></p>
           <p class="controls"><span data-i18n="controls">Controls:</span> <span id="g-controls"></span></p>
         </div>
-        <span id="g-cat" class="badge"></span>
+        <div class="head-side"><span id="g-cat" class="badge"></span><a id="g-page" data-i18n="gamePage">Game page ↗</a></div>
       </div>
 
       <div class="toolbar">
@@ -61,7 +68,8 @@
       <div class="code-box">
         <div class="code-head">
           <div class="tabs" id="tabs" role="tablist">
-            <button data-tab="inline" class="on" data-i18n="tabInline">Inline</button>
+            <button data-tab="cdn" class="on" data-i18n="tabCdn">One line (CDN)</button>
+            <button data-tab="inline" data-i18n="tabInline">Inline</button>
             <button data-tab="file" data-i18n="tabFile">As a file</button>
             <button data-tab="loader" data-i18n="tabLoader">Loading screen</button>
             <button data-tab="api" data-i18n="tabApi">API</button>
@@ -80,10 +88,26 @@
     </section>
   </main>
 
+  <nav class="all-games" aria-label="All games">
+    <!-- games:start -->
+      <a href="games/quicktap/">Quick Tap</a>
+      <a href="games/whack/">Whack-a-Block</a>
+      <a href="games/echo/">Echo Blocks</a>
+      <a href="games/snake/">Snake</a>
+      <a href="games/paddle/">Paddle Duel</a>
+      <a href="games/blockrush/">Block Rush</a>
+      <a href="games/stacker/">Slab Stacker</a>
+      <a href="games/bricks/">Brick Bash</a>
+      <a href="games/glider/">Gap Glider</a>
+      <a href="games/runner/">Hopper</a>
+      <a href="games/cubehop/">Cube Hop</a>
+    <!-- games:end -->
+  </nav>
+
   <footer class="foot" data-i18n-html="footer">
     Gmlets is <a href="https://github.com/monsterminister/gmlets">open source on GitHub</a> (MIT), made by <a href="https://github.com/monsterminister">monsterminister</a>. All games run locally in your browser, without tracking.
   </footer>
 
-  <script src="assets/app.js?v=5"></script>
+  <script src="assets/app.js?v=6"></script>
 </body>
 </html>

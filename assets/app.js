@@ -1,7 +1,8 @@
 // Gmlets playground · MIT License · https://github.com/monsterminister/gmlets
 const $ = s => document.querySelector(s);
 const PROFILE = 'https://github.com/monsterminister', REPO = PROFILE + '/gmlets';
-const ui = { data: null, meta: null, game: null, src: {}, tab: 'inline', size: 'tile', mode: 'normal', timer: 0 };
+const CDN = 'https://cdn.jsdelivr.net/gh/monsterminister/gmlets@main/'; // jsDelivr serves files straight from the GitHub repo
+const ui = { data: null, meta: null, game: null, src: {}, tab: 'cdn', size: 'tile', mode: 'normal', timer: 0 };
 
 // --- Translations ----------------------------------------------------------
 const I18N = {
@@ -13,11 +14,13 @@ const I18N = {
     controls: 'Controls:',
     sizeTile: 'Tile', sizePhone: 'Phone', sizeWide: 'Wide', sizeFull: 'Full',
     modeNormal: 'Normal', modeLoader: 'As loading screen', restart: '↻ Restart',
-    tabInline: 'Inline', tabFile: 'As a file', tabLoader: 'Loading screen', tabApi: 'API', tabSource: 'Source',
+    tabCdn: 'One line (CDN)', tabInline: 'Inline', tabFile: 'As a file', tabLoader: 'Loading screen', tabApi: 'API', tabSource: 'Source',
+    gamePage: 'Game page ↗',
     copy: 'Copy', copied: 'Copied ✓', dlJs: '⬇ .js file', dlHtml: '⬇ Demo HTML',
     footer: `Gmlets is <a href="${REPO}">open source on GitHub</a> (MIT), made by <a href="${PROFILE}">monsterminister</a>. All games run locally in your browser, without tracking.`,
     empty: 'Nothing here yet. Your game?',
     lines: 'lines',
+    infoCdn: 'One line, nothing to download: the game is loaded from jsDelivr, a free open source CDN. This sends a request to an external server; for strict privacy (GDPR) use Inline or As a file.',
     infoInline: 'Everything in one block: paste it into your HTML page, done.',
     infoFile: 'Download the .js file, put it next to your page and include it with src.',
     infoLoader: 'Example: show the game while something is loading and remove it with destroy() afterwards.',
@@ -58,11 +61,13 @@ game.destroy(); // remove everything: canvas, events, timers
     controls: 'Steuerung:',
     sizeTile: 'Kachel', sizePhone: 'Handy', sizeWide: 'Breit', sizeFull: 'Voll',
     modeNormal: 'Normal', modeLoader: 'Als Ladebildschirm', restart: '↻ Neu laden',
-    tabInline: 'Inline', tabFile: 'Als Datei', tabLoader: 'Ladebildschirm', tabApi: 'API', tabSource: 'Quellcode',
+    tabCdn: 'Eine Zeile (CDN)', tabInline: 'Inline', tabFile: 'Als Datei', tabLoader: 'Ladebildschirm', tabApi: 'API', tabSource: 'Quellcode',
+    gamePage: 'Spieleseite ↗',
     copy: 'Kopieren', copied: 'Kopiert ✓', dlJs: '⬇ .js-Datei', dlHtml: '⬇ Demo-HTML',
     footer: `Gmlets ist <a href="${REPO}">Open Source auf GitHub</a> (MIT), gemacht von <a href="${PROFILE}">monsterminister</a>. Alle Spiele laufen lokal im Browser, ohne Tracking.`,
     empty: 'Noch leer. Dein Spiel?',
     lines: 'Zeilen',
+    infoCdn: 'Eine Zeile, nichts herunterladen: Das Spiel kommt von jsDelivr, einem kostenlosen Open-Source-CDN. Dabei geht eine Anfrage an einen externen Server; wenn es DSGVO-streng sein soll, nimm Inline oder Als Datei.',
     infoInline: 'Alles in einem Block: einfach in deine HTML-Seite einfügen, fertig.',
     infoFile: 'Lade die .js-Datei herunter, leg sie neben deine Seite und binde sie mit src ein.',
     infoLoader: 'Beispiel: Spiel während eines Ladevorgangs zeigen und danach mit destroy() entfernen.',
@@ -153,6 +158,7 @@ function renderHead() {
   $('#g-controls').textContent = L(meta.controls);
   $('#g-cat').textContent = L(cat.name);
   $('#g-cat').className = 'badge ' + cat.id;
+  $('#g-page').href = `games/${meta.id}/`;
   document.title = `${L(meta.name)} – Gmlets`;
 }
 
@@ -226,6 +232,7 @@ function snippets() {
   const opts = lang() == 'de' ? ", { lang: 'de' }" : '';
   const call = `Gmlet.${id}(document.getElementById('gmlet')${opts})`;
   return {
+    cdn: `${div}\n<script src="${CDN}${file}"></script>\n<script>${call};</script>`,
     inline: `${div}\n<script>\n${src}\n${call};\n</script>`,
     file: `${div}\n<script src="${fileName}"></script>\n<script>\n  ${call};\n</script>`,
     loader: `<div id="waiting" style="position:fixed;inset:0;display:grid;place-items:center;background:#fff">
@@ -249,7 +256,7 @@ function snippets() {
   };
 }
 
-const TAB_INFO = { inline: 'infoInline', file: 'infoFile', loader: 'infoLoader', api: 'infoApi', source: 'infoSource' };
+const TAB_INFO = { cdn: 'infoCdn', inline: 'infoInline', file: 'infoFile', loader: 'infoLoader', api: 'infoApi', source: 'infoSource' };
 function renderCode() {
   $('#code').textContent = snippets()[ui.tab];
   $('#tab-info').textContent = t(TAB_INFO[ui.tab]);
