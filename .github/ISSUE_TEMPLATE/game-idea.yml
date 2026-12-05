@@ -1,0 +1,31 @@
+name: 💡 Game idea
+description: Suggest a new Gmlet for the collection
+title: "Game idea: "
+labels: ["game idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your idea! Gmlets are curated, so please describe the idea in words. Code is not needed.
+        Please suggest your own idea, not a copy of an existing game with its name, characters or graphics.
+  - type: textarea
+    id: idea
+    attributes:
+      label: How does the game work?
+      description: What do you do, how do you score, how do you lose?
+    validations:
+      required: true
+  - type: input
+    id: controls
+    attributes:
+      label: Controls
+      placeholder: e.g. one button, arrow keys, mouse, swipe
+  - type: dropdown
+    id: size
+    attributes:
+      label: How big do you imagine it?
+      options:
+        - Small Snippet (up to 50 lines)
+        - Medium Snippet (up to 120 lines)
+        - Large Snippet (up to 250 lines)
+        - No idea

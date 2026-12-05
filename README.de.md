@@ -90,9 +90,9 @@ Farben:
 
 Hat der Container keine Höhe, setzt das Spiel selbst ein passendes Seitenverhältnis.
 
-## Mitmachen
+## Ideen und Fehler
 
-Neue Spiele sind sehr willkommen, siehe [CONTRIBUTING.md](CONTRIBUTING.md) (auf Englisch).
+Die Spiele werden kuratiert, Pull Requests werden daher nicht übernommen. Spielideen und Fehlermeldungen sind als [Issue](https://github.com/monsterminister/gmlets/issues/new/choose) sehr willkommen, siehe [CONTRIBUTING.md](CONTRIBUTING.md) (auf Englisch). Dort stehen auch die Regeln und eine Vorlage, falls du eigene Gmlets für deine Projekte bauen willst.
 
 ## Lizenz
 

@@ -103,9 +103,9 @@ games/<id>/index.html the game's own page (generated)
 tools/build_pages.py  generates the game pages and sitemap.xml
 ```
 
-## Contributing
+## Ideas and bugs
 
-New games are very welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
+The games are curated, so pull requests are not merged. Game ideas and bug reports are very welcome as [issues](https://github.com/monsterminister/gmlets/issues/new/choose), see [CONTRIBUTING.md](CONTRIBUTING.md). The rules and a template for building your own Gmlets are in there too.
 
 ## License
 

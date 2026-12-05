@@ -1,6 +1,7 @@
 // Gmlets playground · MIT License · https://github.com/monsterminister/gmlets
 const $ = s => document.querySelector(s);
 const PROFILE = 'https://github.com/monsterminister', REPO = PROFILE + '/gmlets';
+const IDEA = REPO + '/issues/new?template=game-idea.yml';
 const CDN = 'https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/'; // jsDelivr serves files straight from the GitHub repo, @1 = latest 1.x release
 const ui = { data: null, meta: null, game: null, src: {}, tab: 'inline', size: 'tile', mode: 'normal', timer: 0 };
 
@@ -8,7 +9,7 @@ const ui = { data: null, meta: null, game: null, src: {}, tab: 'inline', size: '
 const I18N = {
   en: {
     tagline: 'Tiny games for waiting times. Copy, paste, play.',
-    contribute: 'Contribute a game',
+    contribute: 'Suggest a game',
     introTitle: 'No dependencies, no build step, no external requests.',
     intro: 'Every game has the same API and adapts to its container.',
     controls: 'Controls:',
@@ -18,7 +19,7 @@ const I18N = {
     gamePage: 'Game page ↗',
     copy: 'Copy', copied: 'Copied ✓', dlJs: '⬇ .js file', dlHtml: '⬇ Demo HTML',
     footer: `Gmlets is <a href="${REPO}">open source on GitHub</a> (MIT), made by <a href="${PROFILE}">monsterminister</a>. All games run locally in your browser, without tracking.`,
-    empty: 'Nothing here yet. Your game?',
+    empty: 'Nothing here yet. Suggest a game?',
     lines: 'lines',
     infoCdn: 'One line, nothing to download: the game is loaded from jsDelivr, a free open source CDN. This sends a request to an external server; for strict privacy (GDPR) use Inline or As a file.',
     infoInline: 'Everything in one block: paste it into your HTML page, done.',
@@ -55,7 +56,7 @@ game.destroy(); // remove everything: canvas, events, timers
   },
   de: {
     tagline: 'Mini-Spiele für Wartezeiten. Kopieren, einfügen, spielen.',
-    contribute: 'Spiel beitragen',
+    contribute: 'Spiel vorschlagen',
     introTitle: 'Ohne Abhängigkeiten, ohne Build, ohne externe Requests.',
     intro: 'Jedes Spiel hat dieselbe API und passt sich an seinen Container an.',
     controls: 'Steuerung:',
@@ -65,7 +66,7 @@ game.destroy(); // remove everything: canvas, events, timers
     gamePage: 'Spieleseite ↗',
     copy: 'Kopieren', copied: 'Kopiert ✓', dlJs: '⬇ .js-Datei', dlHtml: '⬇ Demo-HTML',
     footer: `Gmlets ist <a href="${REPO}">Open Source auf GitHub</a> (MIT), gemacht von <a href="${PROFILE}">monsterminister</a>. Alle Spiele laufen lokal im Browser, ohne Tracking.`,
-    empty: 'Noch leer. Dein Spiel?',
+    empty: 'Noch leer. Spiel vorschlagen?',
     lines: 'Zeilen',
     infoCdn: 'Eine Zeile, nichts herunterladen: Das Spiel kommt von jsDelivr, einem kostenlosen Open-Source-CDN. Dabei geht eine Anfrage an einen externen Server; wenn es DSGVO-streng sein soll, nimm Inline oder Als Datei.',
     infoInline: 'Alles in einem Block: einfach in deine HTML-Seite einfügen, fertig.',
@@ -141,7 +142,7 @@ function renderList() {
     const list = games.filter(g => g.category == cat.id);
     const items = list.length
       ? list.map(g => `<button class="game-btn" data-id="${g.id}"><b>${L(g.name)}</b><span>${g.tags.map(x => L(tags[x]) || x).join(' · ')}</span></button>`).join('')
-      : `<a class="empty" href="${REPO}/blob/main/CONTRIBUTING.md">${t('empty')}</a>`;
+      : `<a class="empty" href="${IDEA}">${t('empty')}</a>`;
     return `<section class="cat"><h3><span class="dot ${cat.id}"></span>${L(cat.name)}<small>${list.length}</small></h3>
       <p>${L(cat.description)}</p>${items}</section>`;
   }).join('');

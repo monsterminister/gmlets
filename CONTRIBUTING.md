@@ -1,8 +1,18 @@
-# Contributing a game
+# Contributing
 
-Thanks for helping out! So that every gmlet can be embedded the same way, there are a few simple rules.
+Thanks for your interest in Gmlets!
 
-## Rules for a Gmlet
+**The games in this collection are curated:** every Gmlet is written or carefully checked by the maintainer. That way every game is original, safe to embed and free of tracking or copied content. For the same reason, pull requests are not merged. Please open an issue instead, as described below.
+
+**How you can help:**
+
+- 💡 **Suggest a game:** [open a game idea](https://github.com/monsterminister/gmlets/issues/new?template=game-idea.yml). Describe how it works, and it may become the next Gmlet.
+- 🐞 **Report a bug:** [open a bug report](https://github.com/monsterminister/gmlets/issues/new?template=bug.yml) if a game misbehaves in your browser or on your device.
+- ⭐ **Spread the word:** star the repository or link to the [playground](https://monsterminister.github.io/gmlets/) from your project.
+
+You are of course free to build your own Gmlets for your own projects, based on the rules and the template below (MIT license).
+
+## How a Gmlet is built
 
 1. **One global name**: the game attaches itself as a function to `window.Gmlet`, e.g. `Gmlet.snake`. No other globals.
 2. **Container, not page**: the function receives an element and only draws inside it. It fills the element completely and reacts to size changes (`ResizeObserver`).
@@ -19,10 +29,10 @@ Thanks for helping out! So that every gmlet can be embedded the same way, there 
 13. **High scores** only in `localStorage`, under a unique key such as `gmletSnake`.
 14. **Code comments in English.**
 
-## Choosing a category
+## Categories
 
 - **Snippet**: everything in one file that works as a single `<script>` block. Use `"category": "snippet"`; the playground sorts it into Small (up to 50 lines), Medium (up to 120) or Large Snippet (up to 250) by counting the lines.
-- **Package** or **With assets**: several files in the folder `games/<id>/`. Describe in the pull request how to embed it.
+- **Package** or **With assets**: several files in the folder `games/<id>/`.
 
 ## Template
 
@@ -68,9 +78,9 @@ Gmlet.mygame = function (el, o = {}) {
 };
 ```
 
-## Registering the game
+## Adding a game to the collection (maintainer)
 
-Add your game to `games/games.json`:
+Add the game to `games/games.json`:
 
 ```json
 {
@@ -84,4 +94,4 @@ Add your game to `games/games.json`:
 }
 ```
 
-The `id` must match the function name (`Gmlet.mygame`). Tags are keys from the `tags` list at the top of `games.json`; add a new one there if you need it. Then run `python3 tools/build_pages.py` to generate the game's own page and update the sitemap. Test the game in the playground in all sizes, in both languages and in "As loading screen" mode, then open a pull request.
+The `id` must match the function name (`Gmlet.mygame`). Tags are keys from the `tags` list at the top of `games.json`; add a new one there if you need it. Then run `python3 tools/build_pages.py` to generate the game's own page and update the sitemap. Test the game in the playground in all sizes, in both languages and in "As loading screen" mode.
