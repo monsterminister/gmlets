@@ -25,8 +25,8 @@ const I18N = {
     infoInline: 'Everything in one block: paste it into your HTML page, done.',
     infoFile: 'Download the .js file, put it next to your page and include it with src.',
     infoLoader: 'Example: show the game while something is loading and remove it with destroy() afterwards.',
-    infoBored: `Ready to use: after 3 minutes on your page a floating "I'm bored" button appears. It opens the game and every 5 minutes reminds the player to get back to work, a little more insistently each time. For a random game from the whole collection, use the one-line CDN version instead: <script src="${CDN}extras/bored.js"></script><script>Gmlet.bored();</script>`,
-    boredHint: 'Imagine your website here. After 3 minutes a button appears; in this demo after 3 seconds, with a reminder every 20 seconds.',
+    infoBored: `Ready to use, for waits without a loading bar: a support page while visitors are stuck in the hotline queue, a booking that takes a while, or plain boredom. After 3 minutes on your page a floating "I'm bored" button appears and opens the game. After 5 minutes of playing, and every 5 minutes after that, a reminder suggests getting back to work, a little more insistently each time. Time spent on the page without playing doesn't count. For a random game from the whole collection, use the one-line CDN version instead: <script src="${CDN}extras/bored.js"></script><script>Gmlet.bored();</script>`,
+    boredHint: "Imagine your website here, e.g. a support page while you're waiting in the hotline queue. Sped up for this demo: the button appears after 3 seconds instead of 3 minutes, the reminder after 20 seconds of playing instead of 5 minutes.",
     infoApi: 'Every Gmlet has the same small API.',
     infoSource: 'The complete source code of the game.',
     installing: 'Installing …', simulated: 'Simulated loading, 20 seconds',
@@ -74,8 +74,8 @@ game.destroy(); // remove everything: canvas, events, timers
     infoInline: 'Alles in einem Block: einfach in deine HTML-Seite einfügen, fertig.',
     infoFile: 'Lade die .js-Datei herunter, leg sie neben deine Seite und binde sie mit src ein.',
     infoLoader: 'Beispiel: Spiel während eines Ladevorgangs zeigen und danach mit destroy() entfernen.',
-    infoBored: `Fix fertig: Nach 3 Minuten auf deiner Seite erscheint ein schwebender Button „Mir ist langweilig“. Er öffnet das Spiel und erinnert alle 5 Minuten daran, wieder an die Arbeit zu gehen, jedes Mal etwas eindringlicher. Für ein zufälliges Spiel aus der ganzen Sammlung nimm die Ein-Zeilen-Variante per CDN: <script src="${CDN}extras/bored.js"></script><script>Gmlet.bored();</script>`,
-    boredHint: 'Stell dir hier deine Webseite vor. Nach 3 Minuten erscheint ein Button, in dieser Demo schon nach 3 Sekunden, mit einer Erinnerung alle 20 Sekunden.',
+    infoBored: `Fix fertig für Wartezeiten ohne Ladebalken: eine Supportseite, während man in der Warteschleife der Hotline hängt, eine Buchung, die dauert, oder einfach Langeweile. Nach 3 Minuten auf deiner Seite erscheint ein schwebender Button „Mir ist langweilig“ und öffnet das Spiel. Nach 5 Minuten Spielzeit, und danach alle 5 Minuten, kommt eine Erinnerung, wieder an die Arbeit zu gehen, jedes Mal etwas eindringlicher. Zeit auf der Seite ohne Spielen zählt nicht. Für ein zufälliges Spiel aus der ganzen Sammlung nimm die Ein-Zeilen-Variante per CDN: <script src="${CDN}extras/bored.js"></script><script>Gmlet.bored();</script>`,
+    boredHint: 'Stell dir hier deine Webseite vor, z. B. eine Supportseite, während du in der Warteschleife der Hotline hängst. In dieser Demo geht alles schneller: Der Button erscheint nach 3 Sekunden statt nach 3 Minuten, die Erinnerung nach 20 Sekunden Spielzeit statt nach 5 Minuten.',
     infoApi: 'Jedes Gmlet hat dieselbe kleine API.',
     infoSource: 'Der komplette Quellcode des Spiels.',
     installing: 'Installation läuft …', simulated: 'Simulierter Ladevorgang, 20 Sekunden',
@@ -262,7 +262,7 @@ function snippets() {
     document.getElementById('waiting').remove();
   });
 </script>`,
-    bored: `<script>\n${ui.src.bored.trim()}\n\n${src}\n\n// seconds on the page until the button appears, seconds of playing between reminders\nGmlet.bored({ after: 180, remind: 300${lang() == 'de' ? ", lang: 'de'" : ''} });\n</script>`,
+    bored: `<script>\n${ui.src.bored.trim()}\n\n${src}\n\n// seconds on the page until the button appears, seconds of playing between reminders,\n// mood: 'work' (\"back to work\") or 'wait' (support page, hotline queue)\nGmlet.bored({ after: 180, remind: 300, mood: 'work'${lang() == 'de' ? ", lang: 'de'" : ''} });\n</script>`,
     api: t('api')(id),
     source: src
   };

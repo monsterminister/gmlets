@@ -2,20 +2,31 @@
 window.Gmlet = window.Gmlet || {};
 Gmlet.bored = (base => function (o = {}) {
   // After `after` seconds on the page (only while the tab is visible) a floating button appears.
-  // It opens a random Gmlet; every `remind` seconds of playing, a reminder asks to get back to work.
+  // It opens a random Gmlet; every `remind` seconds of playing, a reminder asks to stop, a little more insistently each time.
   const after = o.after ?? 180, remind = o.remind ?? 300, root = o.root || document.body, fixed = !o.root;
   base = o.base || base || 'https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/';
   const de = /^de/.test(o.lang || document.documentElement.lang);
-  const T = de ? { btn: 'Mir ist langweilig', next: '🎲 Anderes Spiel', close: 'Schließen', min: 'Minuten', sec: 'Sekunden', nag: [
-    ['Du spielst seit {t}. Zurück an die Arbeit?', 'Zurück an die Arbeit', 'Noch eine Runde'],
-    ['Schon {t}. Deine To-do-Liste vermisst dich.', 'Ok, ok', 'Nur noch kurz'],
-    ['{t}! Das ist jetzt offiziell eine Pause.', 'Na gut, ich geh ja schon', 'Hab ich mir verdient'],
-    ['{t}. Ich bin nicht böse, nur enttäuscht.', 'Jetzt wirklich arbeiten', 'Trotzdem weiterspielen']] }
-    : { btn: "I'm bored", next: '🎲 Other game', close: 'Close', min: 'minutes', sec: 'seconds', nag: [
-    ["You've been playing for {t}. Back to work?", 'Back to work', 'One more round'],
-    ['{t} already. Your to-do list misses you.', 'Okay, okay', 'Just a bit longer'],
-    ['{t}! This is officially a break now.', "Fine, I'm going", 'I deserve this'],
-    ["{t}. I'm not angry, just disappointed.", 'Back to work, for real', 'Keep playing anyway']] };
+  // Reminder texts: [message, button that closes, button that keeps playing]; mood 'work' (default) or 'wait' (support page, hotline queue)
+  const NAG = {
+    work: de ? [['Du spielst seit {t}. Zurück an die Arbeit?', 'Zurück an die Arbeit', 'Noch eine Runde'],
+      ['Schon {t}. Deine To-do-Liste vermisst dich.', 'Ok, ok, ich schau eh schon beschäftigt', 'Nur noch kurz'],
+      ['{t}! Das ist jetzt offiziell eine Pause.', 'Na gut, ich geh ja schon', 'Hab ich mir verdient'],
+      ['{t}. Ich bin nicht böse, nur enttäuscht.', 'Jetzt wirklich arbeiten', 'Trotzdem weiterspielen']]
+    : [["You've been playing for {t}. Back to work?", 'Back to work', 'One more round'],
+      ['{t} already. Your to-do list misses you.', 'Okay, okay, looking busy now', 'Just a bit longer'],
+      ['{t}! This is officially a break now.', "Fine, I'm going", 'I deserve this'],
+      ["{t}. I'm not angry, just disappointed.", 'Back to work, for real', 'Keep playing anyway']],
+    wait: de ? [['Du spielst seit {t}. Die Warteschleife zieht sich, gell?', 'Passt, danke', 'Weiterspielen'],
+      ['Schon {t}. Die Hotline-Musik kannst du jetzt auswendig.', 'Ok, ok, ich summ eh schon mit', 'Noch eine Runde'],
+      ['{t}! Du bist sicher gleich dran. Wahrscheinlich.', 'Ich hör lieber zu', 'Bis dahin spiel ich'],
+      ['{t}. Bei dem Highscore sollte eigentlich die Hotline dich anrufen.', 'Genug für heute', 'Ich wart eh noch']]
+    : [["You've been playing for {t}. Long queue, huh?", "Thanks, that's enough", 'Keep playing'],
+      ['{t} already. You know the hold music by heart now.', "Okay, okay, I'm humming along", 'One more round'],
+      ["{t}! You're next in line. Probably.", "I'd better listen", "I'll play till then"],
+      ['{t}. With that high score, the hotline should be calling you.', 'Enough for today', 'Still on hold anyway']]
+  };
+  const T = { nag: NAG[o.mood] || NAG.work, ...(de ? { btn: 'Mir ist langweilig', next: '🎲 Anderes Spiel', close: 'Schließen', min: 'Minuten', sec: 'Sekunden' }
+    : { btn: "I'm bored", next: '🎲 Other game', close: 'Close', min: 'minutes', sec: 'seconds' }) };
   if (!document.getElementById('gmb-css')) document.head.insertAdjacentHTML('beforeend', `<style id="gmb-css">
 .gmb-btn,.gmb-back{font:600 14px/1.2 system-ui,sans-serif;z-index:2147483000}
 .gmb-btn{position:fixed;right:16px;bottom:16px;display:flex;align-items:center;border-radius:99px;

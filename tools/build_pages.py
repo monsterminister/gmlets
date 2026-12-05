@@ -133,7 +133,7 @@ def page(g):
 
     <section class="code-box">
       <h2>"I'm bored" button</h2>
-      <p class="tab-info">After 3 minutes on your page a floating "I'm bored" button appears and opens {esc(name)}. Every 5 minutes of playing, a reminder suggests getting back to work. Leave out <code>games</code> for a random game from the whole collection.</p>
+      <p class="tab-info">For waits without a loading bar, like a support page while visitors are stuck in the hotline queue: after 3 minutes on your page a floating "I'm bored" button appears and opens {esc(name)}. After 5 minutes of playing, and every 5 minutes after that, a reminder suggests getting back to work. Leave out <code>games</code> for a random game from the whole collection, and add <code>mood: 'wait'</code> for reminders written for people on hold instead of people at work.</p>
       <pre><code id="bored">{esc(bored_code)}</code></pre>
       <div class="code-actions"><button class="btn primary" data-copy="bored">Copy</button></div>
     </section>

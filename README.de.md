@@ -45,7 +45,7 @@ Die Spiele zeigen ihre Texte standardmäßig auf Englisch. Deutsch bekommst du m
 
 ## Button „Mir ist langweilig“
 
-Für die Momente, in denen man nicht wartet, sondern sich einfach langweilt: Nach ein paar Minuten auf deiner Seite erscheint ein schwebender Button „Mir ist langweilig“. Er öffnet ein zufälliges Gmlet in einem Overlay. Nach einer Weile Spielen kommt eine Erinnerung, wieder an die Arbeit zu gehen, mit der Wahl, weiterzuspielen. Jede Erinnerung ist etwas eindringlicher als die vorige.
+Für Wartezeiten ohne Ladebalken: eine Supportseite, während man in der Warteschleife der Hotline hängt, eine Buchung, die dauert, oder einfach Langeweile. Nach ein paar Minuten auf deiner Seite (Standard 3) erscheint ein schwebender Button „Mir ist langweilig“. Er öffnet ein zufälliges Gmlet in einem Overlay. Nach 5 Minuten Spielzeit, und danach alle 5 Minuten, kommt eine Erinnerung, wieder an die Arbeit zu gehen, mit der Wahl, weiterzuspielen. Es zählt nur die Spielzeit, und jede Erinnerung ist etwas eindringlicher als die vorige. Mit `mood: 'wait'` sind die Erinnerungen für Wartende geschrieben, z. B. in der Hotline-Warteschleife, statt für Leute, die eigentlich arbeiten sollten.
 
 ```html
 <script src="https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/bored.js"></script>
@@ -59,6 +59,7 @@ Gmlet.bored({
   after: 180,              // Sekunden auf der Seite (Tab sichtbar), bis der Button erscheint
   remind: 300,             // Sekunden Spielzeit zwischen den Erinnerungen
   games: ['snake', 'cubehop'], // aus diesen auswählen; Standard: alle Spiele
+  mood: 'wait',            // Erinnerungstexte: 'work' (Standard, „zurück an die Arbeit“) oder 'wait' (Supportseite, Warteschleife)
   lang: 'de'               // Standard: <html lang>, sonst Englisch
 });
 ```
