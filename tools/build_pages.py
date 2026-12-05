@@ -60,6 +60,8 @@ def page(g):
     cdn_code = (f'<div id="gmlet" style="width:400px;height:300px"></div>\n'
                 f'<script src="{CDN}{g["file"]}"></script>\n'
                 f"<script>Gmlet.{gid}(document.getElementById('gmlet'));</script>")
+    bored_code = (f'<script src="{CDN}extras/bored.js"></script>\n'
+                  f"<script>Gmlet.bored({{ games: ['{gid}'] }});</script>")
     inline_code = (f'<div id="gmlet" style="width:400px;height:300px"></div>\n<script>\n{g["src"]}\n'
                    f"Gmlet.{gid}(document.getElementById('gmlet'));\n</script>")
     others = ''.join(f'<a class="game-btn" href="../{o["id"]}/"><b>{esc(o["name"])}</b><span>{esc(o["catName"])}</span></a>'
@@ -127,6 +129,13 @@ def page(g):
       <p class="tab-info">The game is loaded from jsDelivr, a free open source CDN. This sends a request to an external server; for strict privacy (GDPR) copy the whole game above instead.</p>
       <pre><code id="cdn">{esc(cdn_code)}</code></pre>
       <div class="code-actions"><button class="btn primary" data-copy="cdn">Copy</button></div>
+    </section>
+
+    <section class="code-box">
+      <h2>"I'm bored" button</h2>
+      <p class="tab-info">After 3 minutes on your page a floating "I'm bored" button appears and opens {esc(name)}. Every 5 minutes of playing, a reminder suggests getting back to work. Leave out <code>games</code> for a random game from the whole collection.</p>
+      <pre><code id="bored">{esc(bored_code)}</code></pre>
+      <div class="code-actions"><button class="btn primary" data-copy="bored">Copy</button></div>
     </section>
 
     <section class="code-box">

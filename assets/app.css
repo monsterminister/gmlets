@@ -112,6 +112,11 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent); animation: spin .8s linear infinite; }
 .spinner.done { animation: none; border-color: var(--c-snippet-s); background: var(--c-snippet-s); }
 @keyframes spin { to { transform: rotate(360deg); } }
+.fake-page { position: relative; height: 100%; padding: 18px; display: flex; flex-direction: column; gap: 10px; color: var(--gm-fg); overflow: hidden; }
+.fake-page i { display: block; height: 10px; border-radius: 5px; background: var(--line); }
+.fake-page i:first-child { height: 18px; width: 55%; }
+.fake-page i:nth-child(3) { width: 80%; } .fake-page i:nth-child(4) { width: 65%; }
+.fake-page p { margin: 6px 0 0; font-size: 13px; opacity: .7; max-width: 46ch; }
 .loader-closed { height: 100%; display: grid; place-content: center; text-align: center; gap: 6px; padding: 16px; color: var(--gm-fg); font-size: 14px; }
 .loader-closed .check { font-size: 34px; color: var(--c-snippet-s); }
 .loader-closed p { margin: 0 0 6px; }

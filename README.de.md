@@ -43,9 +43,31 @@ Jedes Snippet kannst du auch direkt in den `<script>`-Block kopieren. Dann brauc
 
 Die Spiele zeigen ihre Texte standardmäßig auf Englisch. Deutsch bekommst du mit der Option `{ lang: 'de' }` oder automatisch, wenn deine Seite `<html lang="de">` hat. Die Spielwiese lässt sich oben rechts zwischen Englisch und Deutsch umschalten.
 
+## Button „Mir ist langweilig“
+
+Für die Momente, in denen man nicht wartet, sondern sich einfach langweilt: Nach ein paar Minuten auf deiner Seite erscheint ein schwebender Button „Mir ist langweilig“. Er öffnet ein zufälliges Gmlet in einem Overlay. Nach einer Weile Spielen kommt eine Erinnerung, wieder an die Arbeit zu gehen, mit der Wahl, weiterzuspielen. Jede Erinnerung ist etwas eindringlicher als die vorige.
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/bored.js"></script>
+<script>Gmlet.bored();</script>
+```
+
+Optionen, alle optional:
+
+```js
+Gmlet.bored({
+  after: 180,              // Sekunden auf der Seite (Tab sichtbar), bis der Button erscheint
+  remind: 300,             // Sekunden Spielzeit zwischen den Erinnerungen
+  games: ['snake', 'cubehop'], // aus diesen auswählen; Standard: alle Spiele
+  lang: 'de'               // Standard: <html lang>, sonst Englisch
+});
+```
+
+Ohne `games` nimmt der Button die Gmlets, die schon auf der Seite sind, oder lädt sonst ein zufälliges aus der Sammlung. Ganz ohne externe Requests geht es, wenn du `extras/bored.js` und die gewünschten Spiele direkt in deine Seite einfügst. Den fertigen Block zum Kopieren gibt es auf der Spielwiese im Tab „Mir ist langweilig“.
+
 ## Die Spielwiese
 
-`index.html` ist eine Übersicht, in der du alle Spiele ausprobieren, in verschiedenen Größen und als simulierten Ladebildschirm testen und den Code kopieren kannst.
+`index.html` ist eine Übersicht, in der du alle Spiele ausprobieren, in verschiedenen Größen, als simulierten Ladebildschirm und mit dem Button „Mir ist langweilig“ testen und den Code kopieren kannst.
 
 Lokal starten (die Übersicht lädt die Spiele per `fetch`, darum braucht sie einen Webserver):
 

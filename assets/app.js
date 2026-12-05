@@ -14,8 +14,8 @@ const I18N = {
     intro: 'Every game has the same API and adapts to its container.',
     controls: 'Controls:',
     sizeTile: 'Tile', sizePhone: 'Phone', sizeWide: 'Wide', sizeFull: 'Full',
-    modeNormal: 'Normal', modeLoader: 'As loading screen', restart: '↻ Restart',
-    tabCdn: 'One line (CDN)', tabInline: 'Inline', tabFile: 'As a file', tabLoader: 'Loading screen', tabApi: 'API', tabSource: 'Source',
+    modeNormal: 'Normal', modeLoader: 'As loading screen', modeBored: "I'm bored", restart: '↻ Restart',
+    tabCdn: 'One line (CDN)', tabInline: 'Inline', tabFile: 'As a file', tabLoader: 'Loading screen', tabBored: "I'm bored", tabApi: 'API', tabSource: 'Source',
     gamePage: 'Game page ↗',
     copy: 'Copy', copied: 'Copied ✓', dlJs: '⬇ .js file', dlHtml: '⬇ Demo HTML',
     footer: `Gmlets is <a href="${REPO}">open source on GitHub</a> (MIT), made by <a href="${PROFILE}">monsterminister</a>. All games run locally in your browser, without tracking.`,
@@ -25,6 +25,8 @@ const I18N = {
     infoInline: 'Everything in one block: paste it into your HTML page, done.',
     infoFile: 'Download the .js file, put it next to your page and include it with src.',
     infoLoader: 'Example: show the game while something is loading and remove it with destroy() afterwards.',
+    infoBored: `Ready to use: after 3 minutes on your page a floating "I'm bored" button appears. It opens the game and every 5 minutes reminds the player to get back to work, a little more insistently each time. For a random game from the whole collection, use the one-line CDN version instead: <script src="${CDN}extras/bored.js"></script><script>Gmlet.bored();</script>`,
+    boredHint: 'Imagine your website here. After 3 minutes a button appears; in this demo after 3 seconds, with a reminder every 20 seconds.',
     infoApi: 'Every Gmlet has the same small API.',
     infoSource: 'The complete source code of the game.',
     installing: 'Installing …', simulated: 'Simulated loading, 20 seconds',
@@ -61,8 +63,8 @@ game.destroy(); // remove everything: canvas, events, timers
     intro: 'Jedes Spiel hat dieselbe API und passt sich an seinen Container an.',
     controls: 'Steuerung:',
     sizeTile: 'Kachel', sizePhone: 'Handy', sizeWide: 'Breit', sizeFull: 'Voll',
-    modeNormal: 'Normal', modeLoader: 'Als Ladebildschirm', restart: '↻ Neu laden',
-    tabCdn: 'Eine Zeile (CDN)', tabInline: 'Inline', tabFile: 'Als Datei', tabLoader: 'Ladebildschirm', tabApi: 'API', tabSource: 'Quellcode',
+    modeNormal: 'Normal', modeLoader: 'Als Ladebildschirm', modeBored: 'Mir ist langweilig', restart: '↻ Neu laden',
+    tabCdn: 'Eine Zeile (CDN)', tabInline: 'Inline', tabFile: 'Als Datei', tabLoader: 'Ladebildschirm', tabBored: 'Mir ist langweilig', tabApi: 'API', tabSource: 'Quellcode',
     gamePage: 'Spieleseite ↗',
     copy: 'Kopieren', copied: 'Kopiert ✓', dlJs: '⬇ .js-Datei', dlHtml: '⬇ Demo-HTML',
     footer: `Gmlets ist <a href="${REPO}">Open Source auf GitHub</a> (MIT), gemacht von <a href="${PROFILE}">monsterminister</a>. Alle Spiele laufen lokal im Browser, ohne Tracking.`,
@@ -72,6 +74,8 @@ game.destroy(); // remove everything: canvas, events, timers
     infoInline: 'Alles in einem Block: einfach in deine HTML-Seite einfügen, fertig.',
     infoFile: 'Lade die .js-Datei herunter, leg sie neben deine Seite und binde sie mit src ein.',
     infoLoader: 'Beispiel: Spiel während eines Ladevorgangs zeigen und danach mit destroy() entfernen.',
+    infoBored: `Fix fertig: Nach 3 Minuten auf deiner Seite erscheint ein schwebender Button „Mir ist langweilig“. Er öffnet das Spiel und erinnert alle 5 Minuten daran, wieder an die Arbeit zu gehen, jedes Mal etwas eindringlicher. Für ein zufälliges Spiel aus der ganzen Sammlung nimm die Ein-Zeilen-Variante per CDN: <script src="${CDN}extras/bored.js"></script><script>Gmlet.bored();</script>`,
+    boredHint: 'Stell dir hier deine Webseite vor. Nach 3 Minuten erscheint ein Button, in dieser Demo schon nach 3 Sekunden, mit einer Erinnerung alle 20 Sekunden.',
     infoApi: 'Jedes Gmlet hat dieselbe kleine API.',
     infoSource: 'Der komplette Quellcode des Spiels.',
     installing: 'Installation läuft …', simulated: 'Simulierter Ladevorgang, 20 Sekunden',
@@ -123,6 +127,8 @@ async function init() {
     const lines = ui.src[g.id].trim().split('\n').length, tiers = ui.data.categories.filter(c => c.maxLines);
     g.category = (tiers.find(c => lines <= c.maxLines) || tiers[tiers.length - 1]).id;
   }));
+  ui.src.bored = await (await fetch('extras/bored.js', { cache: 'no-cache' })).text(); // the "I'm bored" button
+  const s = document.createElement('script'); s.textContent = ui.src.bored; document.head.append(s);
   bindUi();
   applyLang();
   const id = location.hash.slice(1);
@@ -194,6 +200,10 @@ function mount() {
       <div class="loader-foot" id="l-foot"><span id="l-pct">0 %</span><span class="hint">${t('simulated')}</span></div>
     </div>`;
     runLoader();
+  } else if (ui.mode == 'bored') {
+    frame.innerHTML = `<div class="fake-page" id="fake"><i></i><i></i><i></i><i></i><p>${t('boredHint')}</p></div>`;
+    ui.game = Gmlet.bored({ root: $('#fake'), games: [ui.meta.id], after: 3, remind: 20, lang: lang() });
+    return;
   } else {
     frame.innerHTML = '<div id="game" class="game"></div>';
   }
@@ -252,12 +262,13 @@ function snippets() {
     document.getElementById('waiting').remove();
   });
 </script>`,
+    bored: `<script>\n${ui.src.bored.trim()}\n\n${src}\n\n// seconds on the page until the button appears, seconds of playing between reminders\nGmlet.bored({ after: 180, remind: 300${lang() == 'de' ? ", lang: 'de'" : ''} });\n</script>`,
     api: t('api')(id),
     source: src
   };
 }
 
-const TAB_INFO = { cdn: 'infoCdn', inline: 'infoInline', file: 'infoFile', loader: 'infoLoader', api: 'infoApi', source: 'infoSource' };
+const TAB_INFO = { cdn: 'infoCdn', inline: 'infoInline', file: 'infoFile', loader: 'infoLoader', bored: 'infoBored', api: 'infoApi', source: 'infoSource' };
 function renderCode() {
   $('#code').textContent = snippets()[ui.tab];
   $('#tab-info').textContent = t(TAB_INFO[ui.tab]);

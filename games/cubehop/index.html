@@ -13,7 +13,7 @@
   <meta property="og:description" content="Isometric: hop your cube forward across grass, roads and rivers. Dodge the cars, ride the logs, walk around the trees. Endless and random. Embed it with one line of code: no dependencies, no build step. Large Snippet, 156 lines, MIT licensed.">
   <meta property="og:url" content="https://monsterminister.github.io/gmlets/games/cubehop/">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="../../assets/app.css?v=9">
+  <link rel="stylesheet" href="../../assets/app.css?v=10">
   <script>document.documentElement.dataset.theme = localStorage.gmletsTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Cube Hop (Gmlet)", "description": "Isometric: hop your cube forward across grass, roads and rivers. Dodge the cars, ride the logs, walk around the trees. Endless and random.", "url": "https://monsterminister.github.io/gmlets/games/cubehop/", "codeRepository": "https://github.com/monsterminister/gmlets", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "JavaScript", "author": {"@type": "Person", "name": "monsterminister", "url": "https://github.com/monsterminister"}}</script>
 </head>
@@ -218,6 +218,14 @@ Gmlet.cubehop(document.getElementById(&#x27;gmlet&#x27;));
 &lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/games/cubehop/cubehop.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;Gmlet.cubehop(document.getElementById(&#x27;gmlet&#x27;));&lt;/script&gt;</code></pre>
       <div class="code-actions"><button class="btn primary" data-copy="cdn">Copy</button></div>
+    </section>
+
+    <section class="code-box">
+      <h2>"I'm bored" button</h2>
+      <p class="tab-info">After 3 minutes on your page a floating "I'm bored" button appears and opens Cube Hop. Every 5 minutes of playing, a reminder suggests getting back to work. Leave out <code>games</code> for a random game from the whole collection.</p>
+      <pre><code id="bored">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/bored.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;Gmlet.bored({ games: [&#x27;cubehop&#x27;] });&lt;/script&gt;</code></pre>
+      <div class="code-actions"><button class="btn primary" data-copy="bored">Copy</button></div>
     </section>
 
     <section class="code-box">

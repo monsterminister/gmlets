@@ -13,7 +13,7 @@
   <meta property="og:description" content="Free open source mini games for loading screens and waiting times. Embed them with one line of code.">
   <meta property="og:url" content="https://monsterminister.github.io/gmlets/">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="assets/app.css?v=9">
+  <link rel="stylesheet" href="assets/app.css?v=10">
   <script>
     document.documentElement.dataset.theme = localStorage.gmletsTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.lang = localStorage.gmletsLang || 'en';
@@ -60,6 +60,7 @@
         <div class="seg" id="modes" role="group">
           <button data-mode="normal" class="on" data-i18n="modeNormal">Normal</button>
           <button data-mode="loader" data-i18n="modeLoader">As loading screen</button>
+          <button data-mode="bored" data-i18n="modeBored">I'm bored</button>
         </div>
         <button class="btn" id="restart" data-i18n="restart">↻ Restart</button>
       </div>
@@ -73,6 +74,7 @@
             <button data-tab="cdn" data-i18n="tabCdn">One line (CDN)</button>
             <button data-tab="file" data-i18n="tabFile">As a file</button>
             <button data-tab="loader" data-i18n="tabLoader">Loading screen</button>
+            <button data-tab="bored" data-i18n="tabBored">I'm bored</button>
             <button data-tab="api" data-i18n="tabApi">API</button>
             <button data-tab="source" data-i18n="tabSource">Source</button>
           </div>
@@ -109,6 +111,6 @@
     Gmlets is <a href="https://github.com/monsterminister/gmlets">open source on GitHub</a> (MIT), made by <a href="https://github.com/monsterminister">monsterminister</a>. All games run locally in your browser, without tracking.
   </footer>
 
-  <script src="assets/app.js?v=9"></script>
+  <script src="assets/app.js?v=10"></script>
 </body>
 </html>

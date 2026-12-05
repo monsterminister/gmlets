@@ -39,9 +39,31 @@ This loads the file from an external server. If you want no external requests at
 
 Every snippet can also be pasted straight into the `<script>` block, so you don't need an extra file at all.
 
+## "I'm bored" button
+
+For when there's nothing to wait for and you're just bored: after a few minutes on your page, a floating "I'm bored" button appears. It opens a random Gmlet in an overlay. After a while of playing, a reminder suggests getting back to work, with a choice to keep playing. Each reminder is a little more insistent than the last.
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/bored.js"></script>
+<script>Gmlet.bored();</script>
+```
+
+Options, all optional:
+
+```js
+Gmlet.bored({
+  after: 180,              // seconds on the page (tab visible) until the button appears
+  remind: 300,             // seconds of playing between reminders
+  games: ['snake', 'cubehop'], // pick from these; default: all games
+  lang: 'de'               // default: <html lang>, otherwise English
+});
+```
+
+Without `games`, the button uses the Gmlets already on the page, or else loads a random one from the collection. For no external requests at all, paste `extras/bored.js` and the games you want into your page. The playground's "I'm bored" tab gives you that block ready to copy.
+
 ## The playground
 
-`index.html` is an overview where you can try every game, test it in different sizes and as a simulated loading screen, and copy the code. The interface can be switched between English and German.
+`index.html` is an overview where you can try every game, test it in different sizes, as a simulated loading screen and with the "I'm bored" button, and copy the code. The interface can be switched between English and German.
 
 Run it locally (the overview loads the games with `fetch`, so it needs a web server):
 
@@ -100,6 +122,7 @@ assets/               CSS and JS of the playground
 games/games.json      list of all games and categories (texts in en/de)
 games/<id>/<id>.js    one game
 games/<id>/index.html the game's own page (generated)
+extras/bored.js       the "I'm bored" button
 tools/build_pages.py  generates the game pages and sitemap.xml
 ```
 

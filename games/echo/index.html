@@ -13,7 +13,7 @@
   <meta property="og:description" content="Memory game: the blocks light up in a sequence, repeat it. Every round adds one more step. Embed it with one line of code: no dependencies, no build step. Small Snippet, 50 lines, MIT licensed.">
   <meta property="og:url" content="https://monsterminister.github.io/gmlets/games/echo/">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="../../assets/app.css?v=9">
+  <link rel="stylesheet" href="../../assets/app.css?v=10">
   <script>document.documentElement.dataset.theme = localStorage.gmletsTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Echo Blocks (Gmlet)", "description": "Memory game: the blocks light up in a sequence, repeat it. Every round adds one more step.", "url": "https://monsterminister.github.io/gmlets/games/echo/", "codeRepository": "https://github.com/monsterminister/gmlets", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "JavaScript", "author": {"@type": "Person", "name": "monsterminister", "url": "https://github.com/monsterminister"}}</script>
 </head>
@@ -112,6 +112,14 @@ Gmlet.echo(document.getElementById(&#x27;gmlet&#x27;));
 &lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/games/echo/echo.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;Gmlet.echo(document.getElementById(&#x27;gmlet&#x27;));&lt;/script&gt;</code></pre>
       <div class="code-actions"><button class="btn primary" data-copy="cdn">Copy</button></div>
+    </section>
+
+    <section class="code-box">
+      <h2>"I'm bored" button</h2>
+      <p class="tab-info">After 3 minutes on your page a floating "I'm bored" button appears and opens Echo Blocks. Every 5 minutes of playing, a reminder suggests getting back to work. Leave out <code>games</code> for a random game from the whole collection.</p>
+      <pre><code id="bored">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/bored.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;Gmlet.bored({ games: [&#x27;echo&#x27;] });&lt;/script&gt;</code></pre>
+      <div class="code-actions"><button class="btn primary" data-copy="bored">Copy</button></div>
     </section>
 
     <section class="code-box">
