@@ -104,7 +104,7 @@ init();
 
 async function init() {
   try {
-    ui.data = await (await fetch('games/games.json')).json();
+    ui.data = await (await fetch('games/games.json', { cache: 'no-cache' })).json();
   } catch (e) {
     $('#main').innerHTML = `<div class="fatal"><h2>${t('fatalTitle')}</h2><p>${t('fatalText')}</p>
       <pre>cd gmlets\npython3 -m http.server 8080</pre><p>${t('fatalOpen')}</p></div>`;
@@ -155,17 +155,14 @@ async function select(id) {
   history.replaceState(null, '', '#' + id);
   markActive(); renderHead();
   if (!ui.src[id]) {
-    ui.src[id] = await (await fetch(meta.file)).text();
-    await loadScript(meta.file);
+    ui.src[id] = await (await fetch(meta.file, { cache: 'no-cache' })).text();
+    // run exactly the code that is shown, so preview and code view never differ
+    const s = document.createElement('script');
+    s.textContent = ui.src[id]; document.head.append(s);
   }
   if (ui.meta !== meta) return; // another game was selected in the meantime
   mount(); renderCode(); renderStats();
 }
-
-const loadScript = src => new Promise((ok, fail) => {
-  const s = document.createElement('script');
-  s.src = src; s.onload = ok; s.onerror = fail; document.head.append(s);
-});
 
 // --- Preview ---------------------------------------------------------------
 function stopGame() {
