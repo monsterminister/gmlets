@@ -2,7 +2,7 @@
 
 Thanks for helping out! So that every gmlet can be embedded the same way, there are a few simple rules.
 
-## Rules for a gamelet
+## Rules for a Gmlet
 
 1. **One global name**: the game attaches itself as a function to `window.Gmlet`, e.g. `Gmlet.snake`. No other globals.
 2. **Container, not page**: the function receives an element and only draws inside it. It fills the element completely and reacts to size changes (`ResizeObserver`).
