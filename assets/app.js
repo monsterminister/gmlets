@@ -314,7 +314,12 @@ function bindUi() {
     fn(b.dataset[attr]);
   };
   seg('#sizes', 'size', v => { ui.size = v; $('#frame').className = 'frame size-' + v; });
-  seg('#modes', 'mode', v => { ui.mode = v; mount(); });
+  seg('#modes', 'mode', v => {
+    ui.mode = v; mount();
+    // show the matching code: loading screen and "I'm bored" have their own tab, Normal goes back to Inline
+    const tab = v == 'normal' ? (['loader', 'bored'].includes(ui.tab) ? 'inline' : ui.tab) : v;
+    if (tab != ui.tab) { ui.tab = tab; renderCode(); }
+  });
   $('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) { ui.tab = b.dataset.tab; renderCode(); } };
   $('#restart').onclick = mount;
 
