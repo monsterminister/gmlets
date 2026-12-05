@@ -1,37 +1,79 @@
 {
   "categories": [
-    { "id": "snippet", "name": "Snippet", "description": "Ein einziger Copy-Paste-Block ohne weitere Dateien. Rund 80 Zeilen." },
-    { "id": "single", "name": "Single-File", "description": "Eine .js-Datei zum Einbinden, ohne weitere Dateien." },
-    { "id": "package", "name": "Paket", "description": "Mehrere Dateien, z. B. JavaScript, CSS und Sounds." },
-    { "id": "assets", "name": "Mit Assets", "description": "Spiele mit Bildern, Sprites oder Sounds, als ZIP." }
+    {
+      "id": "snippet",
+      "name": { "en": "Snippet", "de": "Snippet" },
+      "description": { "en": "A single copy-and-paste block, no extra files. Around 80 lines.", "de": "Ein einziger Copy-Paste-Block ohne weitere Dateien. Rund 80 Zeilen." }
+    },
+    {
+      "id": "single",
+      "name": { "en": "Single file", "de": "Single-File" },
+      "description": { "en": "One .js file to include, no extra files.", "de": "Eine .js-Datei zum Einbinden, ohne weitere Dateien." }
+    },
+    {
+      "id": "package",
+      "name": { "en": "Package", "de": "Paket" },
+      "description": { "en": "Several files, e.g. JavaScript, CSS and sounds.", "de": "Mehrere Dateien, z. B. JavaScript, CSS und Sounds." }
+    },
+    {
+      "id": "assets",
+      "name": { "en": "With assets", "de": "Mit Assets" },
+      "description": { "en": "Games with images, sprites or sounds, as a ZIP.", "de": "Spiele mit Bildern, Sprites oder Sounds, als ZIP." }
+    }
   ],
+  "tags": {
+    "keyboard": { "en": "Keyboard", "de": "Tastatur" },
+    "mouse": { "en": "Mouse", "de": "Maus" },
+    "touch": { "en": "Touch", "de": "Touch" },
+    "one-button": { "en": "One button", "de": "Ein-Knopf" },
+    "endless": { "en": "Endless", "de": "Endlos" },
+    "rounds": { "en": "Rounds", "de": "Runden" }
+  },
   "games": [
     {
       "id": "snake",
-      "name": "Schlange",
       "file": "games/snake/snake.js",
       "category": "snippet",
-      "tags": ["Tastatur", "Touch", "Endlos"],
-      "description": "Friss die Punkte und werde länger. Wer sich selbst beißt, verliert. Die Ränder führen auf die andere Seite.",
-      "controls": "Pfeiltasten oder WASD, am Handy wischen. Leertaste pausiert."
+      "tags": ["keyboard", "touch", "endless"],
+      "name": { "en": "Snake", "de": "Schlange" },
+      "description": {
+        "en": "Eat the dots and grow longer. Bite yourself and you lose. The edges wrap around to the other side.",
+        "de": "Friss die Punkte und werde länger. Wer sich selbst beißt, verliert. Die Ränder führen auf die andere Seite."
+      },
+      "controls": {
+        "en": "Arrow keys or WASD, swipe on phones. Space pauses.",
+        "de": "Pfeiltasten oder WASD, am Handy wischen. Leertaste pausiert."
+      }
     },
     {
       "id": "paddle",
-      "name": "Paddel-Duell",
       "file": "games/paddle/paddle.js",
       "category": "snippet",
-      "tags": ["Maus", "Touch", "Tastatur", "Runden"],
-      "description": "Schläger gegen Computer. Je weiter außen du den Ball triffst, desto steiler fliegt er. Wer zuerst 7 Punkte hat, gewinnt.",
-      "controls": "Maus oder Finger bewegen, alternativ ↑ ↓ oder W S. Leertaste pausiert."
+      "tags": ["mouse", "touch", "keyboard", "rounds"],
+      "name": { "en": "Paddle Duel", "de": "Paddel-Duell" },
+      "description": {
+        "en": "Your paddle against the computer. The further out you hit the ball, the steeper it flies. First to 7 points wins.",
+        "de": "Schläger gegen Computer. Je weiter außen du den Ball triffst, desto steiler fliegt er. Wer zuerst 7 Punkte hat, gewinnt."
+      },
+      "controls": {
+        "en": "Move mouse or finger, or use ↑ ↓ or W S. Space pauses.",
+        "de": "Maus oder Finger bewegen, alternativ ↑ ↓ oder W S. Leertaste pausiert."
+      }
     },
     {
       "id": "runner",
-      "name": "Hüpfer",
       "file": "games/runner/runner.js",
       "category": "single",
-      "tags": ["Ein-Knopf", "Touch", "Endlos"],
-      "description": "Endlos-Runner: Spring über die Hindernisse, das Tempo steigt langsam. Kurz tippen ergibt einen kleinen Sprung, lang drücken einen hohen.",
-      "controls": "Leertaste, ↑ oder Tippen. P oder Esc pausiert."
+      "tags": ["one-button", "touch", "endless"],
+      "name": { "en": "Hopper", "de": "Hüpfer" },
+      "description": {
+        "en": "Endless runner: jump over the obstacles while the speed slowly increases. A short tap makes a small jump, holding makes a high one.",
+        "de": "Endlos-Runner: Spring über die Hindernisse, das Tempo steigt langsam. Kurz tippen ergibt einen kleinen Sprung, lang drücken einen hohen."
+      },
+      "controls": {
+        "en": "Space, ↑ or tap. P or Esc pauses.",
+        "de": "Leertaste, ↑ oder Tippen. P oder Esc pausiert."
+      }
     }
   ]
 }

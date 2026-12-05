@@ -1,14 +1,104 @@
-// Gmlets Spielwiese · MIT License
+// Gmlets playground · MIT License · https://github.com/monsterminister/gmlets
 const $ = s => document.querySelector(s);
+const REPO = 'https://github.com/monsterminister/gmlets';
 const ui = { data: null, meta: null, game: null, src: {}, tab: 'inline', size: 'tile', mode: 'normal', timer: 0 };
 
-const TAB_INFO = {
-  inline: 'Alles in einem Block: einfach in deine HTML-Seite einfügen, fertig.',
-  file: 'Lade die .js-Datei herunter, leg sie neben deine Seite und binde sie mit src ein.',
-  loader: 'Beispiel: Spiel während eines Ladevorgangs zeigen und danach mit destroy() entfernen.',
-  api: 'Jedes Gamelet hat dieselbe kleine API.',
-  source: 'Der komplette Quellcode des Spiels.'
+// --- Translations ----------------------------------------------------------
+const I18N = {
+  en: {
+    tagline: 'Tiny games for waiting times. Copy, paste, play.',
+    contribute: 'Contribute a game',
+    introTitle: 'No dependencies, no build step, no external requests.',
+    intro: 'Every game has the same API and adapts to its container.',
+    controls: 'Controls:',
+    sizeTile: 'Tile', sizePhone: 'Phone', sizeWide: 'Wide', sizeFull: 'Full',
+    modeNormal: 'Normal', modeLoader: 'As loading screen', restart: '↻ Restart',
+    tabInline: 'Inline', tabFile: 'As a file', tabLoader: 'Loading screen', tabApi: 'API', tabSource: 'Source',
+    copy: 'Copy', copied: 'Copied ✓', dlJs: '⬇ .js file', dlHtml: '⬇ Demo HTML',
+    footer: `Gmlets is <a href="${REPO}">open source on GitHub</a> (MIT). All games run locally in your browser, without tracking.`,
+    empty: 'Nothing here yet. Your game?',
+    lines: 'lines',
+    infoInline: 'Everything in one block: paste it into your HTML page, done.',
+    infoFile: 'Download the .js file, put it next to your page and include it with src.',
+    infoLoader: 'Example: show the game while something is loading and remove it with destroy() afterwards.',
+    infoApi: 'Every gamelet has the same small API.',
+    infoSource: 'The complete source code of the game.',
+    installing: 'Installing …', simulated: 'Simulated loading, 20 seconds',
+    done: 'Done!', whatNow: 'What now?', keep: 'Keep playing', close: 'Close',
+    keepInfo: 'Done, you keep playing',
+    closed: 'Installation complete.<br>The game was removed with <code>game.destroy()</code>.',
+    again: 'Again',
+    fatalTitle: 'Please open this page through a web server',
+    fatalText: 'The playground loads the games with <code>fetch()</code>, which does not work via <code>file://</code>.',
+    fatalOpen: 'Then open <a href="http://localhost:8080">http://localhost:8080</a>. The games themselves need no server, only this overview page.',
+    waitText: 'One moment, almost there …',
+    waitComment: '// As soon as your work is done (fetch, upload, calculation …):',
+    waitFn: 'yourLoadingTask',
+    api: id => `const game = Gmlet.${id}(element); // draws into the element, shows "tap to play"
+const game = Gmlet.${id}(element, { lang: 'de' }); // optional: German texts
+
+game.start();   // start right away (or resume)
+game.stop();    // pause
+game.destroy(); // remove everything: canvas, events, timers
+
+/* Colours via CSS variables on the container (or a parent):
+   #gmlet { --gm-fg: #222; --gm-bg: #fff; --gm-accent: #e4572e; }
+
+   Size: the game fills its container. If the container has no
+   height, the game sets a matching aspect ratio itself.
+
+   Language: English by default, German if lang: 'de' is passed
+   or the page has <html lang="de">. */`
+  },
+  de: {
+    tagline: 'Mini-Spiele für Wartezeiten. Kopieren, einfügen, spielen.',
+    contribute: 'Spiel beitragen',
+    introTitle: 'Ohne Abhängigkeiten, ohne Build, ohne externe Requests.',
+    intro: 'Jedes Spiel hat dieselbe API und passt sich an seinen Container an.',
+    controls: 'Steuerung:',
+    sizeTile: 'Kachel', sizePhone: 'Handy', sizeWide: 'Breit', sizeFull: 'Voll',
+    modeNormal: 'Normal', modeLoader: 'Als Ladebildschirm', restart: '↻ Neu laden',
+    tabInline: 'Inline', tabFile: 'Als Datei', tabLoader: 'Ladebildschirm', tabApi: 'API', tabSource: 'Quellcode',
+    copy: 'Kopieren', copied: 'Kopiert ✓', dlJs: '⬇ .js-Datei', dlHtml: '⬇ Demo-HTML',
+    footer: `Gmlets ist <a href="${REPO}">Open Source auf GitHub</a> (MIT). Alle Spiele laufen lokal im Browser, ohne Tracking.`,
+    empty: 'Noch leer. Dein Spiel?',
+    lines: 'Zeilen',
+    infoInline: 'Alles in einem Block: einfach in deine HTML-Seite einfügen, fertig.',
+    infoFile: 'Lade die .js-Datei herunter, leg sie neben deine Seite und binde sie mit src ein.',
+    infoLoader: 'Beispiel: Spiel während eines Ladevorgangs zeigen und danach mit destroy() entfernen.',
+    infoApi: 'Jedes Gamelet hat dieselbe kleine API.',
+    infoSource: 'Der komplette Quellcode des Spiels.',
+    installing: 'Installation läuft …', simulated: 'Simulierter Ladevorgang, 20 Sekunden',
+    done: 'Fertig!', whatNow: 'Was jetzt?', keep: 'Weiterspielen', close: 'Schließen',
+    keepInfo: 'Fertig, du spielst weiter',
+    closed: 'Installation abgeschlossen.<br>Das Spiel wurde mit <code>game.destroy()</code> entfernt.',
+    again: 'Nochmal',
+    fatalTitle: 'Bitte über einen Webserver öffnen',
+    fatalText: 'Die Spielwiese lädt die Spiele per <code>fetch()</code>, und das klappt nicht über <code>file://</code>.',
+    fatalOpen: 'Dann <a href="http://localhost:8080">http://localhost:8080</a> öffnen. Die Spiele selbst brauchen keinen Server, nur diese Übersichtsseite.',
+    waitText: 'Einen Moment, gleich geht\'s los …',
+    waitComment: '// Sobald deine Arbeit fertig ist (fetch, Upload, Berechnung …):',
+    waitFn: 'deinLadevorgang',
+    api: id => `const game = Gmlet.${id}(element); // zeichnet sich in das Element, zeigt "Tippen zum Spielen"
+const game = Gmlet.${id}(element, { lang: 'de' }); // optional: deutsche Texte
+
+game.start();   // Spiel sofort starten (oder fortsetzen)
+game.stop();    // pausieren
+game.destroy(); // komplett entfernen: Canvas, Events, Timer
+
+/* Farben über CSS-Variablen am Container (oder einem Elternelement):
+   #gmlet { --gm-fg: #222; --gm-bg: #fff; --gm-accent: #e4572e; }
+
+   Größe: Das Spiel füllt den Container. Hat er keine Höhe,
+   setzt das Spiel ein passendes Seitenverhältnis.
+
+   Sprache: standardmäßig Englisch, Deutsch mit lang: 'de'
+   oder wenn die Seite <html lang="de"> hat. */`
+  }
 };
+const lang = () => document.documentElement.lang == 'de' ? 'de' : 'en';
+const t = key => I18N[lang()][key];
+const L = v => v && typeof v == 'object' ? v[lang()] || v.en : v; // pick language from {en, de}
 
 init();
 
@@ -16,50 +106,59 @@ async function init() {
   try {
     ui.data = await (await fetch('games/games.json')).json();
   } catch (e) {
-    $('#main').innerHTML = `<div class="fatal">
-      <h2>Bitte über einen Webserver öffnen</h2>
-      <p>Die Spielwiese lädt die Spiele per <code>fetch()</code>, und das klappt nicht über <code>file://</code>.</p>
-      <pre>cd Gmlets\npython3 -m http.server 8080</pre>
-      <p>Dann <a href="http://localhost:8080">http://localhost:8080</a> öffnen.
-      Die Spiele selbst brauchen keinen Server, nur diese Übersichtsseite.</p></div>`;
+    $('#main').innerHTML = `<div class="fatal"><h2>${t('fatalTitle')}</h2><p>${t('fatalText')}</p>
+      <pre>cd gmlets\npython3 -m http.server 8080</pre><p>${t('fatalOpen')}</p></div>`;
     return;
   }
-  renderList();
   bindUi();
+  applyLang();
   const id = location.hash.slice(1);
   select(ui.data.games.some(g => g.id == id) ? id : ui.data.games[0].id);
 }
 
+function applyLang() {
+  document.querySelectorAll('[data-i18n]').forEach(n => n.textContent = t(n.dataset.i18n));
+  document.querySelectorAll('[data-i18n-html]').forEach(n => n.innerHTML = t(n.dataset.i18nHtml));
+  $('#lang').textContent = lang() == 'de' ? 'EN' : 'DE';
+  renderList();
+}
+
 function renderList() {
-  const { categories, games } = ui.data;
+  const { categories, games, tags } = ui.data;
   $('#list').innerHTML = categories.map(cat => {
     const list = games.filter(g => g.category == cat.id);
     const items = list.length
-      ? list.map(g => `<button class="game-btn" data-id="${g.id}"><b>${g.name}</b><span>${g.tags.join(' · ')}</span></button>`).join('')
-      : `<a class="empty" href="https://github.com/monsterminister/gmlets/blob/main/CONTRIBUTING.md">Noch leer. Dein Spiel?</a>`;
-    return `<section class="cat"><h3><span class="dot ${cat.id}"></span>${cat.name}<small>${list.length}</small></h3>
-      <p>${cat.description}</p>${items}</section>`;
+      ? list.map(g => `<button class="game-btn" data-id="${g.id}"><b>${L(g.name)}</b><span>${g.tags.map(x => L(tags[x]) || x).join(' · ')}</span></button>`).join('')
+      : `<a class="empty" href="${REPO}/blob/main/CONTRIBUTING.md">${t('empty')}</a>`;
+    return `<section class="cat"><h3><span class="dot ${cat.id}"></span>${L(cat.name)}<small>${list.length}</small></h3>
+      <p>${L(cat.description)}</p>${items}</section>`;
   }).join('');
+  if (ui.meta) markActive();
   $('#list').onclick = e => { const b = e.target.closest('.game-btn'); if (b) select(b.dataset.id); };
+}
+
+const markActive = () => document.querySelectorAll('.game-btn').forEach(b => b.classList.toggle('active', b.dataset.id == ui.meta.id));
+
+function renderHead() {
+  const meta = ui.meta, cat = ui.data.categories.find(c => c.id == meta.category);
+  $('#g-name').textContent = L(meta.name);
+  $('#g-desc').textContent = L(meta.description);
+  $('#g-controls').textContent = L(meta.controls);
+  $('#g-cat').textContent = L(cat.name);
+  $('#g-cat').className = 'badge ' + cat.id;
+  document.title = `${L(meta.name)} – Gmlets`;
 }
 
 async function select(id) {
   const meta = ui.data.games.find(g => g.id == id);
   ui.meta = meta;
   history.replaceState(null, '', '#' + id);
-  document.querySelectorAll('.game-btn').forEach(b => b.classList.toggle('active', b.dataset.id == id));
-  const cat = ui.data.categories.find(c => c.id == meta.category);
-  $('#g-name').textContent = meta.name;
-  $('#g-desc').textContent = meta.description;
-  $('#g-controls').textContent = meta.controls;
-  $('#g-cat').textContent = cat.name;
-  $('#g-cat').className = 'badge ' + cat.id;
-  document.title = `${meta.name} – Gmlets`;
+  markActive(); renderHead();
   if (!ui.src[id]) {
     ui.src[id] = await (await fetch(meta.file)).text();
     await loadScript(meta.file);
   }
-  if (ui.meta !== meta) return; // inzwischen wurde ein anderes Spiel gewählt
+  if (ui.meta !== meta) return; // another game was selected in the meantime
   mount(); renderCode(); renderStats();
 }
 
@@ -68,7 +167,7 @@ const loadScript = src => new Promise((ok, fail) => {
   s.src = src; s.onload = ok; s.onerror = fail; document.head.append(s);
 });
 
-// --- Vorschau ------------------------------------------------------------
+// --- Preview ---------------------------------------------------------------
 function stopGame() {
   clearInterval(ui.timer);
   if (ui.game) ui.game.destroy();
@@ -81,16 +180,16 @@ function mount() {
   frame.className = 'frame size-' + ui.size;
   if (ui.mode == 'loader') {
     frame.innerHTML = `<div class="loader">
-      <div class="loader-head"><span class="spinner"></span><span id="l-text">Installation läuft …</span></div>
+      <div class="loader-head"><span class="spinner"></span><span id="l-text">${t('installing')}</span></div>
       <div class="loader-game" id="game"></div>
       <div class="bar"><span id="l-bar"></span></div>
-      <div class="loader-foot" id="l-foot"><span id="l-pct">0 %</span><span class="hint">Simulierter Ladevorgang, 20 Sekunden</span></div>
+      <div class="loader-foot" id="l-foot"><span id="l-pct">0 %</span><span class="hint">${t('simulated')}</span></div>
     </div>`;
     runLoader();
   } else {
     frame.innerHTML = '<div id="game" class="game"></div>';
   }
-  ui.game = Gmlet[ui.meta.id]($('#game'));
+  ui.game = Gmlet[ui.meta.id]($('#game'), { lang: lang() });
   $('#game').focus({ preventScroll: true });
 }
 
@@ -105,66 +204,61 @@ function runLoader() {
 }
 
 function finishLoader() {
-  $('#l-text').textContent = 'Fertig!';
+  $('#l-text').textContent = t('done');
   $('.spinner').classList.add('done');
-  $('#l-foot').innerHTML = `<span>Was jetzt?</span><span class="loader-btns">
-    <button class="btn small" id="l-keep">Weiterspielen</button>
-    <button class="btn small primary" id="l-close">Schließen</button></span>`;
-  $('#l-keep').onclick = () => { $('#l-foot').innerHTML = '<span>100 %</span><span class="hint">Fertig, du spielst weiter</span>'; $('#game').focus(); };
+  $('#l-foot').innerHTML = `<span>${t('whatNow')}</span><span class="loader-btns">
+    <button class="btn small" id="l-keep">${t('keep')}</button>
+    <button class="btn small primary" id="l-close">${t('close')}</button></span>`;
+  $('#l-keep').onclick = () => { $('#l-foot').innerHTML = `<span>100 %</span><span class="hint">${t('keepInfo')}</span>`; $('#game').focus(); };
   $('#l-close').onclick = () => {
     stopGame();
     $('#frame').innerHTML = `<div class="loader-closed"><div class="check">✓</div>
-      <p>Installation abgeschlossen.<br>Das Spiel wurde mit <code>game.destroy()</code> entfernt.</p>
-      <button class="btn" id="l-again">Nochmal</button></div>`;
+      <p>${t('closed')}</p><button class="btn" id="l-again">${t('again')}</button></div>`;
     $('#l-again').onclick = mount;
   };
 }
 
-// --- Code-Ansicht --------------------------------------------------------
+// --- Code view -------------------------------------------------------------
 function snippets() {
-  const { id, file, name } = ui.meta, src = ui.src[id].trim(), fileName = file.split('/').pop();
+  const { id, file } = ui.meta, src = ui.src[id].trim(), fileName = file.split('/').pop();
   const div = `<div id="gmlet" style="width:400px;height:300px"></div>`;
+  const opts = lang() == 'de' ? ", { lang: 'de' }" : '';
+  const call = `Gmlet.${id}(document.getElementById('gmlet')${opts})`;
   return {
-    inline: `${div}\n<script>\n${src}\nGmlet.${id}(document.getElementById('gmlet'));\n</script>`,
-    file: `${div}\n<script src="${fileName}"></script>\n<script>\n  Gmlet.${id}(document.getElementById('gmlet'));\n</script>`,
-    loader: `<div id="warten" style="position:fixed;inset:0;display:grid;place-items:center;background:#fff">
+    inline: `${div}\n<script>\n${src}\n${call};\n</script>`,
+    file: `${div}\n<script src="${fileName}"></script>\n<script>\n  ${call};\n</script>`,
+    loader: `<div id="waiting" style="position:fixed;inset:0;display:grid;place-items:center;background:#fff">
   <div>
-    <p>Einen Moment, gleich geht's los …</p>
+    <p>${t('waitText')}</p>
     <div id="gmlet" style="width:min(90vw,480px);aspect-ratio:4/3"></div>
   </div>
 </div>
 <script src="${fileName}"></script>
 <script>
-  const game = Gmlet.${id}(document.getElementById('gmlet'));
+  const game = ${call};
 
-  // Sobald deine Arbeit fertig ist (fetch, Upload, Berechnung …):
-  deinLadevorgang().then(() => {
+  ${t('waitComment')}
+  ${t('waitFn')}().then(() => {
     game.destroy();
-    document.getElementById('warten').remove();
+    document.getElementById('waiting').remove();
   });
 </script>`,
-    api: `const game = Gmlet.${id}(element); // zeichnet sich in das Element, zeigt "Tippen zum Spielen"
-
-game.start();   // Spiel sofort starten (oder fortsetzen)
-game.stop();    // pausieren
-game.destroy(); // komplett entfernen: Canvas, Events, Timer
-
-/* Farben über CSS-Variablen am Container (oder einem Elternelement):
-   #gmlet { --gm-fg: #222; --gm-bg: #fff; --gm-accent: #e4572e; }
-
-   Größe: Das Spiel füllt den Container. Hat er keine Höhe,
-   setzt das Spiel ein passendes Seitenverhältnis. */`,
+    api: t('api')(id),
     source: src
   };
 }
 
+const TAB_INFO = { inline: 'infoInline', file: 'infoFile', loader: 'infoLoader', api: 'infoApi', source: 'infoSource' };
 function renderCode() {
   $('#code').textContent = snippets()[ui.tab];
-  $('#tab-info').textContent = TAB_INFO[ui.tab];
+  $('#tab-info').textContent = t(TAB_INFO[ui.tab]);
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab == ui.tab));
 }
 
-const fmt = n => n < 1024 ? n + ' B' : (n / 1024).toFixed(1).replace('.', ',') + ' kB';
+const fmt = n => {
+  const kb = (n / 1024).toFixed(1);
+  return n < 1024 ? n + ' B' : (lang() == 'de' ? kb.replace('.', ',') : kb) + ' kB';
+};
 
 async function renderStats() {
   const src = ui.src[ui.meta.id];
@@ -173,7 +267,7 @@ async function renderStats() {
     const stream = new Blob([src]).stream().pipeThrough(new CompressionStream('gzip'));
     gz = fmt((await new Response(stream).blob()).size);
   }
-  $('#stats').innerHTML = `<span><b>${src.trim().split('\n').length}</b> Zeilen</span>
+  $('#stats').innerHTML = `<span><b>${src.trim().split('\n').length}</b> ${t('lines')}</span>
     <span><b>${fmt(new Blob([src]).size)}</b></span><span><b>${gz}</b> gzip</span>`;
 }
 
@@ -186,13 +280,13 @@ function download(name, text, type) {
 
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); }
-  catch (e) { // Fallback für ältere Browser
-    const t = document.createElement('textarea');
-    t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove();
+  catch (e) { // fallback for older browsers
+    const tx = document.createElement('textarea');
+    tx.value = text; document.body.append(tx); tx.select(); document.execCommand('copy'); tx.remove();
   }
 }
 
-// --- Bedienung -----------------------------------------------------------
+// --- Controls --------------------------------------------------------------
 function bindUi() {
   const seg = (sel, attr, fn) => $(sel).onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -205,23 +299,28 @@ function bindUi() {
   $('#restart').onclick = mount;
 
   $('#theme').onclick = () => {
-    const t = document.documentElement.dataset.theme == 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = localStorage.gmletsTheme = t;
-    if (ui.meta) mount(); // Spiele lesen ihre Farben beim Start
+    const th = document.documentElement.dataset.theme == 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = localStorage.gmletsTheme = th;
+    if (ui.meta) mount(); // games read their colours on start
+  };
+  $('#lang').onclick = () => {
+    document.documentElement.lang = localStorage.gmletsLang = lang() == 'de' ? 'en' : 'de';
+    applyLang();
+    if (ui.meta && ui.src[ui.meta.id]) { renderHead(); mount(); renderCode(); renderStats(); }
   };
 
   $('#copy').onclick = async () => {
     await copy($('#code').textContent);
-    $('#copy').textContent = 'Kopiert ✓';
-    setTimeout(() => $('#copy').textContent = 'Kopieren', 1500);
+    $('#copy').textContent = t('copied');
+    setTimeout(() => $('#copy').textContent = t('copy'), 1500);
   };
   $('#dl-js').onclick = () => download(ui.meta.file.split('/').pop(), ui.src[ui.meta.id], 'text/javascript');
   $('#dl-html').onclick = () => download(ui.meta.id + '-demo.html', `<!DOCTYPE html>
-<html lang="de">
+<html lang="${lang()}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${ui.meta.name} – Gmlet</title>
+<title>${L(ui.meta.name)} – Gmlet</title>
 </head>
 <body style="margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif">
 ${snippets().inline}

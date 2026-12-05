@@ -1,7 +1,10 @@
-/*! Gmlet "Paddel-Duell" · Gmlets · MIT License */
+/*! Gmlet "Paddle Duel" · MIT License · https://github.com/monsterminister/gmlets */
 window.Gmlet = window.Gmlet || {};
-Gmlet.paddle = function (el) {
-  const W = 200, H = 120, P = 24, WIN = 7; // Spielfeld, Schlägerhöhe, Punkte zum Sieg
+Gmlet.paddle = function (el, o = {}) {
+  const W = 200, H = 120, P = 24, WIN = 7; // board size, paddle height, points to win
+  const T = /^de/.test(o.lang || document.documentElement.lang) // texts: German or English
+    ? ['Paddel-Duell', 'Pause', 'Gewonnen!', 'Verloren', `Maus, Finger oder ↑ ↓ · Wer zuerst ${WIN} hat`, 'Tippen oder Leertaste zum Spielen']
+    : ['Paddle Duel', 'Paused', 'You win!', 'You lose', `Mouse, finger or ↑ ↓ · First to ${WIN}`, 'Tap or press space to play'];
   const c = document.createElement('canvas'), x = c.getContext('2d');
   let k, ox, oy, fg, bg, ac, raf = 0, last = 0, state = 'ready', me, cpu, py, cy, b, up = 0, down = 0;
   if (getComputedStyle(el).position == 'static') el.style.position = 'relative';
@@ -20,13 +23,13 @@ Gmlet.paddle = function (el) {
   }
   function reset() { me = cpu = 0; py = cy = H / 2; serve(1); }
   function serve(d) { const a = Math.random() - .5; b = { x: W / 2, y: H / 2, vx: Math.cos(a) * 100 * d, vy: Math.sin(a) * 100 }; }
-  function bounce(p, d) { // Winkel hängt davon ab, wo der Ball den Schläger trifft
+  function bounce(p, d) { // the angle depends on where the ball hits the paddle
     const s = Math.min(Math.hypot(b.vx, b.vy) * 1.07, 280), a = (b.y - p) / (P / 2);
     b.vx = Math.cos(a) * s * d; b.vy = Math.sin(a) * s;
   }
   function update(dt) {
     py = clamp(py + (down - up) * 170 * dt, P / 2, H - P / 2);
-    const target = b.vx > 0 ? b.y : H / 2; // CPU folgt dem Ball, aber nur begrenzt schnell
+    const target = b.vx > 0 ? b.y : H / 2; // the CPU follows the ball, but with limited speed
     cy = clamp(cy + clamp((target - cy) * 5, -80, 80) * dt, P / 2, H - P / 2);
     const px = b.x;
     b.x += b.vx * dt; b.y += b.vy * dt;
@@ -49,9 +52,9 @@ Gmlet.paddle = function (el) {
     x.fillStyle = ac; x.fillRect(b.x - 2, b.y - 2, 4, 4);
     if (state == 'play') return;
     x.globalAlpha = .8; x.fillStyle = bg; x.fillRect(0, 0, W, H); x.globalAlpha = 1; x.fillStyle = fg;
-    text(state == 'over' ? (me > cpu ? 'Gewonnen!' : 'Verloren') : state == 'pause' ? 'Pause' : 'Paddel-Duell', 56, 16);
-    text(`Maus, Finger oder ↑ ↓ · Wer zuerst ${WIN} hat`, 76, 7);
-    text('Tippen oder Leertaste zum Spielen', 88, 7);
+    text(state == 'over' ? (me > cpu ? T[2] : T[3]) : state == 'pause' ? T[1] : T[0], 56, 16);
+    text(T[4], 76, 7);
+    text(T[5], 88, 7);
   }
 
   function loop(t) {

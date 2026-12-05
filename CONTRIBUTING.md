@@ -1,35 +1,40 @@
-# Ein Spiel beitragen
+# Contributing a game
 
-Danke, dass du mitmachst! Damit sich alle Gmlets gleich einbinden lassen, gelten ein paar einfache Regeln.
+Thanks for helping out! So that every gmlet can be embedded the same way, there are a few simple rules.
 
-## Regeln für ein Gamelet
+## Rules for a gamelet
 
-1. **Ein globaler Name**: Das Spiel hängt sich als Funktion an `window.Gmlet` an, z. B. `Gmlet.snake`. Sonst keine globalen Variablen.
-2. **Container statt Seite**: Die Funktion bekommt ein Element und zeichnet nur dort hinein. Sie füllt das Element komplett und reagiert auf Größenänderungen (`ResizeObserver`).
-3. **Gleiche API**: Die Funktion gibt `{ start, stop, destroy }` zurück. `destroy()` entfernt wirklich alles (Canvas, Event-Listener, Timer).
-4. **Startbildschirm**: Nach dem Aufruf zeigt das Spiel „Tippen zum Spielen“ und startet erst bei einer Eingabe oder bei `start()`.
-5. **Pause bei Fokusverlust**: Verliert das Element den Fokus, pausiert das Spiel.
-6. **Tastatur nur im Spiel**: Tastatur-Events werden am Element abgefangen (`tabIndex = 0`), nicht am `document`. So scrollt die Seite nicht ungewollt und mehrere Spiele stören sich nicht.
-7. **Touch**: Auf dem Handy spielbar, ohne dass die Seite mitscrollt (`touch-action: none`).
-8. **Farben**: `--gm-fg`, `--gm-bg`, `--gm-accent` lesen, mit sinnvollen Standardwerten.
-9. **Keine Abhängigkeiten, keine externen Requests**: keine Bibliotheken, keine Fonts von außen, kein Tracking.
-10. **Lizenzkopf**: erste Zeile `/*! Gmlet "Name" · Gmlets · MIT License */`.
-11. **Eigene Ideen**: Genres und Spielprinzipien sind frei, aber bitte keine Nachbauten konkreter Spiele mit deren Namen, Figuren oder Grafiken.
-12. **Highscores** nur in `localStorage` und unter einem eindeutigen Schlüssel, z. B. `gmletSnake`.
+1. **One global name**: the game attaches itself as a function to `window.Gmlet`, e.g. `Gmlet.snake`. No other globals.
+2. **Container, not page**: the function receives an element and only draws inside it. It fills the element completely and reacts to size changes (`ResizeObserver`).
+3. **Same API**: the signature is `Gmlet.<id>(el, options = {})` and it returns `{ start, stop, destroy }`. `destroy()` really removes everything (canvas, event listeners, timers).
+4. **Start screen**: after the call the game shows "tap to play" and only starts on input or on `start()`.
+5. **Pause on blur**: when the element loses focus, the game pauses.
+6. **Keyboard only inside the game**: keyboard events are handled on the element (`tabIndex = 0`), not on `document`. That way the page doesn't scroll by accident and several games don't interfere.
+7. **Touch**: playable on phones without the page scrolling along (`touch-action: none`).
+8. **Colours**: read `--gm-fg`, `--gm-bg`, `--gm-accent`, with sensible defaults.
+9. **Languages**: texts in English and German. Use German if `options.lang` or `<html lang>` starts with `de`, otherwise English.
+10. **No dependencies, no external requests**: no libraries, no external fonts, no tracking.
+11. **Licence header**: first line `/*! Gmlet "Name" · MIT License · https://github.com/monsterminister/gmlets */`.
+12. **Your own ideas**: genres and game mechanics are free to use, but please no clones of specific games with their names, characters or graphics.
+13. **High scores** only in `localStorage`, under a unique key such as `gmletSnake`.
+14. **Code comments in English.**
 
-## Kategorie wählen
+## Choosing a category
 
-- **Snippet**: Alles in einer Datei, rund 80 Zeilen. Muss als einzelner `<script>`-Block funktionieren.
-- **Single-File**: eine Datei, darf länger sein.
-- **Paket** oder **Mit Assets**: mehrere Dateien im Ordner `games/<id>/`. Beschreibe im Pull Request, wie man es einbindet.
+- **Snippet**: everything in one file, around 80 lines. Must work as a single `<script>` block.
+- **Single file**: one file, may be longer.
+- **Package** or **With assets**: several files in the folder `games/<id>/`. Describe in the pull request how to embed it.
 
-## Vorlage
+## Template
 
 ```js
-/*! Gmlet "Mein Spiel" · Gmlets · MIT License */
+/*! Gmlet "My Game" · MIT License · https://github.com/monsterminister/gmlets */
 window.Gmlet = window.Gmlet || {};
-Gmlet.meinspiel = function (el) {
-  const W = 200, H = 120; // logische Spielfeldgröße
+Gmlet.mygame = function (el, o = {}) {
+  const W = 200, H = 120; // logical board size
+  const T = /^de/.test(o.lang || document.documentElement.lang) // texts: German or English
+    ? ['Mein Spiel', 'Tippen zum Spielen']
+    : ['My Game', 'Tap to play'];
   const c = document.createElement('canvas'), x = c.getContext('2d');
   let k, ox, oy, fg, bg, ac, raf = 0, state = 'ready';
   if (getComputedStyle(el).position == 'static') el.style.position = 'relative';
@@ -47,12 +52,12 @@ Gmlet.meinspiel = function (el) {
   }
   function draw() {
     x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height);
-    x.setTransform(k, 0, 0, k, ox, oy); // ab hier in logischen Einheiten zeichnen
+    x.setTransform(k, 0, 0, k, ox, oy); // from here on, draw in logical units
     // …
   }
-  function go() { /* starten bzw. fortsetzen */ }
-  function pause() { /* pausieren */ }
-  function onKey(e) { /* Tastatur */ }
+  function go() { /* start or resume */ }
+  function pause() { /* pause */ }
+  function onKey(e) { /* keyboard */ }
 
   el.addEventListener('keydown', onKey); el.addEventListener('blur', pause);
   fit();
@@ -64,20 +69,20 @@ Gmlet.meinspiel = function (el) {
 };
 ```
 
-## Eintragen
+## Registering the game
 
-Füge dein Spiel in `games/games.json` hinzu:
+Add your game to `games/games.json`:
 
 ```json
 {
-  "id": "meinspiel",
-  "name": "Mein Spiel",
-  "file": "games/meinspiel/meinspiel.js",
+  "id": "mygame",
+  "file": "games/mygame/mygame.js",
   "category": "snippet",
-  "tags": ["Tastatur", "Touch", "Endlos"],
-  "description": "Ein Satz, worum es geht.",
-  "controls": "Wie man es steuert."
+  "tags": ["keyboard", "touch", "endless"],
+  "name": { "en": "My Game", "de": "Mein Spiel" },
+  "description": { "en": "One sentence about the game.", "de": "Ein Satz, worum es geht." },
+  "controls": { "en": "How to control it.", "de": "Wie man es steuert." }
 }
 ```
 
-Die `id` muss gleich dem Funktionsnamen sein (`Gmlet.meinspiel`). Teste das Spiel in der Spielwiese in allen Größen und im Modus „Als Ladebildschirm“, dann schick einen Pull Request.
+The `id` must match the function name (`Gmlet.mygame`). Tags are keys from the `tags` list at the top of `games.json`; add a new one there if you need it. Test the game in the playground in all sizes, in both languages and in "As loading screen" mode, then open a pull request.

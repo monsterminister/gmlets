@@ -1,8 +1,11 @@
-/*! Gmlet "Hüpfer" · Gmlets · MIT License */
+/*! Gmlet "Hopper" · MIT License · https://github.com/monsterminister/gmlets */
 window.Gmlet = window.Gmlet || {};
-Gmlet.runner = function (el) {
-  const W = 300, H = 100, G = 82;          // Spielfeld, Höhe des Bodens
-  const GRAV = 1100, JUMP = 330, SIZE = 10, PX = 30; // Schwerkraft, Sprungkraft, Spielergröße, Spieler-x
+Gmlet.runner = function (el, o = {}) {
+  const W = 300, H = 100, G = 82;          // board size, ground level
+  const GRAV = 1100, JUMP = 330, SIZE = 10, PX = 30; // gravity, jump force, player size, player x
+  const T = /^de/.test(o.lang || document.documentElement.lang) // texts: German or English
+    ? ['Hüpfer', 'Pause', 'Autsch!', 'Rekord', 'Leertaste, ↑ oder Tippen zum Springen']
+    : ['Hopper', 'Paused', 'Ouch!', 'Best', 'Space, ↑ or tap to jump'];
   const c = document.createElement('canvas'), x = c.getContext('2d');
   let k, ox, oy, fg, bg, ac, raf = 0, last = 0, state = 'ready', overAt = 0;
   let p, obs, speed, dist, next, stars;
@@ -28,12 +31,12 @@ Gmlet.runner = function (el) {
   const score = () => Math.floor(dist / 10);
   const onGround = () => p.y >= G - SIZE - .1;
 
-  // --- Spiellogik -------------------------------------------------------
+  // --- Game logic ---------------------------------------------------------
   function jump() { if (onGround()) p.vy = -JUMP; }
-  function cut() { if (p.vy < -120) p.vy = -120; } // kurz tippen = kleiner Sprung
+  function cut() { if (p.vy < -120) p.vy = -120; } // short tap = small jump
   function spawn() {
     obs.push({ x: W + 4, w: 6 + Math.random() * 14, h: 10 + Math.random() * 15 });
-    next = speed * (.55 + Math.random() * .9) + 40; // Abstand wächst mit dem Tempo
+    next = speed * (.55 + Math.random() * .9) + 40; // gaps grow with speed
   }
   function update(dt) {
     speed = Math.min(speed + 5 * dt, 340); dist += speed * dt;
@@ -44,7 +47,7 @@ Gmlet.runner = function (el) {
     obs.forEach(o => o.x -= speed * dt);
     obs = obs.filter(o => o.x + o.w > -5);
     stars.forEach(s => { s.x -= speed * s.s * dt; if (s.x < -2) s.x += W + 4; });
-    for (const o of obs) { // Kollision, mit 2 Einheiten Kulanz
+    for (const o of obs) { // collision, with 2 units of tolerance
       if (PX + 2 < o.x + o.w && PX + SIZE - 2 > o.x && p.y + SIZE - 2 > G - o.h) {
         state = 'over'; overAt = performance.now();
         if (score() > best) localStorage.gmletRunner = best = score();
@@ -52,7 +55,7 @@ Gmlet.runner = function (el) {
     }
   }
 
-  // --- Zeichnen ---------------------------------------------------------
+  // --- Drawing ------------------------------------------------------------
   function text(s, y, size) { x.font = `bold ${size}px system-ui,sans-serif`; x.fillText(s, W / 2, y); }
   function draw() {
     x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height);
@@ -67,15 +70,15 @@ Gmlet.runner = function (el) {
     x.save(); x.translate(PX + SIZE / 2, p.y + SIZE / 2); x.rotate(p.rot);
     x.fillStyle = ac; x.fillRect(-SIZE / 2, -SIZE / 2, SIZE, SIZE); x.restore();
     x.globalAlpha = .6; x.textAlign = 'right'; x.font = '8px system-ui,sans-serif';
-    x.fillText(`${score()}  ·  Rekord ${best}`, W - 4, 10); x.globalAlpha = 1;
+    x.fillText(`${score()}  ·  ${T[3]} ${best}`, W - 4, 10); x.globalAlpha = 1;
     if (state == 'play') return;
     x.globalAlpha = .8; x.fillStyle = bg; x.fillRect(0, 0, W, H); x.globalAlpha = 1; x.fillStyle = fg;
     x.textAlign = 'center';
-    text(state == 'over' ? `Autsch! · ${score()}` : state == 'pause' ? 'Pause' : 'Hüpfer', 42, 16);
-    text('Leertaste, ↑ oder Tippen zum Springen', 60, 8);
+    text(state == 'over' ? `${T[2]} · ${score()}` : state == 'pause' ? T[1] : T[0], 42, 16);
+    text(T[4], 60, 8);
   }
 
-  // --- Ablauf und Steuerung --------------------------------------------
+  // --- Loop and controls --------------------------------------------------
   function loop(t) {
     const dt = Math.max(0, Math.min((t - last) / 1000, 1 / 30)); last = t;
     update(dt); draw();
@@ -88,7 +91,7 @@ Gmlet.runner = function (el) {
   function pause() { cancelAnimationFrame(raf); raf = 0; if (state == 'play') state = 'pause'; draw(); }
   function press() {
     if (state == 'play') return jump();
-    if (state == 'over' && performance.now() - overAt < 500) return; // kein versehentlicher Neustart
+    if (state == 'over' && performance.now() - overAt < 500) return; // no accidental restart
     go(); jump();
   }
   function onKey(e) {

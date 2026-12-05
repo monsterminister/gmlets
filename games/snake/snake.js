@@ -1,7 +1,10 @@
-/*! Gmlet "Schlange" · Gmlets · MIT License */
+/*! Gmlet "Snake" · MIT License · https://github.com/monsterminister/gmlets */
 window.Gmlet = window.Gmlet || {};
-Gmlet.snake = function (el) {
-  const W = 20, H = 15, S = 10; // Spielfeld in Zellen, Zellgröße
+Gmlet.snake = function (el, o = {}) {
+  const W = 20, H = 15, S = 10; // board size in cells, cell size
+  const T = /^de/.test(o.lang || document.documentElement.lang) // texts: German or English
+    ? ['Schlange', 'Pause', 'Rekord', 'Taste oder Tippen zum Spielen']
+    : ['Snake', 'Paused', 'Best', 'Press a key or tap to play'];
   const c = document.createElement('canvas'), x = c.getContext('2d');
   let k, ox, oy, fg, bg, ac, t = 0, snake, dir, next, food, score, state = 'ready';
   let best = +localStorage.gmletSnake || 0;
@@ -45,12 +48,12 @@ Gmlet.snake = function (el) {
     x.fillStyle = ac; x.fillRect(food.x * S + 2, food.y * S + 2, S - 4, S - 4);
     x.fillStyle = fg; snake.forEach(p => x.fillRect(p.x * S + .5, p.y * S + .5, S - 1, S - 1));
     x.globalAlpha = .6; x.textAlign = 'left'; x.font = '8px system-ui,sans-serif';
-    x.fillText(`${score}  ·  Rekord ${best}`, 4, 10); x.globalAlpha = 1;
+    x.fillText(`${score}  ·  ${T[2]} ${best}`, 4, 10); x.globalAlpha = 1;
     if (state == 'play') return;
     x.globalAlpha = .8; x.fillStyle = bg; x.fillRect(0, 0, W * S, H * S); x.globalAlpha = 1;
     x.fillStyle = fg; x.textAlign = 'center';
-    text(state == 'over' ? `Game over · ${score}` : state == 'pause' ? 'Pause' : 'Schlange', 68, 18);
-    text('Taste oder Tippen zum Spielen', 88, 8);
+    text(state == 'over' ? `Game over · ${score}` : state == 'pause' ? T[1] : T[0], 68, 18);
+    text(T[3], 88, 8);
   }
 
   function go() {
@@ -67,7 +70,7 @@ Gmlet.snake = function (el) {
     if (e.key == ' ' && state == 'play') return pause();
     go(); if (d) turn(...d);
   }
-  let sx = 0, sy = 0; // Wischen auf Touchscreens
+  let sx = 0, sy = 0; // swipe on touch screens
   c.onpointerdown = e => { el.focus({ preventScroll: true }); sx = e.clientX; sy = e.clientY; };
   c.onpointerup = e => {
     const dx = e.clientX - sx, dy = e.clientY - sy;

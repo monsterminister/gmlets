@@ -1,80 +1,89 @@
 # Gmlets ▚
 
-**Mini-Spiele für Wartezeiten. Kopieren, einfügen, spielen.**
+**Tiny games for waiting times. Copy, paste, play.**
 
-Gmlets („Gamelets“) sind winzige Open-Source-Browserspiele für Ladebildschirme, lange Uploads, Installationen oder 404-Seiten. Jedes Spiel ist so gebaut, dass du es mit ein paar Zeilen Code in dein eigenes Projekt übernehmen kannst:
+🎮 **Playground:** https://monsterminister.github.io/gmlets/ · 🇩🇪 [Deutsche Version](README.de.md)
 
-- **Ohne Abhängigkeiten**: kein Framework, kein npm, kein Build-Schritt
-- **Ohne externe Requests**: keine Fonts, kein CDN, kein Tracking (DSGVO-freundlich, läuft offline)
-- **Einheitliche API**: `start()`, `stop()`, `destroy()`
-- **Passt sich an**: füllt seinen Container, funktioniert mit Tastatur, Maus und Touch
-- **Anpassbar**: Farben über CSS-Variablen
+Gmlets ("gamelets") are tiny open source browser games for loading screens, long uploads, installations or 404 pages. Every game is built so you can drop it into your own project with a few lines of code:
 
-## Schnellstart
+- **No dependencies**: no framework, no npm, no build step
+- **No external requests**: no fonts, no CDN, no tracking (privacy friendly, works offline)
+- **One API for all games**: `start()`, `stop()`, `destroy()`
+- **Adapts to its container**, works with keyboard, mouse and touch
+- **Customisable** colours via CSS variables
+- **English and German** texts built in
+
+## Quick start
 
 ```html
 <div id="gmlet" style="width:400px;height:300px"></div>
 <script src="snake.js"></script>
 <script>
   const game = Gmlet.snake(document.getElementById('gmlet'));
-  // später, wenn das Laden fertig ist:
+  // later, when loading is done:
   // game.destroy();
 </script>
 ```
 
-Bei Spielen der Kategorie *Snippet* kannst du den Code auch direkt in den `<script>`-Block kopieren. Dann brauchst du gar keine zusätzliche Datei.
+Games in the *Snippet* category can also be pasted straight into the `<script>` block, so you don't need an extra file at all.
 
-## Die Spielwiese
+## The playground
 
-`index.html` ist eine Übersicht, in der du alle Spiele ausprobieren, in verschiedenen Größen und als simulierten Ladebildschirm testen und den Code kopieren kannst.
+`index.html` is an overview where you can try every game, test it in different sizes and as a simulated loading screen, and copy the code. The interface can be switched between English and German.
 
-Lokal starten (die Übersicht lädt die Spiele per `fetch`, darum braucht sie einen Webserver):
+Run it locally (the overview loads the games with `fetch`, so it needs a web server):
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Dann <http://localhost:8080> öffnen. Für eine öffentliche Seite reicht GitHub Pages oder jeder andere statische Webspace.
+Then open <http://localhost:8080>. For a public site, GitHub Pages or any static web space is enough.
 
-## Kategorien
+## Categories
 
-| Kategorie | Bedeutung |
+| Category | Meaning |
 |---|---|
-| **Snippet** | Ein Copy-Paste-Block, rund 80 Zeilen, keine weiteren Dateien |
-| **Single-File** | Eine `.js`-Datei, keine weiteren Dateien |
-| **Paket** | Mehrere Dateien (JS, CSS, Sounds) |
-| **Mit Assets** | Mit Bildern, Sprites oder Sounds, als ZIP |
+| **Snippet** | One copy-and-paste block, around 80 lines, no extra files |
+| **Single file** | One `.js` file, no extra files |
+| **Package** | Several files (JS, CSS, sounds) |
+| **With assets** | With images, sprites or sounds, as a ZIP |
 
 ## API
 
 ```js
-const game = Gmlet.<id>(element); // zeichnet sich in das Element, wartet auf "Tippen zum Spielen"
-game.start();   // starten bzw. fortsetzen
-game.stop();    // pausieren (passiert auch automatisch, wenn das Spiel den Fokus verliert)
-game.destroy(); // alles entfernen: Canvas, Events, Timer
+const game = Gmlet.<id>(element, options); // draws into the element, waits for "tap to play"
+game.start();   // start or resume
+game.stop();    // pause (also happens automatically when the game loses focus)
+game.destroy(); // remove everything: canvas, events, timers
 ```
 
-Farben:
+Options (all optional):
+
+| Option | Meaning |
+|---|---|
+| `lang` | `'en'` or `'de'`. Without it, the game uses `<html lang>` of the page and falls back to English. |
+
+Colours:
 
 ```css
 #gmlet { --gm-fg: #222; --gm-bg: #fff; --gm-accent: #e4572e; }
 ```
 
-Hat der Container keine Höhe, setzt das Spiel selbst ein passendes Seitenverhältnis.
+If the container has no height, the game sets a matching aspect ratio itself.
 
-## Aufbau
+## Structure
 
 ```
-index.html            Spielwiese
-assets/               CSS und JS der Spielwiese
-games/games.json      Liste aller Spiele und Kategorien
-games/<id>/<id>.js    ein Spiel
+index.html            playground
+assets/               CSS and JS of the playground
+games/games.json      list of all games and categories (texts in en/de)
+games/<id>/<id>.js    one game
 ```
 
-## Mitmachen
+## Contributing
 
-Neue Spiele sind sehr willkommen, siehe [CONTRIBUTING.md](CONTRIBUTING.md).
+New games are very welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Lizenz
+## License
 
-[MIT](LICENSE): Code und Spiele dürfen frei verwendet, verändert und in eigene Projekte (auch kommerzielle) übernommen werden. Die Lizenzzeile im Kopf jeder Spieldatei sollte erhalten bleiben.
+[MIT](LICENSE): the code and games may be used, changed and included in your own projects (commercial ones too). Please keep the licence line at the top of each game file.
