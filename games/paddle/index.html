@@ -13,7 +13,7 @@
   <meta property="og:description" content="Your paddle against the computer. The further out you hit the ball, the steeper it flies. First to 7 points wins. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 93 lines, MIT licensed.">
   <meta property="og:url" content="https://monsterminister.github.io/gmlets/games/paddle/">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="../../assets/app.css?v=6">
+  <link rel="stylesheet" href="../../assets/app.css?v=7">
   <script>document.documentElement.dataset.theme = localStorage.gmletsTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Paddle Duel (Gmlet)", "description": "Your paddle against the computer. The further out you hit the ball, the steeper it flies. First to 7 points wins.", "url": "https://monsterminister.github.io/gmlets/games/paddle/", "codeRepository": "https://github.com/monsterminister/gmlets", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "JavaScript", "author": {"@type": "Person", "name": "monsterminister", "url": "https://github.com/monsterminister"}}</script>
 </head>
@@ -42,18 +42,9 @@
     <p class="facts"><b>93</b> lines · <b>2.2 kB</b> gzipped · Mouse · Touch · Keyboard · Rounds · no dependencies · MIT license</p>
 
     <section class="code-box">
-      <h2>Embed with one line</h2>
-      <p class="tab-info">The game is loaded from jsDelivr, a free open source CDN. This sends a request to an external server; for strict privacy (GDPR) copy the whole game below instead.</p>
-      <pre><code id="cdn">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@main/games/paddle/paddle.js&quot;&gt;&lt;/script&gt;
-&lt;script&gt;Gmlet.paddle(document.getElementById(&#x27;gmlet&#x27;));&lt;/script&gt;</code></pre>
-      <div class="code-actions"><button class="btn primary" data-copy="cdn">Copy</button></div>
-    </section>
-
-    <section class="code-box">
-      <h2>Copy the whole game</h2>
+      <h2>Copy the whole game (93 lines)</h2>
       <p class="tab-info">Everything in one block, no external requests. Paste it into your HTML page.</p>
-      <details><summary>Show code (93 lines)</summary><pre><code id="inline">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
+      <pre><code id="inline">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
 /*! Gmlet &quot;Paddle Duel&quot; · MIT License · https://github.com/monsterminister/gmlets */
 window.Gmlet = window.Gmlet || {};
@@ -149,12 +140,21 @@ Gmlet.paddle = function (el, o = {}) {
   };
 };
 Gmlet.paddle(document.getElementById(&#x27;gmlet&#x27;));
-&lt;/script&gt;</code></pre></details>
+&lt;/script&gt;</code></pre>
       <div class="code-actions">
         <button class="btn primary" data-copy="inline">Copy</button>
         <a class="btn" href="paddle.js" download>⬇ paddle.js</a>
         <a class="btn" href="https://github.com/monsterminister/gmlets/blob/main/games/paddle/paddle.js">Source on GitHub</a>
       </div>
+    </section>
+
+    <section class="code-box">
+      <h2>Embed with one line</h2>
+      <p class="tab-info">The game is loaded from jsDelivr, a free open source CDN. This sends a request to an external server; for strict privacy (GDPR) copy the whole game above instead.</p>
+      <pre><code id="cdn">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/games/paddle/paddle.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;Gmlet.paddle(document.getElementById(&#x27;gmlet&#x27;));&lt;/script&gt;</code></pre>
+      <div class="code-actions"><button class="btn primary" data-copy="cdn">Copy</button></div>
     </section>
 
     <section class="code-box">

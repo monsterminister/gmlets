@@ -1,8 +1,8 @@
 // Gmlets playground · MIT License · https://github.com/monsterminister/gmlets
 const $ = s => document.querySelector(s);
 const PROFILE = 'https://github.com/monsterminister', REPO = PROFILE + '/gmlets';
-const CDN = 'https://cdn.jsdelivr.net/gh/monsterminister/gmlets@main/'; // jsDelivr serves files straight from the GitHub repo
-const ui = { data: null, meta: null, game: null, src: {}, tab: 'cdn', size: 'tile', mode: 'normal', timer: 0 };
+const CDN = 'https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/'; // jsDelivr serves files straight from the GitHub repo, @1 = latest 1.x release
+const ui = { data: null, meta: null, game: null, src: {}, tab: 'inline', size: 'tile', mode: 'normal', timer: 0 };
 
 // --- Translations ----------------------------------------------------------
 const I18N = {

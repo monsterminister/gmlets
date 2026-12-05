@@ -13,7 +13,7 @@
   <meta property="og:description" content="Flap through the gaps between the block columns. Every column you pass is one point. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 98 lines, MIT licensed.">
   <meta property="og:url" content="https://monsterminister.github.io/gmlets/games/glider/">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="../../assets/app.css?v=6">
+  <link rel="stylesheet" href="../../assets/app.css?v=7">
   <script>document.documentElement.dataset.theme = localStorage.gmletsTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Gap Glider (Gmlet)", "description": "Flap through the gaps between the block columns. Every column you pass is one point.", "url": "https://monsterminister.github.io/gmlets/games/glider/", "codeRepository": "https://github.com/monsterminister/gmlets", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "JavaScript", "author": {"@type": "Person", "name": "monsterminister", "url": "https://github.com/monsterminister"}}</script>
 </head>
@@ -42,18 +42,9 @@
     <p class="facts"><b>98</b> lines · <b>2.1 kB</b> gzipped · One button · Touch · Endless · no dependencies · MIT license</p>
 
     <section class="code-box">
-      <h2>Embed with one line</h2>
-      <p class="tab-info">The game is loaded from jsDelivr, a free open source CDN. This sends a request to an external server; for strict privacy (GDPR) copy the whole game below instead.</p>
-      <pre><code id="cdn">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@main/games/glider/glider.js&quot;&gt;&lt;/script&gt;
-&lt;script&gt;Gmlet.glider(document.getElementById(&#x27;gmlet&#x27;));&lt;/script&gt;</code></pre>
-      <div class="code-actions"><button class="btn primary" data-copy="cdn">Copy</button></div>
-    </section>
-
-    <section class="code-box">
-      <h2>Copy the whole game</h2>
+      <h2>Copy the whole game (98 lines)</h2>
       <p class="tab-info">Everything in one block, no external requests. Paste it into your HTML page.</p>
-      <details><summary>Show code (98 lines)</summary><pre><code id="inline">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
+      <pre><code id="inline">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
 /*! Gmlet &quot;Gap Glider&quot; · MIT License · https://github.com/monsterminister/gmlets */
 window.Gmlet = window.Gmlet || {};
@@ -154,12 +145,21 @@ Gmlet.glider = function (el, o = {}) {
   };
 };
 Gmlet.glider(document.getElementById(&#x27;gmlet&#x27;));
-&lt;/script&gt;</code></pre></details>
+&lt;/script&gt;</code></pre>
       <div class="code-actions">
         <button class="btn primary" data-copy="inline">Copy</button>
         <a class="btn" href="glider.js" download>⬇ glider.js</a>
         <a class="btn" href="https://github.com/monsterminister/gmlets/blob/main/games/glider/glider.js">Source on GitHub</a>
       </div>
+    </section>
+
+    <section class="code-box">
+      <h2>Embed with one line</h2>
+      <p class="tab-info">The game is loaded from jsDelivr, a free open source CDN. This sends a request to an external server; for strict privacy (GDPR) copy the whole game above instead.</p>
+      <pre><code id="cdn">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/games/glider/glider.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;Gmlet.glider(document.getElementById(&#x27;gmlet&#x27;));&lt;/script&gt;</code></pre>
+      <div class="code-actions"><button class="btn primary" data-copy="cdn">Copy</button></div>
     </section>
 
     <section class="code-box">

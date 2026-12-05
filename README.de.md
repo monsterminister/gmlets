@@ -19,9 +19,11 @@ Am schnellsten geht es mit einer Zeile über das CDN jsDelivr, ganz ohne Downloa
 
 ```html
 <div id="gmlet" style="width:400px;height:300px"></div>
-<script src="https://cdn.jsdelivr.net/gh/monsterminister/gmlets@main/games/snake/snake.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/games/snake/snake.js"></script>
 <script>Gmlet.snake(document.getElementById('gmlet'), { lang: 'de' });</script>
 ```
+
+`@1` liefert immer die neueste 1.x-Version: Fehlerbehebungen kommen automatisch, aber nichts geht kaputt. Eine feste Version bekommst du mit `@1.0.0`, den neuesten Stand mit `@main`.
 
 Dabei wird die Datei von einem externen Server geladen. Wenn es ganz ohne externe Requests gehen soll (z. B. wegen DSGVO), nimm eine eigene Kopie:
 

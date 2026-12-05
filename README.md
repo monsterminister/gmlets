@@ -19,9 +19,11 @@ The fastest way is one line from the jsDelivr CDN, nothing to download:
 
 ```html
 <div id="gmlet" style="width:400px;height:300px"></div>
-<script src="https://cdn.jsdelivr.net/gh/monsterminister/gmlets@main/games/snake/snake.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/games/snake/snake.js"></script>
 <script>Gmlet.snake(document.getElementById('gmlet'));</script>
 ```
+
+`@1` always gives you the latest 1.x release, so fixes arrive automatically but nothing breaks. Pin an exact version with `@1.0.0`, or use `@main` for the newest code.
 
 This loads the file from an external server. If you want no external requests at all (e.g. for GDPR), use your own copy:
 
