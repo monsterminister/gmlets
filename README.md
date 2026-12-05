@@ -43,7 +43,7 @@ Then open <http://localhost:8080>. For a public site, GitHub Pages or any static
 
 | Category | Meaning |
 |---|---|
-| **Snippet** | One copy-and-paste block, around 80 lines, no extra files |
+| **Snippet** | One copy-and-paste block, up to about 100 lines, no extra files |
 | **Single file** | One `.js` file, no extra files |
 | **Package** | Several files (JS, CSS, sounds) |
 | **With assets** | With images, sprites or sounds, as a ZIP |

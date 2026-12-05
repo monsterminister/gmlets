@@ -21,7 +21,7 @@ Thanks for helping out! So that every gmlet can be embedded the same way, there 
 
 ## Choosing a category
 
-- **Snippet**: everything in one file, around 80 lines. Must work as a single `<script>` block.
+- **Snippet**: everything in one file, up to about 100 lines. Must work as a single `<script>` block.
 - **Single file**: one file, may be longer.
 - **Package** or **With assets**: several files in the folder `games/<id>/`. Describe in the pull request how to embed it.
 

@@ -47,7 +47,7 @@ Dann <http://localhost:8080> öffnen.
 
 | Kategorie | Bedeutung |
 |---|---|
-| **Snippet** | Ein Copy-Paste-Block, rund 80 Zeilen, keine weiteren Dateien |
+| **Snippet** | Ein Copy-Paste-Block, bis etwa 100 Zeilen, keine weiteren Dateien |
 | **Single-File** | Eine `.js`-Datei, keine weiteren Dateien |
 | **Paket** | Mehrere Dateien (JS, CSS, Sounds) |
 | **Mit Assets** | Mit Bildern, Sprites oder Sounds, als ZIP |
