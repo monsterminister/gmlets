@@ -21,7 +21,7 @@ Thanks for helping out! So that every gmlet can be embedded the same way, there 
 
 ## Choosing a category
 
-- **Snippet**: everything in one file that works as a single `<script>` block. Use `"category": "snippet"`; the playground sorts it into S (up to 50 lines), M (up to 120) or L (up to 250) by counting the lines.
+- **Snippet**: everything in one file that works as a single `<script>` block. Use `"category": "snippet"`; the playground sorts it into Small (up to 50 lines), Medium (up to 120) or Large Snippet (up to 250) by counting the lines.
 - **Package** or **With assets**: several files in the folder `games/<id>/`. Describe in the pull request how to embed it.
 
 ## Template

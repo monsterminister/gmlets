@@ -1,6 +1,6 @@
 // Gmlets playground · MIT License · https://github.com/monsterminister/gmlets
 const $ = s => document.querySelector(s);
-const REPO = 'https://github.com/monsterminister/gmlets';
+const PROFILE = 'https://github.com/monsterminister', REPO = PROFILE + '/gmlets';
 const ui = { data: null, meta: null, game: null, src: {}, tab: 'inline', size: 'tile', mode: 'normal', timer: 0 };
 
 // --- Translations ----------------------------------------------------------
@@ -15,7 +15,7 @@ const I18N = {
     modeNormal: 'Normal', modeLoader: 'As loading screen', restart: '↻ Restart',
     tabInline: 'Inline', tabFile: 'As a file', tabLoader: 'Loading screen', tabApi: 'API', tabSource: 'Source',
     copy: 'Copy', copied: 'Copied ✓', dlJs: '⬇ .js file', dlHtml: '⬇ Demo HTML',
-    footer: `Gmlets is <a href="${REPO}">open source on GitHub</a> (MIT). All games run locally in your browser, without tracking.`,
+    footer: `Gmlets is <a href="${REPO}">open source on GitHub</a> (MIT), made by <a href="${PROFILE}">monsterminister</a>. All games run locally in your browser, without tracking.`,
     empty: 'Nothing here yet. Your game?',
     lines: 'lines',
     infoInline: 'Everything in one block: paste it into your HTML page, done.',
@@ -60,7 +60,7 @@ game.destroy(); // remove everything: canvas, events, timers
     modeNormal: 'Normal', modeLoader: 'Als Ladebildschirm', restart: '↻ Neu laden',
     tabInline: 'Inline', tabFile: 'Als Datei', tabLoader: 'Ladebildschirm', tabApi: 'API', tabSource: 'Quellcode',
     copy: 'Kopieren', copied: 'Kopiert ✓', dlJs: '⬇ .js-Datei', dlHtml: '⬇ Demo-HTML',
-    footer: `Gmlets ist <a href="${REPO}">Open Source auf GitHub</a> (MIT). Alle Spiele laufen lokal im Browser, ohne Tracking.`,
+    footer: `Gmlets ist <a href="${REPO}">Open Source auf GitHub</a> (MIT), gemacht von <a href="${PROFILE}">monsterminister</a>. Alle Spiele laufen lokal im Browser, ohne Tracking.`,
     empty: 'Noch leer. Dein Spiel?',
     lines: 'Zeilen',
     infoInline: 'Alles in einem Block: einfach in deine HTML-Seite einfügen, fertig.',

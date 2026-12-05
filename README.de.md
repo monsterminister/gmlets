@@ -47,13 +47,13 @@ Dann <http://localhost:8080> öffnen.
 
 | Kategorie | Bedeutung |
 |---|---|
-| **Snippet S** | Ein Copy-Paste-Block, bis 50 Zeilen |
-| **Snippet M** | Ein Copy-Paste-Block, bis 120 Zeilen |
-| **Snippet L** | Ein Copy-Paste-Block, bis 250 Zeilen |
+| **Small Snippet** | Ein Copy-Paste-Block, bis 50 Zeilen |
+| **Medium Snippet** | Ein Copy-Paste-Block, bis 120 Zeilen |
+| **Large Snippet** | Ein Copy-Paste-Block, bis 250 Zeilen |
 | **Paket** | Mehrere Dateien (JS, CSS, Sounds) |
 | **Mit Assets** | Mit Bildern, Sprites oder Sounds, als ZIP |
 
-Die Snippet-Größe (S, M, L) wird nicht von Hand vergeben: Die Spielwiese zählt die Zeilen jedes Spiels.
+Die Snippet-Größe (Small, Medium, Large) wird nicht von Hand vergeben: Die Spielwiese zählt die Zeilen jedes Spiels.
 
 ## API
 

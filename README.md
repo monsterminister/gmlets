@@ -43,13 +43,13 @@ Then open <http://localhost:8080>. For a public site, GitHub Pages or any static
 
 | Category | Meaning |
 |---|---|
-| **Snippet S** | One copy-and-paste block, up to 50 lines |
-| **Snippet M** | One copy-and-paste block, up to 120 lines |
-| **Snippet L** | One copy-and-paste block, up to 250 lines |
+| **Small Snippet** | One copy-and-paste block, up to 50 lines |
+| **Medium Snippet** | One copy-and-paste block, up to 120 lines |
+| **Large Snippet** | One copy-and-paste block, up to 250 lines |
 | **Package** | Several files (JS, CSS, sounds) |
 | **With assets** | With images, sprites or sounds, as a ZIP |
 
-The snippet size (S, M, L) is not set by hand: the playground counts the lines of each game.
+The snippet size (small, medium, large) is not set by hand: the playground counts the lines of each game.
 
 ## API
 

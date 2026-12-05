@@ -4,8 +4,8 @@
       "id": "snippet-s",
       "maxLines": 50,
       "name": {
-        "en": "Snippet S",
-        "de": "Snippet S"
+        "en": "Small Snippet",
+        "de": "Small Snippet"
       },
       "description": {
         "en": "Up to 50 lines. Fits on one screen.",
@@ -16,8 +16,8 @@
       "id": "snippet-m",
       "maxLines": 120,
       "name": {
-        "en": "Snippet M",
-        "de": "Snippet M"
+        "en": "Medium Snippet",
+        "de": "Medium Snippet"
       },
       "description": {
         "en": "Up to 120 lines. The typical gamelet.",
@@ -28,8 +28,8 @@
       "id": "snippet-l",
       "maxLines": 250,
       "name": {
-        "en": "Snippet L",
-        "de": "Snippet L"
+        "en": "Large Snippet",
+        "de": "Large Snippet"
       },
       "description": {
         "en": "Up to 250 lines. More content, still one block to copy.",
@@ -91,9 +91,77 @@
     "lives": {
       "en": "Lives",
       "de": "Leben"
+    },
+    "reaction": {
+      "en": "Reaction",
+      "de": "Reaktion"
+    },
+    "memory": {
+      "en": "Memory",
+      "de": "Gedächtnis"
     }
   },
   "games": [
+    {
+      "id": "quicktap",
+      "file": "games/quicktap/quicktap.js",
+      "category": "snippet",
+      "tags": [
+        "reaction",
+        "one-button",
+        "touch"
+      ],
+      "name": "Quick Tap",
+      "description": {
+        "en": "Reaction test: wait until the board lights up, then tap as fast as you can. Tap too early and it does not count.",
+        "de": "Reaktionstest: Warte, bis das Feld aufleuchtet, und tippe dann so schnell du kannst. Zu früh getippt zählt nicht."
+      },
+      "controls": {
+        "en": "Tap, space or Enter.",
+        "de": "Tippen, Leertaste oder Enter."
+      }
+    },
+    {
+      "id": "whack",
+      "file": "games/whack/whack.js",
+      "category": "snippet",
+      "tags": [
+        "reaction",
+        "mouse",
+        "touch",
+        "keyboard",
+        "rounds"
+      ],
+      "name": "Whack-a-Block",
+      "description": {
+        "en": "A block pops up somewhere in the 3×3 grid, hit it before it drops again. 30 seconds per round, it gets faster with every hit.",
+        "de": "Irgendwo im 3×3-Feld springt ein Block hoch, triff ihn, bevor er wieder verschwindet. 30 Sekunden pro Runde, mit jedem Treffer wird es schneller."
+      },
+      "controls": {
+        "en": "Tap or click the block, or use the number keys 1–9 (numpad layout).",
+        "de": "Block antippen oder anklicken, alternativ Zifferntasten 1–9 (wie am Nummernblock)."
+      }
+    },
+    {
+      "id": "echo",
+      "file": "games/echo/echo.js",
+      "category": "snippet",
+      "tags": [
+        "memory",
+        "touch",
+        "keyboard",
+        "endless"
+      ],
+      "name": "Echo Blocks",
+      "description": {
+        "en": "Memory game: the blocks light up in a sequence, repeat it. Every round adds one more step.",
+        "de": "Gedächtnisspiel: Die Blöcke leuchten in einer Reihenfolge auf, tippe sie nach. Jede Runde kommt ein Schritt dazu."
+      },
+      "controls": {
+        "en": "Tap the blocks or press 1–4.",
+        "de": "Blöcke antippen oder 1–4 drücken."
+      }
+    },
     {
       "id": "snake",
       "file": "games/snake/snake.js",
@@ -229,6 +297,26 @@
       "controls": {
         "en": "Space, ↑ or tap. P or Esc pauses.",
         "de": "Leertaste, ↑ oder Tippen. P oder Esc pausiert."
+      }
+    },
+    {
+      "id": "cubehop",
+      "file": "games/cubehop/cubehop.js",
+      "category": "snippet",
+      "tags": [
+        "3d",
+        "keyboard",
+        "touch",
+        "endless"
+      ],
+      "name": "Cube Hop",
+      "description": {
+        "en": "Isometric: hop your cube forward across grass, roads and rivers. Dodge the cars, ride the logs, walk around the trees. Endless and random.",
+        "de": "Isometrisch: Hüpf mit deinem Würfel über Wiesen, Straßen und Flüsse. Weich den Autos aus, fahr auf Baumstämmen mit, geh um die Bäume herum. Endlos und zufällig."
+      },
+      "controls": {
+        "en": "Arrow keys or WASD (↑ is forward). On phones tap to hop forward or swipe diagonally. Space pauses.",
+        "de": "Pfeiltasten oder WASD (↑ ist vorwärts). Am Handy tippen zum Vorwärtshüpfen oder diagonal wischen. Leertaste pausiert."
       }
     }
   ]
