@@ -1,0 +1,37 @@
+{
+  "categories": [
+    { "id": "snippet", "name": "Snippet", "description": "Ein einziger Copy-Paste-Block ohne weitere Dateien. Rund 80 Zeilen." },
+    { "id": "single", "name": "Single-File", "description": "Eine .js-Datei zum Einbinden, ohne weitere Dateien." },
+    { "id": "package", "name": "Paket", "description": "Mehrere Dateien, z. B. JavaScript, CSS und Sounds." },
+    { "id": "assets", "name": "Mit Assets", "description": "Spiele mit Bildern, Sprites oder Sounds, als ZIP." }
+  ],
+  "games": [
+    {
+      "id": "snake",
+      "name": "Schlange",
+      "file": "games/snake/snake.js",
+      "category": "snippet",
+      "tags": ["Tastatur", "Touch", "Endlos"],
+      "description": "Friss die Punkte und werde länger. Wer sich selbst beißt, verliert. Die Ränder führen auf die andere Seite.",
+      "controls": "Pfeiltasten oder WASD, am Handy wischen. Leertaste pausiert."
+    },
+    {
+      "id": "paddle",
+      "name": "Paddel-Duell",
+      "file": "games/paddle/paddle.js",
+      "category": "snippet",
+      "tags": ["Maus", "Touch", "Tastatur", "Runden"],
+      "description": "Schläger gegen Computer. Je weiter außen du den Ball triffst, desto steiler fliegt er. Wer zuerst 7 Punkte hat, gewinnt.",
+      "controls": "Maus oder Finger bewegen, alternativ ↑ ↓ oder W S. Leertaste pausiert."
+    },
+    {
+      "id": "runner",
+      "name": "Hüpfer",
+      "file": "games/runner/runner.js",
+      "category": "single",
+      "tags": ["Ein-Knopf", "Touch", "Endlos"],
+      "description": "Endlos-Runner: Spring über die Hindernisse, das Tempo steigt langsam. Kurz tippen ergibt einen kleinen Sprung, lang drücken einen hohen.",
+      "controls": "Leertaste, ↑ oder Tippen. P oder Esc pausiert."
+    }
+  ]
+}

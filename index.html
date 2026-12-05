@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gmlets – Mini-Spiele für Wartezeiten</title>
+  <meta name="description" content="Open-Source-Mini-Spiele zum Kopieren und Einbinden: für Ladebildschirme, Wartezeiten und Installationen.">
+  <link rel="stylesheet" href="assets/app.css">
+  <script>document.documentElement.dataset.theme = localStorage.gmletsTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./"><span class="logo-mark">▚</span> Gmlets</a>
+    <p class="tagline">Mini-Spiele für Wartezeiten. Kopieren, einfügen, spielen.</p>
+    <div class="top-actions">
+      <a class="btn ghost" href="CONTRIBUTING.md">Spiel beitragen</a>
+      <button class="btn ghost icon" id="theme" title="Hell/Dunkel umschalten" aria-label="Hell/Dunkel umschalten">◐</button>
+    </div>
+  </header>
+
+  <main class="layout" id="main">
+    <aside class="sidebar">
+      <div class="intro">
+        <b>Ohne Abhängigkeiten, ohne Build, ohne externe Requests.</b>
+        Jedes Spiel hat dieselbe API und passt sich an seinen Container an.
+      </div>
+      <nav id="list" aria-label="Spiele"></nav>
+    </aside>
+
+    <section class="detail">
+      <div class="detail-head">
+        <div>
+          <h1 id="g-name">…</h1>
+          <p id="g-desc"></p>
+          <p class="controls"><span>Steuerung:</span> <span id="g-controls"></span></p>
+        </div>
+        <span id="g-cat" class="badge"></span>
+      </div>
+
+      <div class="toolbar">
+        <div class="seg" id="sizes" role="group" aria-label="Größe">
+          <button data-size="tile" class="on">Kachel</button>
+          <button data-size="phone">Handy</button>
+          <button data-size="wide">Breit</button>
+          <button data-size="full">Voll</button>
+        </div>
+        <div class="seg" id="modes" role="group" aria-label="Modus">
+          <button data-mode="normal" class="on">Normal</button>
+          <button data-mode="loader">Als Ladebildschirm</button>
+        </div>
+        <button class="btn" id="restart">↻ Neu laden</button>
+      </div>
+
+      <div class="stage"><div id="frame" class="frame size-tile"></div></div>
+
+      <div class="code-box">
+        <div class="code-head">
+          <div class="tabs" id="tabs" role="tablist">
+            <button data-tab="inline" class="on">Inline</button>
+            <button data-tab="file">Als Datei</button>
+            <button data-tab="loader">Ladebildschirm</button>
+            <button data-tab="api">API</button>
+            <button data-tab="source">Quellcode</button>
+          </div>
+          <div class="stats" id="stats"></div>
+        </div>
+        <p class="tab-info" id="tab-info"></p>
+        <pre><code id="code"></code></pre>
+        <div class="code-actions">
+          <button class="btn primary" id="copy">Kopieren</button>
+          <button class="btn" id="dl-js">⬇ .js-Datei</button>
+          <button class="btn" id="dl-html">⬇ Demo-HTML</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Gmlets ist Open Source (MIT). Alle Spiele laufen lokal im Browser, ohne Tracking.
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
