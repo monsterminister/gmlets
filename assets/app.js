@@ -110,6 +110,13 @@ async function init() {
       <pre>cd gmlets\npython3 -m http.server 8080</pre><p>${t('fatalOpen')}</p></div>`;
     return;
   }
+  // Load all game sources up front: snippets are sorted into S/M/L by their line count
+  await Promise.all(ui.data.games.map(async g => {
+    ui.src[g.id] = await (await fetch(g.file, { cache: 'no-cache' })).text();
+    if (g.category != 'snippet') return;
+    const lines = ui.src[g.id].trim().split('\n').length, tiers = ui.data.categories.filter(c => c.maxLines);
+    g.category = (tiers.find(c => lines <= c.maxLines) || tiers[tiers.length - 1]).id;
+  }));
   bindUi();
   applyLang();
   const id = location.hash.slice(1);
@@ -149,18 +156,15 @@ function renderHead() {
   document.title = `${L(meta.name)} – Gmlets`;
 }
 
-async function select(id) {
+function select(id) {
   const meta = ui.data.games.find(g => g.id == id);
   ui.meta = meta;
   history.replaceState(null, '', '#' + id);
   markActive(); renderHead();
-  if (!ui.src[id]) {
-    ui.src[id] = await (await fetch(meta.file, { cache: 'no-cache' })).text();
-    // run exactly the code that is shown, so preview and code view never differ
+  if (!window.Gmlet || !Gmlet[id]) { // run exactly the code that is shown, so preview and code view never differ
     const s = document.createElement('script');
     s.textContent = ui.src[id]; document.head.append(s);
   }
-  if (ui.meta !== meta) return; // another game was selected in the meantime
   mount(); renderCode(); renderStats();
 }
 
@@ -303,7 +307,7 @@ function bindUi() {
   $('#lang').onclick = () => {
     document.documentElement.lang = localStorage.gmletsLang = lang() == 'de' ? 'en' : 'de';
     applyLang();
-    if (ui.meta && ui.src[ui.meta.id]) { renderHead(); mount(); renderCode(); renderStats(); }
+    if (ui.meta) { renderHead(); mount(); renderCode(); renderStats(); }
   };
 
   $('#copy').onclick = async () => {

@@ -1,25 +1,39 @@
 {
   "categories": [
     {
-      "id": "snippet",
+      "id": "snippet-s",
+      "maxLines": 50,
       "name": {
-        "en": "Snippet",
-        "de": "Snippet"
+        "en": "Snippet S",
+        "de": "Snippet S"
       },
       "description": {
-        "en": "A single copy-and-paste block, no extra files. Up to about 100 lines.",
-        "de": "Ein einziger Copy-Paste-Block ohne weitere Dateien. Bis etwa 100 Zeilen."
+        "en": "Up to 50 lines. Fits on one screen.",
+        "de": "Bis 50 Zeilen. Passt auf einen Bildschirm."
       }
     },
     {
-      "id": "single",
+      "id": "snippet-m",
+      "maxLines": 120,
       "name": {
-        "en": "Single file",
-        "de": "Single-File"
+        "en": "Snippet M",
+        "de": "Snippet M"
       },
       "description": {
-        "en": "One .js file to include, no extra files.",
-        "de": "Eine .js-Datei zum Einbinden, ohne weitere Dateien."
+        "en": "Up to 120 lines. The typical gamelet.",
+        "de": "Bis 120 Zeilen. Das typische Gamelet."
+      }
+    },
+    {
+      "id": "snippet-l",
+      "maxLines": 250,
+      "name": {
+        "en": "Snippet L",
+        "de": "Snippet L"
+      },
+      "description": {
+        "en": "Up to 250 lines. More content, still one block to copy.",
+        "de": "Bis 250 Zeilen. Mehr Inhalt, aber immer noch ein Block zum Kopieren."
       }
     },
     {
@@ -201,7 +215,7 @@
     {
       "id": "runner",
       "file": "games/runner/runner.js",
-      "category": "single",
+      "category": "snippet",
       "tags": [
         "one-button",
         "touch",

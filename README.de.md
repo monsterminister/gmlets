@@ -25,7 +25,7 @@ Gmlets („Gamelets“) sind winzige Open-Source-Browserspiele für Ladebildschi
 </script>
 ```
 
-Bei Spielen der Kategorie *Snippet* kannst du den Code auch direkt in den `<script>`-Block kopieren. Dann brauchst du gar keine zusätzliche Datei.
+Jedes Snippet kannst du auch direkt in den `<script>`-Block kopieren. Dann brauchst du gar keine zusätzliche Datei.
 
 ## Sprache
 
@@ -47,10 +47,13 @@ Dann <http://localhost:8080> öffnen.
 
 | Kategorie | Bedeutung |
 |---|---|
-| **Snippet** | Ein Copy-Paste-Block, bis etwa 100 Zeilen, keine weiteren Dateien |
-| **Single-File** | Eine `.js`-Datei, keine weiteren Dateien |
+| **Snippet S** | Ein Copy-Paste-Block, bis 50 Zeilen |
+| **Snippet M** | Ein Copy-Paste-Block, bis 120 Zeilen |
+| **Snippet L** | Ein Copy-Paste-Block, bis 250 Zeilen |
 | **Paket** | Mehrere Dateien (JS, CSS, Sounds) |
 | **Mit Assets** | Mit Bildern, Sprites oder Sounds, als ZIP |
+
+Die Snippet-Größe (S, M, L) wird nicht von Hand vergeben: Die Spielwiese zählt die Zeilen jedes Spiels.
 
 ## API
 

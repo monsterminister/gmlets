@@ -2,7 +2,7 @@
 :root {
   --bg: #f6f5f2; --panel: #ffffff; --line: #e4e2dc; --text: #1d1d1f; --muted: #6b6a66;
   --accent: #e4572e; --accent-soft: #fbe5dd; --code: #f1efea;
-  --c-snippet: #2a9d8f; --c-single: #3a6ea5; --c-package: #e9a23b; --c-assets: #c0507a;
+  --c-snippet-s: #2a9d8f; --c-snippet-m: #3a6ea5; --c-snippet-l: #7b61c4; --c-package: #e9a23b; --c-assets: #c0507a;
   /* Colours for the games */
   --gm-fg: #1d1d1f; --gm-bg: #ffffff; --gm-accent: #e4572e;
   --radius: 12px;
@@ -56,8 +56,9 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .cat h3 small { margin-left: auto; color: var(--muted); font-weight: 500; }
 .cat > p { margin: 2px 0 8px; font-size: 13px; color: var(--muted); }
 .dot { width: 10px; height: 10px; border-radius: 3px; }
-.dot.snippet, .badge.snippet { background: var(--c-snippet); }
-.dot.single, .badge.single { background: var(--c-single); }
+.dot.snippet-s, .badge.snippet-s { background: var(--c-snippet-s); }
+.dot.snippet-m, .badge.snippet-m { background: var(--c-snippet-m); }
+.dot.snippet-l, .badge.snippet-l { background: var(--c-snippet-l); }
 .dot.package, .badge.package { background: var(--c-package); }
 .dot.assets, .badge.assets { background: var(--c-assets); }
 
@@ -109,10 +110,10 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .loader-btns { display: flex; gap: 6px; }
 .hint { color: var(--muted); }
 .spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent); animation: spin .8s linear infinite; }
-.spinner.done { animation: none; border-color: var(--c-snippet); background: var(--c-snippet); }
+.spinner.done { animation: none; border-color: var(--c-snippet-s); background: var(--c-snippet-s); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .loader-closed { height: 100%; display: grid; place-content: center; text-align: center; gap: 6px; padding: 16px; color: var(--gm-fg); font-size: 14px; }
-.loader-closed .check { font-size: 34px; color: var(--c-snippet); }
+.loader-closed .check { font-size: 34px; color: var(--c-snippet-s); }
 .loader-closed p { margin: 0 0 6px; }
 
 /* --- Code --- */

@@ -25,7 +25,7 @@ Gmlets ("gamelets") are tiny open source browser games for loading screens, long
 </script>
 ```
 
-Games in the *Snippet* category can also be pasted straight into the `<script>` block, so you don't need an extra file at all.
+Every snippet can also be pasted straight into the `<script>` block, so you don't need an extra file at all.
 
 ## The playground
 
@@ -43,10 +43,13 @@ Then open <http://localhost:8080>. For a public site, GitHub Pages or any static
 
 | Category | Meaning |
 |---|---|
-| **Snippet** | One copy-and-paste block, up to about 100 lines, no extra files |
-| **Single file** | One `.js` file, no extra files |
+| **Snippet S** | One copy-and-paste block, up to 50 lines |
+| **Snippet M** | One copy-and-paste block, up to 120 lines |
+| **Snippet L** | One copy-and-paste block, up to 250 lines |
 | **Package** | Several files (JS, CSS, sounds) |
 | **With assets** | With images, sprites or sounds, as a ZIP |
+
+The snippet size (S, M, L) is not set by hand: the playground counts the lines of each game.
 
 ## API
 
