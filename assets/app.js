@@ -36,7 +36,7 @@ function renderList() {
     const list = games.filter(g => g.category == cat.id);
     const items = list.length
       ? list.map(g => `<button class="game-btn" data-id="${g.id}"><b>${g.name}</b><span>${g.tags.join(' · ')}</span></button>`).join('')
-      : `<a class="empty" href="CONTRIBUTING.md">Noch leer. Dein Spiel?</a>`;
+      : `<a class="empty" href="https://github.com/monsterminister/gmlets/blob/main/CONTRIBUTING.md">Noch leer. Dein Spiel?</a>`;
     return `<section class="cat"><h3><span class="dot ${cat.id}"></span>${cat.name}<small>${list.length}</small></h3>
       <p>${cat.description}</p>${items}</section>`;
   }).join('');
