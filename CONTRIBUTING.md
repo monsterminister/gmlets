@@ -12,7 +12,7 @@ Thanks for helping out! So that every gmlet can be embedded the same way, there 
 6. **Keyboard only inside the game**: keyboard events are handled on the element (`tabIndex = 0`), not on `document`. That way the page doesn't scroll by accident and several games don't interfere.
 7. **Touch**: playable on phones without the page scrolling along (`touch-action: none`).
 8. **Colours**: read `--gm-fg`, `--gm-bg`, `--gm-accent`, with sensible defaults.
-9. **Languages**: texts in English and German. Use German if `options.lang` or `<html lang>` starts with `de`, otherwise English.
+9. **Languages**: the game name stays English everywhere. All other texts come in English and German. Use German if `options.lang` or `<html lang>` starts with `de`, otherwise English.
 10. **No dependencies, no external requests**: no libraries, no external fonts, no tracking.
 11. **Licence header**: first line `/*! Gmlet "Name" · MIT License · https://github.com/monsterminister/gmlets */`.
 12. **Your own ideas**: genres and game mechanics are free to use, but please no clones of specific games with their names, characters or graphics.
@@ -33,8 +33,8 @@ window.Gmlet = window.Gmlet || {};
 Gmlet.mygame = function (el, o = {}) {
   const W = 200, H = 120; // logical board size
   const T = /^de/.test(o.lang || document.documentElement.lang) // texts: German or English
-    ? ['Mein Spiel', 'Tippen zum Spielen']
-    : ['My Game', 'Tap to play'];
+    ? ['Pause', 'Tippen zum Spielen']
+    : ['Paused', 'Tap to play'];
   const c = document.createElement('canvas'), x = c.getContext('2d');
   let k, ox, oy, fg, bg, ac, raf = 0, state = 'ready';
   if (getComputedStyle(el).position == 'static') el.style.position = 'relative';
@@ -79,7 +79,7 @@ Add your game to `games/games.json`:
   "file": "games/mygame/mygame.js",
   "category": "snippet",
   "tags": ["keyboard", "touch", "endless"],
-  "name": { "en": "My Game", "de": "Mein Spiel" },
+  "name": "My Game",
   "description": { "en": "One sentence about the game.", "de": "Ein Satz, worum es geht." },
   "controls": { "en": "How to control it.", "de": "Wie man es steuert." }
 }

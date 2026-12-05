@@ -3,7 +3,7 @@ window.Gmlet = window.Gmlet || {};
 Gmlet.snake = function (el, o = {}) {
   const W = 20, H = 15, S = 10; // board size in cells, cell size
   const T = /^de/.test(o.lang || document.documentElement.lang) // texts: German or English
-    ? ['Schlange', 'Pause', 'Rekord', 'Taste oder Tippen zum Spielen']
+    ? ['Snake', 'Pause', 'Rekord', 'Taste oder Tippen zum Spielen']
     : ['Snake', 'Paused', 'Best', 'Press a key or tap to play'];
   const c = document.createElement('canvas'), x = c.getContext('2d');
   let k, ox, oy, fg, bg, ac, t = 0, snake, dir, next, food, score, state = 'ready';

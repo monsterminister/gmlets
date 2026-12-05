@@ -4,7 +4,7 @@ Gmlet.runner = function (el, o = {}) {
   const W = 300, H = 100, G = 82;          // board size, ground level
   const GRAV = 1100, JUMP = 330, SIZE = 10, PX = 30; // gravity, jump force, player size, player x
   const T = /^de/.test(o.lang || document.documentElement.lang) // texts: German or English
-    ? ['Hüpfer', 'Pause', 'Autsch!', 'Rekord', 'Leertaste, ↑ oder Tippen zum Springen']
+    ? ['Hopper', 'Pause', 'Autsch!', 'Rekord', 'Leertaste, ↑ oder Tippen zum Springen']
     : ['Hopper', 'Paused', 'Ouch!', 'Best', 'Space, ↑ or tap to jump'];
   const c = document.createElement('canvas'), x = c.getContext('2d');
   let k, ox, oy, fg, bg, ac, raf = 0, last = 0, state = 'ready', overAt = 0;

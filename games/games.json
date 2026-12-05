@@ -2,40 +2,94 @@
   "categories": [
     {
       "id": "snippet",
-      "name": { "en": "Snippet", "de": "Snippet" },
-      "description": { "en": "A single copy-and-paste block, no extra files. Around 80 lines.", "de": "Ein einziger Copy-Paste-Block ohne weitere Dateien. Rund 80 Zeilen." }
+      "name": {
+        "en": "Snippet",
+        "de": "Snippet"
+      },
+      "description": {
+        "en": "A single copy-and-paste block, no extra files. Around 80 lines.",
+        "de": "Ein einziger Copy-Paste-Block ohne weitere Dateien. Rund 80 Zeilen."
+      }
     },
     {
       "id": "single",
-      "name": { "en": "Single file", "de": "Single-File" },
-      "description": { "en": "One .js file to include, no extra files.", "de": "Eine .js-Datei zum Einbinden, ohne weitere Dateien." }
+      "name": {
+        "en": "Single file",
+        "de": "Single-File"
+      },
+      "description": {
+        "en": "One .js file to include, no extra files.",
+        "de": "Eine .js-Datei zum Einbinden, ohne weitere Dateien."
+      }
     },
     {
       "id": "package",
-      "name": { "en": "Package", "de": "Paket" },
-      "description": { "en": "Several files, e.g. JavaScript, CSS and sounds.", "de": "Mehrere Dateien, z. B. JavaScript, CSS und Sounds." }
+      "name": {
+        "en": "Package",
+        "de": "Paket"
+      },
+      "description": {
+        "en": "Several files, e.g. JavaScript, CSS and sounds.",
+        "de": "Mehrere Dateien, z. B. JavaScript, CSS und Sounds."
+      }
     },
     {
       "id": "assets",
-      "name": { "en": "With assets", "de": "Mit Assets" },
-      "description": { "en": "Games with images, sprites or sounds, as a ZIP.", "de": "Spiele mit Bildern, Sprites oder Sounds, als ZIP." }
+      "name": {
+        "en": "With assets",
+        "de": "Mit Assets"
+      },
+      "description": {
+        "en": "Games with images, sprites or sounds, as a ZIP.",
+        "de": "Spiele mit Bildern, Sprites oder Sounds, als ZIP."
+      }
     }
   ],
   "tags": {
-    "keyboard": { "en": "Keyboard", "de": "Tastatur" },
-    "mouse": { "en": "Mouse", "de": "Maus" },
-    "touch": { "en": "Touch", "de": "Touch" },
-    "one-button": { "en": "One button", "de": "Ein-Knopf" },
-    "endless": { "en": "Endless", "de": "Endlos" },
-    "rounds": { "en": "Rounds", "de": "Runden" }
+    "keyboard": {
+      "en": "Keyboard",
+      "de": "Tastatur"
+    },
+    "mouse": {
+      "en": "Mouse",
+      "de": "Maus"
+    },
+    "touch": {
+      "en": "Touch",
+      "de": "Touch"
+    },
+    "one-button": {
+      "en": "One button",
+      "de": "Ein-Knopf"
+    },
+    "endless": {
+      "en": "Endless",
+      "de": "Endlos"
+    },
+    "rounds": {
+      "en": "Rounds",
+      "de": "Runden"
+    },
+    "3d": {
+      "en": "Pseudo-3D",
+      "de": "Pseudo-3D"
+    },
+    "lives": {
+      "en": "Lives",
+      "de": "Leben"
+    }
   },
   "games": [
     {
       "id": "snake",
       "file": "games/snake/snake.js",
       "category": "snippet",
-      "tags": ["keyboard", "touch", "endless"],
-      "name": { "en": "Snake", "de": "Schlange" },
+      "tags": [
+        "keyboard",
+        "touch",
+        "endless"
+      ],
+      "name": "Snake",
       "description": {
         "en": "Eat the dots and grow longer. Bite yourself and you lose. The edges wrap around to the other side.",
         "de": "Friss die Punkte und werde länger. Wer sich selbst beißt, verliert. Die Ränder führen auf die andere Seite."
@@ -49,8 +103,13 @@
       "id": "paddle",
       "file": "games/paddle/paddle.js",
       "category": "snippet",
-      "tags": ["mouse", "touch", "keyboard", "rounds"],
-      "name": { "en": "Paddle Duel", "de": "Paddel-Duell" },
+      "tags": [
+        "mouse",
+        "touch",
+        "keyboard",
+        "rounds"
+      ],
+      "name": "Paddle Duel",
       "description": {
         "en": "Your paddle against the computer. The further out you hit the ball, the steeper it flies. First to 7 points wins.",
         "de": "Schläger gegen Computer. Je weiter außen du den Ball triffst, desto steiler fliegt er. Wer zuerst 7 Punkte hat, gewinnt."
@@ -61,11 +120,94 @@
       }
     },
     {
+      "id": "blockrush",
+      "file": "games/blockrush/blockrush.js",
+      "category": "snippet",
+      "tags": [
+        "3d",
+        "keyboard",
+        "touch",
+        "endless"
+      ],
+      "name": "Block Rush",
+      "description": {
+        "en": "Pseudo-3D: rows of blocks race towards you in three lanes. Switch lanes to dodge them, the speed keeps increasing.",
+        "de": "Pseudo-3D: Blockreihen rasen in drei Spuren auf dich zu. Wechsle die Spur, um auszuweichen, das Tempo steigt laufend."
+      },
+      "controls": {
+        "en": "← → or A D, tap the left or right half on phones. Space pauses.",
+        "de": "← → oder A D, am Handy linke oder rechte Hälfte tippen. Leertaste pausiert."
+      }
+    },
+    {
+      "id": "stacker",
+      "file": "games/stacker/stacker.js",
+      "category": "snippet",
+      "tags": [
+        "3d",
+        "one-button",
+        "touch",
+        "endless"
+      ],
+      "name": "Slab Stacker",
+      "description": {
+        "en": "Isometric tower: a slab slides back and forth, drop it onto the tower. Whatever hangs over the edge is cut off. Hit it exactly for a perfect stack.",
+        "de": "Isometrischer Turm: Eine Platte gleitet hin und her, setz sie auf den Turm. Was übersteht, wird abgeschnitten. Genau getroffen gibt es einen perfekten Stapel."
+      },
+      "controls": {
+        "en": "Tap, space or Enter. P or Esc pauses.",
+        "de": "Tippen, Leertaste oder Enter. P oder Esc pausiert."
+      }
+    },
+    {
+      "id": "bricks",
+      "file": "games/bricks/bricks.js",
+      "category": "snippet",
+      "tags": [
+        "mouse",
+        "touch",
+        "keyboard",
+        "lives"
+      ],
+      "name": "Brick Bash",
+      "description": {
+        "en": "Knock out the wall of bricks with the ball. The angle depends on where the ball hits your paddle. Every new wall is a little faster.",
+        "de": "Schieß die Ziegelwand mit dem Ball ab. Der Winkel hängt davon ab, wo der Ball deinen Schläger trifft. Jede neue Wand ist etwas schneller."
+      },
+      "controls": {
+        "en": "Move mouse or finger, or use ← → or A D. Space pauses.",
+        "de": "Maus oder Finger bewegen, alternativ ← → oder A D. Leertaste pausiert."
+      }
+    },
+    {
+      "id": "glider",
+      "file": "games/glider/glider.js",
+      "category": "snippet",
+      "tags": [
+        "one-button",
+        "touch",
+        "endless"
+      ],
+      "name": "Gap Glider",
+      "description": {
+        "en": "Flap through the gaps between the block columns. Every column you pass is one point.",
+        "de": "Flieg durch die Lücken zwischen den Blocksäulen. Jede passierte Säule bringt einen Punkt."
+      },
+      "controls": {
+        "en": "Tap, space or ↑. P or Esc pauses.",
+        "de": "Tippen, Leertaste oder ↑. P oder Esc pausiert."
+      }
+    },
+    {
       "id": "runner",
       "file": "games/runner/runner.js",
       "category": "single",
-      "tags": ["one-button", "touch", "endless"],
-      "name": { "en": "Hopper", "de": "Hüpfer" },
+      "tags": [
+        "one-button",
+        "touch",
+        "endless"
+      ],
+      "name": "Hopper",
       "description": {
         "en": "Endless runner: jump over the obstacles while the speed slowly increases. A short tap makes a small jump, holding makes a high one.",
         "de": "Endlos-Runner: Spring über die Hindernisse, das Tempo steigt langsam. Kurz tippen ergibt einen kleinen Sprung, lang drücken einen hohen."

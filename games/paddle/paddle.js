@@ -3,7 +3,7 @@ window.Gmlet = window.Gmlet || {};
 Gmlet.paddle = function (el, o = {}) {
   const W = 200, H = 120, P = 24, WIN = 7; // board size, paddle height, points to win
   const T = /^de/.test(o.lang || document.documentElement.lang) // texts: German or English
-    ? ['Paddel-Duell', 'Pause', 'Gewonnen!', 'Verloren', `Maus, Finger oder ↑ ↓ · Wer zuerst ${WIN} hat`, 'Tippen oder Leertaste zum Spielen']
+    ? ['Paddle Duel', 'Pause', 'Gewonnen!', 'Verloren', `Maus, Finger oder ↑ ↓ · Wer zuerst ${WIN} hat`, 'Tippen oder Leertaste zum Spielen']
     : ['Paddle Duel', 'Paused', 'You win!', 'You lose', `Mouse, finger or ↑ ↓ · First to ${WIN}`, 'Tap or press space to play'];
   const c = document.createElement('canvas'), x = c.getContext('2d');
   let k, ox, oy, fg, bg, ac, raf = 0, last = 0, state = 'ready', me, cpu, py, cy, b, up = 0, down = 0;
