@@ -2,7 +2,7 @@
 
 **Mini-Spiele für Wartezeiten. Kopieren, einfügen, spielen.**
 
-🎮 **Spielwiese:** https://monsterminister.github.io/gmlets/ · 🇬🇧 [English version](README.md)
+🎮 **Spielwiese:** https://monsterminister.github.io/gmlets/ · 🧰 [Weitere Projekte von Martin Schenk](https://monsterminister.github.io/) · 🇬🇧 [English version](README.md)
 
 Gmlets („Gamelets“) sind winzige Open-Source-Browserspiele für Ladebildschirme, lange Uploads, Installationen oder 404-Seiten. Jedes Spiel ist so gebaut, dass du es mit ein paar Zeilen Code in dein eigenes Projekt übernehmen kannst:
 
@@ -120,3 +120,5 @@ Die Spiele werden kuratiert, Pull Requests werden daher nicht übernommen. Spiel
 ## Lizenz
 
 [MIT](LICENSE): Code und Spiele dürfen frei verwendet, verändert und in eigene Projekte (auch kommerzielle) übernommen werden. Die Lizenzzeile im Kopf jeder Spieldatei sollte erhalten bleiben.
+
+Gemacht von [Martin Schenk](https://monsterminister.github.io/) · [Weitere Projekte](https://monsterminister.github.io/)

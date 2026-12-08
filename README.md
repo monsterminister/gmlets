@@ -2,7 +2,7 @@
 
 **Tiny games for waiting times. Copy, paste, play.**
 
-🎮 **Playground:** https://monsterminister.github.io/gmlets/ · 🇩🇪 [Deutsche Version](README.de.md)
+🎮 **Playground:** https://monsterminister.github.io/gmlets/ · 🧰 [More projects by Martin Schenk](https://monsterminister.github.io/) · 🇩🇪 [Deutsche Version](README.de.md)
 
 Gmlets ("gamelets") are tiny open source browser games for loading screens, long uploads, installations or 404 pages. Every game is built so you can drop it into your own project with a few lines of code:
 
@@ -134,3 +134,5 @@ The games are curated, so pull requests are not merged. Game ideas and bug repor
 ## License
 
 [MIT](LICENSE): the code and games may be used, changed and included in your own projects (commercial ones too). Please keep the licence line at the top of each game file.
+
+Made by [Martin Schenk](https://monsterminister.github.io/) · [More projects](https://monsterminister.github.io/)
