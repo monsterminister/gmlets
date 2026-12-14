@@ -8,26 +8,28 @@ Gmlet.highscore = function (id, el, o = {}) {
     you: 'Dein Ergebnis: ', dup: 'mit diesem Namen schon ', empty: 'Noch keine Einträge', local: 'Nur in diesem Browser', load: 'Wird geladen …', err: 'Highscore gerade nicht erreichbar', lost: 'Nur Siege kommen in die Liste' }
     : { title: 'Highscore', save: 'Save', again: 'Play again', back: 'Back to the game', roll: 'Roll another name', close: 'Close',
     you: 'Your result: ', dup: 'this name already has ', empty: 'No entries yet', local: 'Only in this browser', load: 'Loading …', err: 'Highscore not available right now', lost: 'Only wins make the list' };
-  // Players roll a name instead of typing one, so nobody can enter anything indecent. Only the three numbers
-  // are stored; both languages have the same order. If you change the number of words, change highscore.php too.
-  const ADJ = (de ? 'Flotter,Verschlafener,Mutiger,Schlauer,Fröhlicher,Leiser,Tapferer,Lustiger,Geduldiger,Neugieriger,Gemütlicher,Funkelnder,Freundlicher,Höflicher,Kühner,Bunter,Goldener,Silberner,Tanzender,Singender,Fliegender,Hüpfender,Träumender,Lachender,Galaktischer,Kosmischer,Magischer,Legendärer,Königlicher,Eleganter,Genialer,Fleißiger,Hungriger,Pfiffiger,Zufriedener,Verblüffter,Entspannter,Sagenhafter,Rätselhafter,Flinker'
-    : 'Speedy,Sleepy,Brave,Clever,Cheerful,Quiet,Gallant,Funny,Patient,Curious,Cozy,Sparkling,Friendly,Polite,Bold,Colourful,Golden,Silver,Dancing,Singing,Flying,Hopping,Dreaming,Laughing,Galactic,Cosmic,Magic,Legendary,Royal,Elegant,Brilliant,Busy,Hungry,Nifty,Happy,Puzzled,Relaxed,Fabulous,Mysterious,Swift').split(',');
-  const ANI = (de ? 'Dachs,Otter,Fuchs,Igel,Bär,Wolf,Hase,Luchs,Hamster,Pinguin,Papagei,Frosch,Falke,Adler,Uhu,Specht,Storch,Rabe,Delfin,Oktopus,Krebs,Käfer,Elch,Hirsch,Tiger,Löwe,Leopard,Panda,Koala,Gepard,Waschbär,Maulwurf,Marder,Pfau,Schwan,Kranich,Seehund,Kakadu,Tukan,Drache'
-    : 'Badger,Otter,Fox,Hedgehog,Bear,Wolf,Hare,Lynx,Hamster,Penguin,Parrot,Frog,Falcon,Eagle,Owl,Woodpecker,Stork,Raven,Dolphin,Octopus,Crab,Beetle,Moose,Stag,Tiger,Lion,Leopard,Panda,Koala,Cheetah,Raccoon,Mole,Marten,Peacock,Swan,Crane,Seal,Cockatoo,Toucan,Dragon').split(',');
-  const NONUM = [14, 18, 28, 69, 88]; // numbers with a second meaning
+  // Players roll a name instead of typing one, so nobody can enter anything indecent. Only the two positions
+  // are stored, so both languages need the same order. If you change the number of words, change highscore.php too.
+  const ADJ = (de ? 'Flotter,Verschlafener,Mutiger,Schlauer,Fröhlicher,Leiser,Tapferer,Lustiger,Geduldiger,Neugieriger,Gemütlicher,Funkelnder,Freundlicher,Höflicher,Kühner,Bunter,Goldener,Silberner,Tanzender,Singender,Fliegender,Hüpfender,Träumender,Lachender,Galaktischer,Kosmischer,Magischer,Legendärer,Königlicher,Eleganter,Genialer,Fleißiger,Hungriger,Pfiffiger,Zufriedener,Verblüffter,Entspannter,Sagenhafter,Rätselhafter,Flinker,Abenteuerlicher,Aufgeweckter,Ausgeschlafener,Begeisterter,Bescheidener,Charmanter,Eifriger,Einfallsreicher,Entschlossener,Fantastischer,Fairer,Geschickter,Glänzender,Glücklicher,Großartiger,Gutmütiger,Heiterer,Hilfsbereiter,Kreativer,Listiger,Musikalischer,Nachdenklicher,Optimistischer,Poetischer,Putziger,Rasanter,Ruhiger,Sanfter,Schneller,Staunender,Strahlender,Sportlicher,Tüftelnder,Treuer,Unermüdlicher,Verspielter,Vergnügter,Wachsamer,Wandernder,Winkender'
+    : 'Speedy,Sleepy,Brave,Clever,Cheerful,Quiet,Gallant,Funny,Patient,Curious,Cozy,Sparkling,Friendly,Polite,Bold,Colourful,Golden,Silver,Dancing,Singing,Flying,Hopping,Dreaming,Laughing,Galactic,Cosmic,Magic,Legendary,Royal,Elegant,Brilliant,Busy,Hungry,Nifty,Happy,Puzzled,Relaxed,Fabulous,Mysterious,Swift,Adventurous,Bright,Rested,Thrilled,Modest,Charming,Eager,Inventive,Determined,Fantastic,Fair,Skilful,Shiny,Lucky,Great,Kind,Jolly,Helpful,Creative,Crafty,Musical,Thoughtful,Optimistic,Poetic,Cute,Rapid,Calm,Gentle,Fast,Amazed,Radiant,Sporty,Tinkering,Loyal,Tireless,Playful,Merry,Alert,Wandering,Waving').split(',');
+  const ANI = (de ? 'Dachs,Otter,Fuchs,Igel,Bär,Wolf,Hase,Luchs,Hamster,Pinguin,Papagei,Frosch,Falke,Adler,Uhu,Specht,Storch,Rabe,Delfin,Oktopus,Krebs,Käfer,Elch,Hirsch,Tiger,Löwe,Leopard,Panda,Koala,Gepard,Waschbär,Maulwurf,Marder,Pfau,Schwan,Kranich,Seehund,Kakadu,Tukan,Drache,Alligator,Albatros,Bison,Dackel,Dalmatiner,Dingo,Fasan,Fink,Flamingo,Gecko,Goldfisch,Grashüpfer,Hai,Hummer,Husky,Jaguar,Kiwi,Kojote,Kolibri,Kondor,Kuckuck,Lachs,Leguan,Marienkäfer,Orca,Pelikan,Pudel,Puma,Salamander,Schmetterling,Schwertfisch,Seestern,Siebenschläfer,Skorpion,Spatz,Steinbock,Strauß,Tapir,Thunfisch,Zaunkönig'
+    : 'Badger,Otter,Fox,Hedgehog,Bear,Wolf,Hare,Lynx,Hamster,Penguin,Parrot,Frog,Falcon,Eagle,Owl,Woodpecker,Stork,Raven,Dolphin,Octopus,Crab,Beetle,Moose,Stag,Tiger,Lion,Leopard,Panda,Koala,Cheetah,Raccoon,Mole,Marten,Peacock,Swan,Crane,Seal,Cockatoo,Toucan,Dragon,Alligator,Albatross,Bison,Dachshund,Dalmatian,Dingo,Pheasant,Finch,Flamingo,Gecko,Goldfish,Grasshopper,Shark,Lobster,Husky,Jaguar,Kiwi,Coyote,Hummingbird,Condor,Cuckoo,Salmon,Iguana,Ladybird,Orca,Pelican,Poodle,Puma,Salamander,Butterfly,Swordfish,Starfish,Dormouse,Scorpion,Sparrow,Ibex,Ostrich,Tapir,Tuna,Wren').split(',');
   const asc = id == 'quicktap' || id == 'paddle'; // here the shortest time wins
   const better = (a, b) => asc ? a < b : a > b;
   const fmt = s => id == 'quicktap' ? s + ' ms' : id == 'paddle' ? (s / 1000).toFixed(1).replace('.', de ? ',' : '.') + ' s' : String(s);
-  const label = n => `${ADJ[n[0]]} ${ANI[n[1]]} ${n[2]}`, same = (a, b) => a.join() == b.join();
-  const valid = n => Array.isArray(n) && n.length == 3 && ADJ[n[0]] && ANI[n[1]] && n[2] > 0 && n[2] < 100 && !NONUM.includes(n[2]);
+  const label = n => `${ADJ[n[0]]} ${ANI[n[1]]}`, same = (a, b) => a.join() == b.join();
+  const valid = n => Array.isArray(n) && n.length > 1 && ADJ[n[0]] && ANI[n[1]];
   const rnd = n => Math.random() * n | 0;
-  function roll() { let n; do n = [rnd(ADJ.length), rnd(ANI.length), 1 + rnd(99)]; while (!valid(n)); return n; }
   const read = (key, fallback) => { try { return JSON.parse(localStorage[key]) || fallback; } catch (e) { return fallback; } };
-  let name = read('gmletName', null); if (!valid(name)) name = roll();
 
   // --- Storage: your server or this browser ------------------------------------
-  let list = null, failed = false; // entries { n: [adjective, animal, number], s: score }, best first
-  const clean = l => l.filter(e => e && valid(e.n) && e.s > 0).map(e => ({ n: e.n, s: +e.s }));
+  let list = null, failed = false; // entries { n: [adjective, animal], s: score }, best first
+  const clean = l => l.filter(e => e && valid(e.n) && e.s > 0).map(e => ({ n: e.n.slice(0, 2), s: +e.s })) // up to v1.3 names had a number
+    .filter((e, i, all) => all.findIndex(x => same(x.n, e.n)) == i);
+  const taken = n => list && list.some(e => same(e.n, n));
+  function roll() { let n; do n = [rnd(ADJ.length), rnd(ANI.length)]; while (taken(n)); return n; }
+  const own = read('gmletName', null); // the name saved last time is suggested again
+  let name = valid(own) ? own.slice(0, 2) : roll(), mineYet = valid(own);
   function insert(l, e) { // every name appears once, with its best score
     const old = l.find(x => same(x.n, e.n));
     if (old && !better(e.s, old.s)) return l;
@@ -48,7 +50,7 @@ Gmlet.highscore = function (id, el, o = {}) {
   let calls = 0;
   async function load(entry) {
     const call = ++calls; // only the latest answer counts
-    try { const l = await request(entry); if (dead || call != calls) return; list = l; failed = false; if (entry) saved = true; }
+    try { const l = await request(entry); if (dead || call != calls) return; list = l; failed = false; if (entry) saved = mineYet = true; else if (!mineYet && taken(name)) name = roll(); }
     catch (e) { if (call != calls) return; failed = true; }
     if (!dead) { busy = false; render(); }
   }
@@ -81,7 +83,7 @@ Gmlet.highscore = function (id, el, o = {}) {
   el.append(gel, bar, panel);
 
   function render() {
-    bar.replaceChildren(make('span', '', '🏆 ' + T.title), make('span', '', list && list[0] ? `1. ${label(list[0].n)} · ${fmt(list[0].s)}` : ''));
+    bar.replaceChildren(make('span', '', '🏆 ' + T.title), make('span', '', list && list[0] ? `${fmt(list[0].s)} · ${label(list[0].n)}` : ''));
     if (panel.hidden) return;
     const mine = score > 0 && { n: name, s: score }, old = mine && list && list.find(e => same(e.n, name));
     const fits = mine && !saved && list && list.filter(e => !better(score, e.s)).length < TOP; // good enough for the list?
@@ -95,7 +97,7 @@ Gmlet.highscore = function (id, el, o = {}) {
     const info = failed ? (mine && !saved ? T.you + fmt(score) + ' · ' : '') + T.err : !list ? T.load : beaten ? `${T.you}${fmt(score)} · ${T.dup}${fmt(old.s)}` : ended && !score && id == 'paddle' ? T.lost
       : ended && !fits && !saved ? T.you + fmt(score) : !rows.length ? T.empty : o.url ? '' : T.local;
     if (fits) {
-      const dice = make('button', '', '🎲', () => { if (!busy) { name = roll(); render(); } }); dice.title = T.roll; dice.setAttribute('aria-label', T.roll); foot.append(dice);
+      const dice = make('button', '', '🎲', () => { if (!busy) { name = roll(); mineYet = false; render(); } }); dice.title = T.roll; dice.setAttribute('aria-label', T.roll); foot.append(dice);
       if (!beaten) foot.append(make('button', 'main', T.save, () => {
         if (busy) return; busy = true; localStorage.gmletName = JSON.stringify(name); load({ n: name, s: score });
       }));

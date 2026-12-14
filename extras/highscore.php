@@ -5,7 +5,7 @@
  * Put this file on your web space (PHP 7.4 or newer, no database needed) and pass its address to the extension:
  *   Gmlet.highscore('snake', element, { url: '/highscore.php' });
  * The scores are stored next to it in highscore-data.php, so PHP needs write access to this folder.
- * Only the rolled name (three numbers) and the score are stored: no IP address, no time, no player id.
+ * Only the rolled name (two numbers) and the score are stored: no IP address, no time, no player id.
  *
  * Scores are calculated in the browser and can be faked by anyone with some know-how. The limits below only catch
  * the clumsy attempts, so don't use this list for competitions with prizes.
@@ -13,8 +13,8 @@
 const ADMIN_KEY = '';      // at least 8 characters: opens highscore.php?admin, where you can delete entries
 const KEEP = 10;           // entries per game
 const RATE = 300;          // saved scores in 10 minutes, for all players together (so no IP address is needed)
-const ADJECTIVES = 40;     // number of words in highscore.js
-const ANIMALS = 40;
+const ADJECTIVES = 80;     // number of words in highscore.js
+const ANIMALS = 80;
 const GAMES = [            // id => [shortest time wins?, lowest, highest plausible score]
     'quicktap' => [true, 100, 10000], 'paddle' => [true, 10000, 3600000], // milliseconds
     'whack' => [false, 1, 150], 'echo' => [false, 1, 100], 'snake' => [false, 1, 297], 'blockrush' => [false, 1, 20000],
@@ -30,9 +30,22 @@ function fail(int $status, string $message): void {
     exit(json_encode(['error' => $message]));
 }
 
+/** Version 1.3 stored names with a number, and 1.3.0 also hashed IP addresses and times. Keeps only name and score. */
+function convert(array $old): array {
+    $scores = [];
+    foreach ($old['scores'] as $game => $list) {
+        $scores[$game] = [];
+        foreach ($list as $e) { // best first, so the first entry of a name is the one to keep
+            $n = array_slice($e['n'], 0, 2);
+            if (!in_array($n, array_column($scores[$game], 'n'), true)) $scores[$game][] = ['n' => $n, 's' => $e['s']];
+        }
+    }
+    return ['v' => 2, 'scores' => $scores, 'window' => $old['window']];
+}
+
 /** Reads the data; with $change, it is locked, changed and written back. */
 function data(?callable $change = null): array {
-    $empty = ['scores' => [], 'window' => [0, 0]]; // window: start time and number of saved scores
+    $empty = ['v' => 2, 'scores' => [], 'window' => [0, 0]]; // v: file format, window: start time and number of saved scores
     if (!$change && !is_file(FILE)) return $empty;
     $f = @fopen(FILE, $change ? 'c+' : 'r');
     if (!$f || !flock($f, $change ? LOCK_EX : LOCK_SH)) fail(500, 'storage not available');
@@ -41,18 +54,14 @@ function data(?callable $change = null): array {
     if ($raw !== '') {
         $data = json_decode(substr($raw, strlen(GUARD)), true);
         if (!is_array($data)) fail(500, 'data file is damaged'); // never overwrite it silently
-        $data += $empty;
+        $data += ['v' => 1] + $empty;
     }
-    if (!$change && isset($data['salt'])) { // file from version 1.3.0: remove hashed IP addresses and times
+    if (!$change && $data['v'] < 2) { // file from version 1.3: convert it once
         fclose($f);
         return data(fn($d) => $d);
     }
     if ($change) {
-        unset($data['rate'], $data['salt']);
-        foreach ($data['scores'] as &$list) {
-            $list = array_map(fn($e) => ['n' => $e['n'], 's' => $e['s']], $list);
-        }
-        unset($list);
+        if ($data['v'] < 2) $data = convert($data);
         $data = $change($data);
         rewind($f);
         ftruncate($f, 0);
@@ -108,9 +117,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $n = $in['n'] ?? null;
     $s = $in['s'] ?? null;
     if (!is_int($s) || $s < $min || $s > $max) fail(422, 'invalid score');
-    if (!is_array($n) || array_keys($n) !== [0, 1, 2] || array_filter($n, 'is_int') !== $n
-        || $n[0] < 0 || $n[0] >= ADJECTIVES || $n[1] < 0 || $n[1] >= ANIMALS
-        || $n[2] < 1 || $n[2] > 99 || in_array($n[2], [14, 18, 28, 69, 88], true)) fail(422, 'invalid name');
+    if (!is_array($n) || array_keys($n) !== [0, 1] || array_filter($n, 'is_int') !== $n
+        || $n[0] < 0 || $n[0] >= ADJECTIVES || $n[1] < 0 || $n[1] >= ANIMALS) fail(422, 'invalid name');
 
     $data = data(function ($d) use ($game, $asc, $n, $s) {
         // Rate limit for the whole list, counted without looking at who sends the score
