@@ -84,7 +84,7 @@ Eine optionale Erweiterung für alle Spiele: Eine Leiste unter dem Spiel führt 
 - **Mit dem Button „Mir ist langweilig“:** zusätzlich `extras/highscore.js` laden und `Gmlet.bored({ highscore: '/highscore.php' })` aufrufen.
 - **Wertung:** Die höchste Punktezahl gewinnt. Bei Quick Tap zählt die kürzeste Reaktionszeit, bei Paddle Duel der schnellste Sieg.
 - **Einträge löschen:** `ADMIN_KEY` in `highscore.php` setzen und `highscore.php?admin` öffnen.
-- **Datenschutz:** Gespeichert werden gewürfelter Name, Punkte und Zeitpunkt. Um die Zahl der Anfragen zu begrenzen, kommt ein Hash der IP-Adresse (mit Salt) dazu; Hashes, die älter als 10 Minuten sind, werden beim nächsten Eintrag entfernt.
+- **Datenschutz:** Gespeichert werden nur der gewürfelte Name und die Punkte, keine IP-Adresse, kein Zeitpunkt und keine Kennung des Spielers. Den gewürfelten Namen merkt sich der Browser des Spielers. (Die üblichen Logdateien deines Webservers sind davon unabhängig.)
 - **Schummeln:** Die Punkte kommen aus dem Browser und lassen sich fälschen. Das Script weist nur unplausible Werte ab, für Gewinnspiele ist die Liste also nicht geeignet.
 
 ## Die Spielwiese

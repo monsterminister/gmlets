@@ -5,13 +5,14 @@
  * Put this file on your web space (PHP 7.4 or newer, no database needed) and pass its address to the extension:
  *   Gmlet.highscore('snake', element, { url: '/highscore.php' });
  * The scores are stored next to it in highscore-data.php, so PHP needs write access to this folder.
+ * Only the rolled name (three numbers) and the score are stored: no IP address, no time, no player id.
  *
  * Scores are calculated in the browser and can be faked by anyone with some know-how. The limits below only catch
  * the clumsy attempts, so don't use this list for competitions with prizes.
  */
 const ADMIN_KEY = '';      // at least 8 characters: opens highscore.php?admin, where you can delete entries
 const KEEP = 10;           // entries per game
-const RATE = 60;           // saved scores per IP address in 10 minutes (a whole school may share one address)
+const RATE = 300;          // saved scores in 10 minutes, for all players together (so no IP address is needed)
 const ADJECTIVES = 40;     // number of words in highscore.js
 const ANIMALS = 40;
 const GAMES = [            // id => [shortest time wins?, lowest, highest plausible score]
@@ -31,7 +32,7 @@ function fail(int $status, string $message): void {
 
 /** Reads the data; with $change, it is locked, changed and written back. */
 function data(?callable $change = null): array {
-    $empty = ['scores' => [], 'rate' => [], 'salt' => ''];
+    $empty = ['scores' => [], 'window' => [0, 0]]; // window: start time and number of saved scores
     if (!$change && !is_file(FILE)) return $empty;
     $f = @fopen(FILE, $change ? 'c+' : 'r');
     if (!$f || !flock($f, $change ? LOCK_EX : LOCK_SH)) fail(500, 'storage not available');
@@ -42,7 +43,16 @@ function data(?callable $change = null): array {
         if (!is_array($data)) fail(500, 'data file is damaged'); // never overwrite it silently
         $data += $empty;
     }
+    if (!$change && isset($data['salt'])) { // file from version 1.3.0: remove hashed IP addresses and times
+        fclose($f);
+        return data(fn($d) => $d);
+    }
     if ($change) {
+        unset($data['rate'], $data['salt']);
+        foreach ($data['scores'] as &$list) {
+            $list = array_map(fn($e) => ['n' => $e['n'], 's' => $e['s']], $list);
+        }
+        unset($list);
         $data = $change($data);
         rewind($f);
         ftruncate($f, 0);
@@ -78,7 +88,7 @@ if (isset($_GET['admin'])) {
         if (!$list) continue;
         echo '<h2>' . htmlspecialchars($game) . '</h2><table>';
         foreach ($list as $i => $e) {
-            echo '<tr><td>' . ($i + 1) . '.<td>' . (int) $e['s'] . '<td>' . date('Y-m-d H:i', (int) $e['t'])
+            echo '<tr><td>' . ($i + 1) . '.<td>' . (int) $e['s']
                 . '<td><button name="delete" value="' . htmlspecialchars($game . ':' . implode('-', $e['n'])) . '">Delete</button>';
         }
         echo '</table>';
@@ -103,27 +113,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         || $n[2] < 1 || $n[2] > 99 || in_array($n[2], [14, 18, 28, 69, 88], true)) fail(422, 'invalid name');
 
     $data = data(function ($d) use ($game, $asc, $n, $s) {
-        // Rate limit: only a salted hash of the IP address is kept, and old ones are dropped with the next saved score
-        $d['salt'] = $d['salt'] ?: bin2hex(random_bytes(16));
-        $ip = substr(hash_hmac('sha256', $_SERVER['REMOTE_ADDR'] ?? '', $d['salt']), 0, 16);
-        $d['rate'] = array_values(array_filter($d['rate'], fn($r) => $r[1] > time() - 600));
-        if (count(array_filter($d['rate'], fn($r) => $r[0] === $ip)) >= RATE) fail(429, 'too many scores, try again later');
-        $d['rate'][] = [$ip, time()];
+        // Rate limit for the whole list, counted without looking at who sends the score
+        if ($d['window'][0] < time() - 600) $d['window'] = [time(), 0];
+        if ($d['window'][1] >= RATE) fail(429, 'too many scores, try again later');
+        $d['window'][1]++;
 
         // Every name appears once, with its best score; on a tie the older entry stays ahead
+        $better = fn($a, $b) => $asc ? $a < $b : $a > $b;
         $list = $d['scores'][$game] ?? [];
-        $list[] = ['n' => $n, 's' => $s, 't' => time()];
-        usort($list, fn($a, $b) => ($asc ? $a['s'] <=> $b['s'] : $b['s'] <=> $a['s']) ?: $a['t'] <=> $b['t']);
-        $seen = [];
-        $list = array_filter($list, function ($e) use (&$seen) {
-            $name = implode('-', $e['n']);
-            return isset($seen[$name]) ? false : $seen[$name] = true;
-        });
-        $d['scores'][$game] = array_slice(array_values($list), 0, KEEP);
+        foreach ($list as $i => $e) {
+            if ($e['n'] !== $n) continue;
+            if (!$better($s, $e['s'])) return $d;
+            array_splice($list, $i, 1);
+            break;
+        }
+        $pos = 0;
+        while ($pos < count($list) && !$better($s, $list[$pos]['s'])) $pos++;
+        array_splice($list, $pos, 0, [['n' => $n, 's' => $s]]);
+        $d['scores'][$game] = array_slice($list, 0, KEEP);
         return $d;
     });
 } else {
     $data = data();
 }
 header('Content-Type: application/json');
-echo json_encode(['list' => array_map(fn($e) => ['n' => $e['n'], 's' => $e['s']], $data['scores'][$game] ?? [])]);
+echo json_encode(['list' => $data['scores'][$game] ?? []]);

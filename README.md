@@ -80,7 +80,7 @@ An optional extension that works with every game: a bar below the game links to 
 - **With the "I'm bored" button:** load `extras/highscore.js` as well and call `Gmlet.bored({ highscore: '/highscore.php' })`.
 - **Ranking:** the highest score wins. In Quick Tap it is the shortest reaction time, in Paddle Duel the fastest win.
 - **Deleting entries:** set `ADMIN_KEY` in `highscore.php` and open `highscore.php?admin`.
-- **Privacy:** rolled name, score and time are stored. To limit the number of requests, a salted hash of the IP address is kept too; hashes older than 10 minutes are removed with the next saved score.
+- **Privacy:** only the rolled name and the score are stored, no IP address, no time and no player id. The player's browser remembers the rolled name. (Your web server may still keep its usual log files.)
 - **Cheating:** scores come from the browser and can be faked. The script only rejects implausible ones, so don't use the list for competitions with prizes.
 
 ## The playground
