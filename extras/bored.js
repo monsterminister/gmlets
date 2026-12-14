@@ -82,13 +82,14 @@ Gmlet.bored = (base => function (o = {}) {
     gel.focus({ preventScroll: true });
   }
   function nag() {
-    const n = back.querySelector('.gmb-nag'), [text, work, more] = T.nag[Math.min(level, T.nag.length - 1)];
+    const n = back.querySelector('.gmb-nag'), [text, work, more] = T.nag[Math.min(level++, T.nag.length - 1)];
     const time = play < 60 ? `${play} ${T.sec}` : `${Math.round(play / 60)} ${T.min}`;
+    next = play + remind; // also when the player stops now and comes back later on the same page
     game && game.stop();
     n.querySelector('p').textContent = text.replace('{t}', time);
     const [a, b] = n.querySelectorAll('button'); a.textContent = work; b.textContent = more;
     a.onclick = close;
-    b.onclick = () => { n.hidden = true; level++; next = play + remind; gel && gel.focus(); };
+    b.onclick = () => { n.hidden = true; gel && gel.focus(); };
     n.hidden = false; a.focus();
   }
   function close() {
