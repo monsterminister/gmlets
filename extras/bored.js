@@ -58,8 +58,8 @@ Gmlet.bored = (base => function (o = {}) {
     if (back) return;
     back = make('gmb-back', `<div class="gmb-panel"><div class="gmb-bar"><button>${T.next}</button>${credit}<button aria-label="${T.close}">✕</button></div>
       <div class="gmb-game"><div class="gmb-nag" hidden><p></p><div><button></button><button></button></div></div></div></div>`);
-    back.onclick = e => e.target == back && close();
-    back.onkeydown = e => e.key == 'Escape' && close();
+    back.onclick = e => { if (e.target == back) close(); }; // braces: returning false would block links and the Tab key
+    back.onkeydown = e => { if (e.key == 'Escape') close(); };
     const [nextBtn, x] = back.querySelectorAll('.gmb-bar button');
     nextBtn.onclick = pick; x.onclick = close;
     root.append(back);
