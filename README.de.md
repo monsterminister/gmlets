@@ -69,7 +69,7 @@ Ohne `games` nimmt der Button die Gmlets, die schon auf der Seite sind, oder lä
 
 ## Highscore
 
-Eine optionale Erweiterung für alle Spiele: Eine Leiste unter dem Spiel führt zur Bestenliste, und am Ende jedes Spiels erscheint sie von selbst. Die Liste gehört zu deiner Webseite, einen zentralen Server gibt es nicht. Namen werden **gewürfelt** („Flotter Dachs“) statt eingetippt. So kann niemand etwas Unanständiges eintragen, und niemand muss den echten Namen angeben.
+Eine optionale Erweiterung für alle Spiele: Eine Leiste unter dem Spiel führt zur Bestenliste, und am Ende jedes Spiels erscheint sie von selbst. Die Liste gehört zu deiner Webseite, einen zentralen Server gibt es nicht. Namen werden **gewürfelt** („Verschlafener Otter“) statt eingetippt. So kann niemand etwas Unanständiges eintragen, und niemand muss den echten Namen angeben.
 
 1. Leg [`extras/highscore.php`](extras/highscore.php) auf deinen Webspace. Nötig sind PHP ab 7.4 und Schreibrechte im Ordner, aber keine Datenbank.
 2. Starte das Spiel über die Erweiterung:

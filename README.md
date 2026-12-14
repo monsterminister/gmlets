@@ -65,7 +65,7 @@ Without `games`, the button uses the Gmlets already on the page, or else loads a
 
 ## Highscore list
 
-An optional extension that works with every game: a bar below the game links to the highscore list, and the list appears at the end of every game. It belongs to your website, there is no central server. Players **roll a name with the dice** ("Speedy Badger") instead of typing one, so nobody can enter anything indecent and nobody has to give their real name.
+An optional extension that works with every game: a bar below the game links to the highscore list, and the list appears at the end of every game. It belongs to your website, there is no central server. Players **roll a name with the dice** ("Sleepy Otter") instead of typing one, so nobody can enter anything indecent and nobody has to give their real name.
 
 1. Put [`extras/highscore.php`](extras/highscore.php) on your web space. It needs PHP 7.4 or newer and write access to its folder, but no database.
 2. Start the game through the extension:
