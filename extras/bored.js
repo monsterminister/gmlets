@@ -61,7 +61,7 @@ Gmlet.bored = (base => function (o = {}) {
     const [nextBtn, x] = back.querySelectorAll('.gmb-bar button');
     nextBtn.onclick = pick; x.onclick = close;
     root.append(back);
-    games = games || o.games || Object.keys(Gmlet).filter(k => k != 'bored' && typeof Gmlet[k] == 'function');
+    games = games || o.games || Object.keys(Gmlet).filter(k => !['bored', 'highscore'].includes(k) && typeof Gmlet[k] == 'function');
     if (!games.length) try { games = (await (await fetch(base + 'games/games.json')).json()).games.map(g => g.id); } catch (e) { return close(); }
     nextBtn.hidden = games.length < 2;
     pick();
@@ -75,7 +75,9 @@ Gmlet.bored = (base => function (o = {}) {
     if (!back || !Gmlet[id]) return;
     if (game) { game.destroy(); gel.remove(); }
     gel = document.createElement('div'); gel.style.cssText = 'position:absolute;inset:0'; box.append(gel);
-    game = Gmlet[id](gel, { lang: de ? 'de' : 'en' }); gel.focus({ preventScroll: true });
+    const opts = { lang: de ? 'de' : 'en', url: o.highscore }; // o.highscore: address of highscore.php, needs extras/highscore.js
+    game = o.highscore && Gmlet.highscore ? Gmlet.highscore(id, gel, opts) : Gmlet[id](gel, opts);
+    gel.focus({ preventScroll: true });
   }
   function nag() {
     const n = back.querySelector('.gmb-nag'), [text, work, more] = T.nag[Math.min(level, T.nag.length - 1)];

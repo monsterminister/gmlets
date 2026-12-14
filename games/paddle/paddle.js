@@ -6,7 +6,7 @@ Gmlet.paddle = function (el, o = {}) {
     ? ['Paddle Duel', 'Pause', 'Gewonnen!', 'Verloren', `Maus, Finger oder ↑ ↓ · Wer zuerst ${WIN} hat`, 'Tippen oder Leertaste zum Spielen']
     : ['Paddle Duel', 'Paused', 'You win!', 'You lose', `Mouse, finger or ↑ ↓ · First to ${WIN}`, 'Tap or press space to play'];
   const c = document.createElement('canvas'), x = c.getContext('2d');
-  let k, ox, oy, fg, bg, ac, raf = 0, last = 0, state = 'ready', me, cpu, py, cy, b, up = 0, down = 0;
+  let k, ox, oy, fg, bg, ac, raf = 0, last = 0, state = 'ready', time, me, cpu, py, cy, b, up = 0, down = 0;
   if (getComputedStyle(el).position == 'static') el.style.position = 'relative';
   if (!el.clientHeight) el.style.aspectRatio = W + '/' + H;
   c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;touch-action:none';
@@ -21,13 +21,14 @@ Gmlet.paddle = function (el, o = {}) {
     fg = css('--gm-fg') || '#222'; bg = css('--gm-bg') || '#fff'; ac = css('--gm-accent') || '#e4572e';
     draw();
   }
-  function reset() { me = cpu = 0; py = cy = H / 2; serve(1); }
+  function reset() { me = cpu = time = 0; py = cy = H / 2; serve(1); }
   function serve(d) { const a = Math.random() - .5; b = { x: W / 2, y: H / 2, vx: Math.cos(a) * 100 * d, vy: Math.sin(a) * 100 }; }
   function bounce(p, d) { // the angle depends on where the ball hits the paddle
     const s = Math.min(Math.hypot(b.vx, b.vy) * 1.07, 280), a = (b.y - p) / (P / 2);
     b.vx = Math.cos(a) * s * d; b.vy = Math.sin(a) * s;
   }
   function update(dt) {
+    time += dt;
     py = clamp(py + (down - up) * 170 * dt, P / 2, H - P / 2);
     const target = b.vx > 0 ? b.y : H / 2; // the CPU follows the ball, but with limited speed
     cy = clamp(cy + clamp((target - cy) * 5, -80, 80) * dt, P / 2, H - P / 2);
@@ -38,7 +39,7 @@ Gmlet.paddle = function (el, o = {}) {
     if (b.vx > 0 && px <= W - 12 && b.x > W - 12 && Math.abs(b.y - cy) < P / 2 + 2) { b.x = W - 12; bounce(cy, -1); }
     if (b.x < -4) { cpu++; serve(-1); }
     if (b.x > W + 4) { me++; serve(1); }
-    if (me == WIN || cpu == WIN) state = 'over';
+    if (me == WIN || cpu == WIN) { state = 'over'; o.onEnd && o.onEnd(me == WIN ? Math.round(time * 1000) : 0); } // fastest win in ms, 0 = lost
   }
   function text(s, y, size) { x.font = `bold ${size}px system-ui,sans-serif`; x.fillText(s, W / 2, y); }
   function draw() {

@@ -39,7 +39,7 @@ Gmlet.bricks = function (el, o = {}) {
       const s = Math.hypot(b.vx, b.vy), a = (b.x - px) / (PW / 2) * 1.1;
       b.vx = Math.sin(a) * s; b.vy = -Math.cos(a) * s; b.y = PY;
     }
-    if (b.y > H + 4) { if (--lives) serve(); else state = 'over'; }
+    if (b.y > H + 4) { if (--lives) serve(); else { state = 'over'; o.onEnd && o.onEnd(score); } }
     if (!bricks.includes(1)) build();
   }
   function text(s, y, size) { x.font = `bold ${size}px system-ui,sans-serif`; x.fillText(s, W / 2, y); }

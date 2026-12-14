@@ -5,15 +5,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hopper: free embeddable JavaScript mini game | Gmlets</title>
-  <meta name="description" content="Endless runner: jump over the obstacles while the speed slowly increases. A short tap makes a small jump, holding makes a high one. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 117 lines, MIT licensed.">
+  <meta name="description" content="Endless runner: jump over the obstacles while the speed slowly increases. A short tap makes a small jump, holding makes a high one. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 118 lines, MIT licensed.">
   <link rel="canonical" href="https://monsterminister.github.io/gmlets/games/runner/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gmlets">
   <meta property="og:title" content="Hopper: embeddable mini game">
-  <meta property="og:description" content="Endless runner: jump over the obstacles while the speed slowly increases. A short tap makes a small jump, holding makes a high one. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 117 lines, MIT licensed.">
+  <meta property="og:description" content="Endless runner: jump over the obstacles while the speed slowly increases. A short tap makes a small jump, holding makes a high one. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 118 lines, MIT licensed.">
   <meta property="og:url" content="https://monsterminister.github.io/gmlets/games/runner/">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="../../assets/app.css?v=16">
+  <link rel="stylesheet" href="../../assets/app.css?v=18">
   <script>document.documentElement.dataset.theme = localStorage.gmletsTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Hopper (Gmlet)", "description": "Endless runner: jump over the obstacles while the speed slowly increases. A short tap makes a small jump, holding makes a high one.", "url": "https://monsterminister.github.io/gmlets/games/runner/", "codeRepository": "https://github.com/monsterminister/gmlets", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "JavaScript", "author": {"@type": "Person", "name": "Martin Schenk", "url": "https://monsterminister.github.io/"}}</script>
 </head>
@@ -40,10 +40,10 @@
     </div>
 
     <div class="stage"><div id="game" class="page-game"></div></div>
-    <p class="facts"><b>117</b> lines · <b>2.4 kB</b> gzipped · One button · Touch · Endless · no dependencies · MIT license</p>
+    <p class="facts"><b>118</b> lines · <b>2.4 kB</b> gzipped · One button · Touch · Endless · no dependencies · MIT license</p>
 
     <section class="code-box">
-      <h2>Copy the whole game (117 lines)</h2>
+      <h2>Copy the whole game (118 lines)</h2>
       <p class="tab-info">Everything in one block, no external requests. Paste it into your HTML page.</p>
       <pre><code id="inline">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
@@ -102,6 +102,7 @@ Gmlet.runner = function (el, o = {}) {
         if (score() &gt; best) localStorage.gmletRunner = best = score();
       }
     }
+    if (state == &#x27;over&#x27;) o.onEnd &amp;&amp; o.onEnd(score());
   }
 
   // --- Drawing ------------------------------------------------------------
@@ -188,6 +189,19 @@ Gmlet.runner(document.getElementById(&#x27;gmlet&#x27;));
       <pre><code id="bored">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/bored.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;Gmlet.bored({ games: [&#x27;runner&#x27;] });&lt;/script&gt;</code></pre>
       <div class="code-actions"><button class="btn primary" data-copy="bored">Copy</button></div>
+    </section>
+
+    <section class="code-box">
+      <h2>With a highscore list</h2>
+      <p class="tab-info">A highscore list for your own website: a bar below Hopper links to it, and it appears at the end of every game. Players roll a name with the dice instead of typing one. Put <code>highscore.php</code> on your web space (PHP, no database needed); without <code>url</code> the list only exists in each player's browser.</p>
+      <pre><code id="highscore">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/games/runner/runner.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/highscore.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;Gmlet.highscore(&#x27;runner&#x27;, document.getElementById(&#x27;gmlet&#x27;), { url: &#x27;/highscore.php&#x27; });&lt;/script&gt;</code></pre>
+      <div class="code-actions">
+        <button class="btn primary" data-copy="highscore">Copy</button>
+        <a class="btn" href="../../extras/highscore.php" download>⬇ highscore.php</a>
+      </div>
     </section>
 
     <section class="code-box">

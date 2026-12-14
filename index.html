@@ -13,7 +13,7 @@
   <meta property="og:description" content="Free open source mini games for loading screens and waiting times. Embed them with one line of code.">
   <meta property="og:url" content="https://monsterminister.github.io/gmlets/">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="assets/app.css?v=16">
+  <link rel="stylesheet" href="assets/app.css?v=18">
   <script>
     document.documentElement.dataset.theme = localStorage.gmletsTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.lang = localStorage.gmletsLang || 'en';
@@ -62,6 +62,7 @@
           <button data-mode="normal" class="on" data-i18n="modeNormal">Normal</button>
           <button data-mode="loader" data-i18n="modeLoader">As loading screen</button>
           <button data-mode="bored" data-i18n="modeBored">I'm bored</button>
+          <button data-mode="highscore" data-i18n="modeHighscore">With highscore</button>
         </div>
         <button class="btn" id="restart" data-i18n="restart">↻ Restart</button>
       </div>
@@ -76,6 +77,7 @@
             <button data-tab="file" data-i18n="tabFile">As a file</button>
             <button data-tab="loader" data-i18n="tabLoader">Loading screen</button>
             <button data-tab="bored" data-i18n="tabBored">I'm bored</button>
+            <button data-tab="highscore" data-i18n="tabHighscore">Highscore</button>
             <button data-tab="api" data-i18n="tabApi">API</button>
             <button data-tab="source" data-i18n="tabSource">Source</button>
           </div>
@@ -87,6 +89,7 @@
           <button class="btn primary" id="copy" data-i18n="copy">Copy</button>
           <button class="btn" id="dl-js" data-i18n="dlJs">⬇ .js file</button>
           <button class="btn" id="dl-html" data-i18n="dlHtml">⬇ Demo HTML</button>
+          <a class="btn" id="dl-php" href="extras/highscore.php" download hidden>⬇ highscore.php</a>
         </div>
       </div>
     </section>
@@ -112,6 +115,6 @@
     © 2026 <a href="https://monsterminister.github.io/">Martin Schenk</a> · Gmlets is <a href="https://github.com/monsterminister/gmlets">open source on GitHub</a> (MIT). All games run locally in your browser, without tracking. · <a href="https://monsterminister.github.io/">More projects</a>
   </footer>
 
-  <script src="assets/app.js?v=16"></script>
+  <script src="assets/app.js?v=18"></script>
 </body>
 </html>

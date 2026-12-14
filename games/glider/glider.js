@@ -25,6 +25,7 @@ Gmlet.glider = function (el, o = {}) {
   function over() {
     state = 'over'; overAt = performance.now();
     if (score > best) localStorage.gmletGlider = best = score;
+    o.onEnd && o.onEnd(score);
   }
   function update(dt) {
     vy = Math.min(vy + 420 * dt, 260); y += vy * dt;

@@ -15,8 +15,8 @@ const I18N = {
     intro: 'Every game has the same API and adapts to its container.',
     controls: 'Controls:',
     sizeTile: 'Tile', sizePhone: 'Phone', sizeWide: 'Wide', sizeFull: 'Full',
-    modeNormal: 'Normal', modeLoader: 'As loading screen', modeBored: "I'm bored", restart: '↻ Restart',
-    tabCdn: 'One line (CDN)', tabInline: 'Inline', tabFile: 'As a file', tabLoader: 'Loading screen', tabBored: "I'm bored", tabApi: 'API', tabSource: 'Source',
+    modeNormal: 'Normal', modeLoader: 'As loading screen', modeBored: "I'm bored", modeHighscore: 'With highscore', restart: '↻ Restart',
+    tabCdn: 'One line (CDN)', tabInline: 'Inline', tabFile: 'As a file', tabLoader: 'Loading screen', tabBored: "I'm bored", tabHighscore: 'Highscore', tabApi: 'API', tabSource: 'Source',
     gamePage: 'Game page ↗',
     copy: 'Copy', copied: 'Copied ✓', dlJs: '⬇ .js file', dlHtml: '⬇ Demo HTML',
     footer: `© 2026 <a href="${OVERVIEW}">Martin Schenk</a> · Gmlets is <a href="${REPO}">open source on GitHub</a> (MIT). All games run locally in your browser, without tracking. · <a href="${OVERVIEW}">More projects</a>`,
@@ -28,6 +28,7 @@ const I18N = {
     infoLoader: 'Example: show the game while something is loading and remove it with destroy() afterwards.',
     infoBored: `Ready to use, for waits without a loading bar: a support page while visitors are stuck in the hotline queue, a booking that takes a while, or plain boredom. After 3 minutes on your page a floating "I'm bored" button appears and opens the game. After 5 minutes of playing, and every 5 minutes after that, a reminder suggests getting back to work, a little more insistently each time. Time spent on the page without playing doesn't count. For a random game from the whole collection, use the one-line CDN version instead: <script src="${CDN}extras/bored.js"></script><script>Gmlet.bored();</script>`,
     boredHint: "Imagine your website here, e.g. a support page while you're waiting in the hotline queue. Sped up for this demo: the button appears after 3 seconds instead of 3 minutes, the reminder after 20 seconds of playing instead of 5 minutes.",
+    infoHighscore: 'A highscore list for your website: a bar below the game links to it, and it appears at the end of every game. Players roll a name with the dice instead of typing one, so nobody can enter anything indecent. Put highscore.php on your own web space (PHP, no database) and set its address as url. Without url, the list only exists in the browser of each player, as in this demo.',
     infoApi: 'Every Gmlet has the same small API.',
     infoSource: 'The complete source code of the game.',
     installing: 'Installing …', simulated: 'Simulated loading, 20 seconds',
@@ -64,8 +65,8 @@ game.destroy(); // remove everything: canvas, events, timers
     intro: 'Jedes Spiel hat dieselbe API und passt sich an seinen Container an.',
     controls: 'Steuerung:',
     sizeTile: 'Kachel', sizePhone: 'Handy', sizeWide: 'Breit', sizeFull: 'Voll',
-    modeNormal: 'Normal', modeLoader: 'Als Ladebildschirm', modeBored: 'Mir ist langweilig', restart: '↻ Neu laden',
-    tabCdn: 'Eine Zeile (CDN)', tabInline: 'Inline', tabFile: 'Als Datei', tabLoader: 'Ladebildschirm', tabBored: 'Mir ist langweilig', tabApi: 'API', tabSource: 'Quellcode',
+    modeNormal: 'Normal', modeLoader: 'Als Ladebildschirm', modeBored: 'Mir ist langweilig', modeHighscore: 'Mit Highscore', restart: '↻ Neu laden',
+    tabCdn: 'Eine Zeile (CDN)', tabInline: 'Inline', tabFile: 'Als Datei', tabLoader: 'Ladebildschirm', tabBored: 'Mir ist langweilig', tabHighscore: 'Highscore', tabApi: 'API', tabSource: 'Quellcode',
     gamePage: 'Spieleseite ↗',
     copy: 'Kopieren', copied: 'Kopiert ✓', dlJs: '⬇ .js-Datei', dlHtml: '⬇ Demo-HTML',
     footer: `© 2026 <a href="${OVERVIEW}">Martin Schenk</a> · Gmlets ist <a href="${REPO}">Open Source auf GitHub</a> (MIT). Alle Spiele laufen lokal im Browser, ohne Tracking. · <a href="${OVERVIEW}">Weitere Projekte</a>`,
@@ -77,6 +78,7 @@ game.destroy(); // remove everything: canvas, events, timers
     infoLoader: 'Beispiel: Spiel während eines Ladevorgangs zeigen und danach mit destroy() entfernen.',
     infoBored: `Fix fertig für Wartezeiten ohne Ladebalken: eine Supportseite, während man in der Warteschleife der Hotline hängt, eine Buchung, die dauert, oder einfach Langeweile. Nach 3 Minuten auf deiner Seite erscheint ein schwebender Button „Mir ist langweilig“ und öffnet das Spiel. Nach 5 Minuten Spielzeit, und danach alle 5 Minuten, kommt eine Erinnerung, wieder an die Arbeit zu gehen, jedes Mal etwas eindringlicher. Zeit auf der Seite ohne Spielen zählt nicht. Für ein zufälliges Spiel aus der ganzen Sammlung nimm die Ein-Zeilen-Variante per CDN: <script src="${CDN}extras/bored.js"></script><script>Gmlet.bored();</script>`,
     boredHint: 'Stell dir hier deine Webseite vor, z. B. eine Supportseite, während du in der Warteschleife der Hotline hängst. In dieser Demo geht alles schneller: Der Button erscheint nach 3 Sekunden statt nach 3 Minuten, die Erinnerung nach 20 Sekunden Spielzeit statt nach 5 Minuten.',
+    infoHighscore: 'Eine Bestenliste für deine Webseite: Eine Leiste unter dem Spiel führt hin, und am Ende jedes Spiels erscheint sie von selbst. Namen werden gewürfelt statt eingetippt, so kann niemand etwas Unanständiges eintragen. Leg highscore.php auf deinen eigenen Webspace (PHP, ohne Datenbank) und gib die Adresse als url an. Ohne url gibt es die Liste nur im Browser des jeweiligen Spielers, so wie in dieser Demo.',
     infoApi: 'Jedes Gmlet hat dieselbe kleine API.',
     infoSource: 'Der komplette Quellcode des Spiels.',
     installing: 'Installation läuft …', simulated: 'Simulierter Ladevorgang, 20 Sekunden',
@@ -128,8 +130,10 @@ async function init() {
     const lines = ui.src[g.id].trim().split('\n').length, tiers = ui.data.categories.filter(c => c.maxLines);
     g.category = (tiers.find(c => lines <= c.maxLines) || tiers[tiers.length - 1]).id;
   }));
-  ui.src.bored = await (await fetch('extras/bored.js', { cache: 'no-cache' })).text(); // the "I'm bored" button
-  const s = document.createElement('script'); s.textContent = ui.src.bored; document.head.append(s);
+  for (const x of ['bored', 'highscore']) { // the extensions: "I'm bored" button and highscore list
+    ui.src[x] = await (await fetch(`extras/${x}.js`, { cache: 'no-cache' })).text();
+    const s = document.createElement('script'); s.textContent = ui.src[x]; document.head.append(s);
+  }
   bindUi();
   applyLang();
   const id = location.hash.slice(1);
@@ -208,7 +212,7 @@ function mount() {
   } else {
     frame.innerHTML = '<div id="game" class="game"></div>';
   }
-  ui.game = Gmlet[ui.meta.id]($('#game'), { lang: lang() });
+  ui.game = ui.mode == 'highscore' ? Gmlet.highscore(ui.meta.id, $('#game'), { lang: lang() }) : Gmlet[ui.meta.id]($('#game'), { lang: lang() });
   $('#game').focus({ preventScroll: true });
 }
 
@@ -264,15 +268,17 @@ function snippets() {
   });
 </script>`,
     bored: `<script>\n${ui.src.bored.trim()}\n\n${src}\n\n// seconds on the page until the button appears, seconds of playing between reminders,\n// mood: 'work' (\"back to work\") or 'wait' (support page, hotline queue)\nGmlet.bored({ after: 180, remind: 300, mood: 'work'${lang() == 'de' ? ", lang: 'de'" : ''} });\n</script>`,
+    highscore: `${div}\n<script>\n${ui.src.highscore.trim()}\n\n${src}\n\n// url: where you put highscore.php; leave it out for a list in this browser only\nGmlet.highscore('${id}', document.getElementById('gmlet'), { url: '/highscore.php'${lang() == 'de' ? ", lang: 'de'" : ''} });\n</script>`,
     api: t('api')(id),
     source: src
   };
 }
 
-const TAB_INFO = { cdn: 'infoCdn', inline: 'infoInline', file: 'infoFile', loader: 'infoLoader', bored: 'infoBored', api: 'infoApi', source: 'infoSource' };
+const TAB_INFO = { cdn: 'infoCdn', inline: 'infoInline', file: 'infoFile', loader: 'infoLoader', bored: 'infoBored', highscore: 'infoHighscore', api: 'infoApi', source: 'infoSource' };
 function renderCode() {
   $('#code').textContent = snippets()[ui.tab];
   $('#tab-info').textContent = t(TAB_INFO[ui.tab]);
+  $('#dl-php').hidden = ui.tab != 'highscore';
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab == ui.tab));
 }
 
@@ -317,8 +323,8 @@ function bindUi() {
   seg('#sizes', 'size', v => { ui.size = v; $('#frame').className = 'frame size-' + v; });
   seg('#modes', 'mode', v => {
     ui.mode = v; mount();
-    // show the matching code: loading screen and "I'm bored" have their own tab, Normal goes back to Inline
-    const tab = v == 'normal' ? (['loader', 'bored'].includes(ui.tab) ? 'inline' : ui.tab) : v;
+    // show the matching code: loading screen, "I'm bored" and highscore have their own tab, Normal goes back to Inline
+    const tab = v == 'normal' ? (['loader', 'bored', 'highscore'].includes(ui.tab) ? 'inline' : ui.tab) : v;
     if (tab != ui.tab) { ui.tab = tab; renderCode(); }
   });
   $('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) { ui.tab = b.dataset.tab; renderCode(); } };

@@ -37,7 +37,7 @@ Gmlet.echo = function (el, o = {}) {
     if (state == 'ready' || state == 'over') { seq = []; return next(); }
     if (state != 'input' || i < 0) return;
     lit = i; clearTimeout(timer); timer = setTimeout(() => { lit = -1; draw(); }, 150);
-    if (seq[pos] != i) { state = 'over'; if (seq.length - 1 > best) localStorage.gmletEcho = best = seq.length - 1; }
+    if (seq[pos] != i) { state = 'over'; if (seq.length - 1 > best) localStorage.gmletEcho = best = seq.length - 1; o.onEnd && o.onEnd(seq.length - 1); }
     else if (++pos == seq.length) next();
     draw();
   }

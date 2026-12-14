@@ -5,15 +5,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Block Rush: free embeddable JavaScript mini game | Gmlets</title>
-  <meta name="description" content="Pseudo-3D: rows of blocks race towards you in three lanes. Switch lanes to dodge them, the speed keeps increasing. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 104 lines, MIT licensed.">
+  <meta name="description" content="Pseudo-3D: rows of blocks race towards you in three lanes. Switch lanes to dodge them, the speed keeps increasing. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 105 lines, MIT licensed.">
   <link rel="canonical" href="https://monsterminister.github.io/gmlets/games/blockrush/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gmlets">
   <meta property="og:title" content="Block Rush: embeddable mini game">
-  <meta property="og:description" content="Pseudo-3D: rows of blocks race towards you in three lanes. Switch lanes to dodge them, the speed keeps increasing. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 104 lines, MIT licensed.">
+  <meta property="og:description" content="Pseudo-3D: rows of blocks race towards you in three lanes. Switch lanes to dodge them, the speed keeps increasing. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 105 lines, MIT licensed.">
   <meta property="og:url" content="https://monsterminister.github.io/gmlets/games/blockrush/">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="../../assets/app.css?v=16">
+  <link rel="stylesheet" href="../../assets/app.css?v=18">
   <script>document.documentElement.dataset.theme = localStorage.gmletsTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Block Rush (Gmlet)", "description": "Pseudo-3D: rows of blocks race towards you in three lanes. Switch lanes to dodge them, the speed keeps increasing.", "url": "https://monsterminister.github.io/gmlets/games/blockrush/", "codeRepository": "https://github.com/monsterminister/gmlets", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "JavaScript", "author": {"@type": "Person", "name": "Martin Schenk", "url": "https://monsterminister.github.io/"}}</script>
 </head>
@@ -40,10 +40,10 @@
     </div>
 
     <div class="stage"><div id="game" class="page-game"></div></div>
-    <p class="facts"><b>104</b> lines · <b>2.5 kB</b> gzipped · Pseudo-3D · Keyboard · Touch · Endless · no dependencies · MIT license</p>
+    <p class="facts"><b>105</b> lines · <b>2.5 kB</b> gzipped · Pseudo-3D · Keyboard · Touch · Endless · no dependencies · MIT license</p>
 
     <section class="code-box">
-      <h2>Copy the whole game (104 lines)</h2>
+      <h2>Copy the whole game (105 lines)</h2>
       <p class="tab-info">Everything in one block, no external requests. Paste it into your HTML page.</p>
       <pre><code id="inline">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
@@ -98,6 +98,7 @@ Gmlet.blockrush = function (el, o = {}) {
     if (blocks.some(b =&gt; b.z &lt; 2.8 &amp;&amp; b.z + .8 &gt; 2 &amp;&amp; Math.abs(b.x - px) &lt; .75)) {
       state = &#x27;over&#x27;; overAt = performance.now();
       if (score() &gt; best) localStorage.gmletBlockrush = best = score();
+      o.onEnd &amp;&amp; o.onEnd(score());
     }
   }
   function text(s, y, size) { x.font = `bold ${size}px system-ui,sans-serif`; x.fillText(s, W / 2, y); }
@@ -175,6 +176,19 @@ Gmlet.blockrush(document.getElementById(&#x27;gmlet&#x27;));
       <pre><code id="bored">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/bored.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;Gmlet.bored({ games: [&#x27;blockrush&#x27;] });&lt;/script&gt;</code></pre>
       <div class="code-actions"><button class="btn primary" data-copy="bored">Copy</button></div>
+    </section>
+
+    <section class="code-box">
+      <h2>With a highscore list</h2>
+      <p class="tab-info">A highscore list for your own website: a bar below Block Rush links to it, and it appears at the end of every game. Players roll a name with the dice instead of typing one. Put <code>highscore.php</code> on your web space (PHP, no database needed); without <code>url</code> the list only exists in each player's browser.</p>
+      <pre><code id="highscore">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/games/blockrush/blockrush.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/highscore.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;Gmlet.highscore(&#x27;blockrush&#x27;, document.getElementById(&#x27;gmlet&#x27;), { url: &#x27;/highscore.php&#x27; });&lt;/script&gt;</code></pre>
+      <div class="code-actions">
+        <button class="btn primary" data-copy="highscore">Copy</button>
+        <a class="btn" href="../../extras/highscore.php" download>⬇ highscore.php</a>
+      </div>
     </section>
 
     <section class="code-box">

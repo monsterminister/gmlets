@@ -33,7 +33,7 @@ Gmlet.stacker = function (el, o = {}) {
     if (cur[a1] <= cur[a0]) {
       state = 'over'; overAt = performance.now();
       if (tower.length - 1 > best) localStorage.gmletStacker = best = tower.length - 1;
-      return;
+      o.onEnd && o.onEnd(tower.length - 1); return;
     }
     tower.push(cur); speed = Math.min(speed + .7, 32); spawn();
   }

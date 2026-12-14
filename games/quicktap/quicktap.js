@@ -28,7 +28,7 @@ Gmlet.quicktap = function (el, o = {}) {
   function press() { // every tap moves on to the next step
     clearTimeout(timer);
     if (state == 'wait') state = 'early';
-    else if (state == 'go') { ms = Math.round(performance.now() - t0); if (!best || ms < best) localStorage.gmletQuicktap = best = ms; state = 'result'; }
+    else if (state == 'go') { ms = Math.round(performance.now() - t0); if (!best || ms < best) localStorage.gmletQuicktap = best = ms; state = 'result'; o.onEnd && o.onEnd(ms); }
     else { state = 'wait'; timer = setTimeout(() => { state = 'go'; t0 = performance.now(); draw(); }, 1000 + Math.random() * 2500); }
     draw();
   }

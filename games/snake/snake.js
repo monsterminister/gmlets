@@ -34,7 +34,7 @@ Gmlet.snake = function (el, o = {}) {
     if (hits(h)) {
       state = 'over';
       if (score > best) localStorage.gmletSnake = best = score;
-      return pause();
+      pause(); o.onEnd && o.onEnd(score); return;
     }
     snake.unshift(h);
     if (h.x == food.x && h.y == food.y) { score++; place(); } else snake.pop();

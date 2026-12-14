@@ -32,7 +32,7 @@ Gmlet.whack = function (el, o = {}) {
   }
   function tick() { // a new block pops up when the old one times out; it gets faster with every hit
     const n = performance.now();
-    if (n > end) { state = 'over'; cur = -1; if (score > best) localStorage.gmletWhack = best = score; stop(); }
+    if (n > end) { state = 'over'; cur = -1; if (score > best) localStorage.gmletWhack = best = score; stop(); o.onEnd && o.onEnd(score); }
     else if (n > until) { let i; do i = Math.random() * 9 | 0; while (i == cur); cur = i; until = n + Math.max(450, 1100 - score * 20); }
     draw();
   }

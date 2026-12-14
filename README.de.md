@@ -66,6 +66,27 @@ Gmlet.bored({
 
 Ohne `games` nimmt der Button die Gmlets, die schon auf der Seite sind, oder lädt sonst ein zufälliges aus der Sammlung. Ganz ohne externe Requests geht es, wenn du `extras/bored.js` und die gewünschten Spiele direkt in deine Seite einfügst. Den fertigen Block zum Kopieren gibt es auf der Spielwiese im Tab „Mir ist langweilig“.
 
+## Highscore
+
+Eine optionale Erweiterung für alle Spiele: Eine Leiste unter dem Spiel führt zur Bestenliste, und am Ende jedes Spiels erscheint sie von selbst. Die Liste gehört zu deiner Webseite, einen zentralen Server gibt es nicht. Namen werden **gewürfelt** („Flotter Dachs 42“) statt eingetippt. So kann niemand etwas Unanständiges eintragen, und niemand muss den echten Namen angeben.
+
+1. Leg [`extras/highscore.php`](extras/highscore.php) auf deinen Webspace. Nötig sind PHP ab 7.4 und Schreibrechte im Ordner, aber keine Datenbank.
+2. Starte das Spiel über die Erweiterung:
+
+```html
+<div id="gmlet" style="width:400px;height:300px"></div>
+<script src="https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/games/snake/snake.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/highscore.js"></script>
+<script>Gmlet.highscore('snake', document.getElementById('gmlet'), { url: '/highscore.php', lang: 'de' });</script>
+```
+
+- **Ohne `url`** liegt die Liste nur im Browser des jeweiligen Spielers. Das geht auch auf statischen Seiten wie GitHub Pages.
+- **Mit dem Button „Mir ist langweilig“:** zusätzlich `extras/highscore.js` laden und `Gmlet.bored({ highscore: '/highscore.php' })` aufrufen.
+- **Wertung:** Die höchste Punktezahl gewinnt. Bei Quick Tap zählt die kürzeste Reaktionszeit, bei Paddle Duel der schnellste Sieg.
+- **Einträge löschen:** `ADMIN_KEY` in `highscore.php` setzen und `highscore.php?admin` öffnen.
+- **Datenschutz:** Gespeichert werden gewürfelter Name, Punkte und Zeitpunkt. Um die Zahl der Anfragen zu begrenzen, kommt ein Hash der IP-Adresse (mit Salt) dazu; Hashes, die älter als 10 Minuten sind, werden beim nächsten Eintrag entfernt.
+- **Schummeln:** Die Punkte kommen aus dem Browser und lassen sich fälschen. Das Script weist nur unplausible Werte ab, für Gewinnspiele ist die Liste also nicht geeignet.
+
 ## Die Spielwiese
 
 `index.html` ist eine Übersicht, in der du alle Spiele ausprobieren, in verschiedenen Größen, als simulierten Ladebildschirm und mit dem Button „Mir ist langweilig“ testen und den Code kopieren kannst.
@@ -104,6 +125,8 @@ game.start();   // starten bzw. fortsetzen
 game.stop();    // pausieren (passiert auch automatisch, wenn das Spiel den Fokus verliert)
 game.destroy(); // alles entfernen: Canvas, Events, Timer
 ```
+
+Mit der Option `onEnd: punkte => …` bekommst du am Ende jedes Spiels den Punktestand. Quick Tap meldet Millisekunden, Paddle Duel die Millisekunden bis zum Sieg oder 0 bei einer Niederlage.
 
 Farben:
 

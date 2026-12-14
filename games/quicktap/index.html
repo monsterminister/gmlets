@@ -13,7 +13,7 @@
   <meta property="og:description" content="Reaction test: wait until the board lights up, then tap as fast as you can. Tap too early and it does not count. Embed it with one line of code: no dependencies, no build step. Small Snippet, 44 lines, MIT licensed.">
   <meta property="og:url" content="https://monsterminister.github.io/gmlets/games/quicktap/">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="../../assets/app.css?v=16">
+  <link rel="stylesheet" href="../../assets/app.css?v=18">
   <script>document.documentElement.dataset.theme = localStorage.gmletsTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Quick Tap (Gmlet)", "description": "Reaction test: wait until the board lights up, then tap as fast as you can. Tap too early and it does not count.", "url": "https://monsterminister.github.io/gmlets/games/quicktap/", "codeRepository": "https://github.com/monsterminister/gmlets", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "JavaScript", "author": {"@type": "Person", "name": "Martin Schenk", "url": "https://monsterminister.github.io/"}}</script>
 </head>
@@ -77,7 +77,7 @@ Gmlet.quicktap = function (el, o = {}) {
   function press() { // every tap moves on to the next step
     clearTimeout(timer);
     if (state == &#x27;wait&#x27;) state = &#x27;early&#x27;;
-    else if (state == &#x27;go&#x27;) { ms = Math.round(performance.now() - t0); if (!best || ms &lt; best) localStorage.gmletQuicktap = best = ms; state = &#x27;result&#x27;; }
+    else if (state == &#x27;go&#x27;) { ms = Math.round(performance.now() - t0); if (!best || ms &lt; best) localStorage.gmletQuicktap = best = ms; state = &#x27;result&#x27;; o.onEnd &amp;&amp; o.onEnd(ms); }
     else { state = &#x27;wait&#x27;; timer = setTimeout(() =&gt; { state = &#x27;go&#x27;; t0 = performance.now(); draw(); }, 1000 + Math.random() * 2500); }
     draw();
   }
@@ -115,6 +115,19 @@ Gmlet.quicktap(document.getElementById(&#x27;gmlet&#x27;));
       <pre><code id="bored">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/bored.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;Gmlet.bored({ games: [&#x27;quicktap&#x27;] });&lt;/script&gt;</code></pre>
       <div class="code-actions"><button class="btn primary" data-copy="bored">Copy</button></div>
+    </section>
+
+    <section class="code-box">
+      <h2>With a highscore list</h2>
+      <p class="tab-info">A highscore list for your own website: a bar below Quick Tap links to it, and it appears at the end of every game. Players roll a name with the dice instead of typing one. Put <code>highscore.php</code> on your web space (PHP, no database needed); without <code>url</code> the list only exists in each player's browser.</p>
+      <pre><code id="highscore">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/games/quicktap/quicktap.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/highscore.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;Gmlet.highscore(&#x27;quicktap&#x27;, document.getElementById(&#x27;gmlet&#x27;), { url: &#x27;/highscore.php&#x27; });&lt;/script&gt;</code></pre>
+      <div class="code-actions">
+        <button class="btn primary" data-copy="highscore">Copy</button>
+        <a class="btn" href="../../extras/highscore.php" download>⬇ highscore.php</a>
+      </div>
     </section>
 
     <section class="code-box">

@@ -62,6 +62,27 @@ Gmlet.bored({
 
 Without `games`, the button uses the Gmlets already on the page, or else loads a random one from the collection. For no external requests at all, paste `extras/bored.js` and the games you want into your page. The playground's "I'm bored" tab gives you that block ready to copy.
 
+## Highscore list
+
+An optional extension that works with every game: a bar below the game links to the highscore list, and the list appears at the end of every game. It belongs to your website, there is no central server. Players **roll a name with the dice** ("Speedy Badger 42") instead of typing one, so nobody can enter anything indecent and nobody has to give their real name.
+
+1. Put [`extras/highscore.php`](extras/highscore.php) on your web space. It needs PHP 7.4 or newer and write access to its folder, but no database.
+2. Start the game through the extension:
+
+```html
+<div id="gmlet" style="width:400px;height:300px"></div>
+<script src="https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/games/snake/snake.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/highscore.js"></script>
+<script>Gmlet.highscore('snake', document.getElementById('gmlet'), { url: '/highscore.php' });</script>
+```
+
+- **Without `url`**, the list is kept in each player's browser. That also works on static sites such as GitHub Pages.
+- **With the "I'm bored" button:** load `extras/highscore.js` as well and call `Gmlet.bored({ highscore: '/highscore.php' })`.
+- **Ranking:** the highest score wins. In Quick Tap it is the shortest reaction time, in Paddle Duel the fastest win.
+- **Deleting entries:** set `ADMIN_KEY` in `highscore.php` and open `highscore.php?admin`.
+- **Privacy:** rolled name, score and time are stored. To limit the number of requests, a salted hash of the IP address is kept too; hashes older than 10 minutes are removed with the next saved score.
+- **Cheating:** scores come from the browser and can be faked. The script only rejects implausible ones, so don't use the list for competitions with prizes.
+
 ## The playground
 
 `index.html` is an overview where you can try every game, test it in different sizes, as a simulated loading screen and with the "I'm bored" button, and copy the code. The interface can be switched between English and German.
@@ -106,6 +127,7 @@ Options (all optional):
 | Option | Meaning |
 |---|---|
 | `lang` | `'en'` or `'de'`. Without it, the game uses `<html lang>` of the page and falls back to English. |
+| `onEnd` | Function that is called with the score at the end of every game, e.g. `score => console.log(score)`. Quick Tap reports milliseconds, Paddle Duel the milliseconds until the win or 0 for a defeat. |
 
 Colours:
 
@@ -124,6 +146,8 @@ games/games.json      list of all games and categories (texts in en/de)
 games/<id>/<id>.js    one game
 games/<id>/index.html the game's own page (generated)
 extras/bored.js       the "I'm bored" button
+extras/highscore.js   highscore list for all games
+extras/highscore.php  stores the list on your own web space
 tools/build_pages.py  generates the game pages and sitemap.xml
 ```
 

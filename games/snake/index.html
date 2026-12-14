@@ -13,7 +13,7 @@
   <meta property="og:description" content="Eat the dots and grow longer. Bite yourself and you lose. The edges wrap around to the other side. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 88 lines, MIT licensed.">
   <meta property="og:url" content="https://monsterminister.github.io/gmlets/games/snake/">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="../../assets/app.css?v=16">
+  <link rel="stylesheet" href="../../assets/app.css?v=18">
   <script>document.documentElement.dataset.theme = localStorage.gmletsTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Snake (Gmlet)", "description": "Eat the dots and grow longer. Bite yourself and you lose. The edges wrap around to the other side.", "url": "https://monsterminister.github.io/gmlets/games/snake/", "codeRepository": "https://github.com/monsterminister/gmlets", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "JavaScript", "author": {"@type": "Person", "name": "Martin Schenk", "url": "https://monsterminister.github.io/"}}</script>
 </head>
@@ -83,7 +83,7 @@ Gmlet.snake = function (el, o = {}) {
     if (hits(h)) {
       state = &#x27;over&#x27;;
       if (score &gt; best) localStorage.gmletSnake = best = score;
-      return pause();
+      pause(); o.onEnd &amp;&amp; o.onEnd(score); return;
     }
     snake.unshift(h);
     if (h.x == food.x &amp;&amp; h.y == food.y) { score++; place(); } else snake.pop();
@@ -159,6 +159,19 @@ Gmlet.snake(document.getElementById(&#x27;gmlet&#x27;));
       <pre><code id="bored">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/bored.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;Gmlet.bored({ games: [&#x27;snake&#x27;] });&lt;/script&gt;</code></pre>
       <div class="code-actions"><button class="btn primary" data-copy="bored">Copy</button></div>
+    </section>
+
+    <section class="code-box">
+      <h2>With a highscore list</h2>
+      <p class="tab-info">A highscore list for your own website: a bar below Snake links to it, and it appears at the end of every game. Players roll a name with the dice instead of typing one. Put <code>highscore.php</code> on your web space (PHP, no database needed); without <code>url</code> the list only exists in each player's browser.</p>
+      <pre><code id="highscore">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/games/snake/snake.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/highscore.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;Gmlet.highscore(&#x27;snake&#x27;, document.getElementById(&#x27;gmlet&#x27;), { url: &#x27;/highscore.php&#x27; });&lt;/script&gt;</code></pre>
+      <div class="code-actions">
+        <button class="btn primary" data-copy="highscore">Copy</button>
+        <a class="btn" href="../../extras/highscore.php" download>⬇ highscore.php</a>
+      </div>
     </section>
 
     <section class="code-box">

@@ -49,6 +49,7 @@ Gmlet.blockrush = function (el, o = {}) {
     if (blocks.some(b => b.z < 2.8 && b.z + .8 > 2 && Math.abs(b.x - px) < .75)) {
       state = 'over'; overAt = performance.now();
       if (score() > best) localStorage.gmletBlockrush = best = score();
+      o.onEnd && o.onEnd(score());
     }
   }
   function text(s, y, size) { x.font = `bold ${size}px system-ui,sans-serif`; x.fillText(s, W / 2, y); }

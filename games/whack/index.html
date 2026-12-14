@@ -13,7 +13,7 @@
   <meta property="og:description" content="A block pops up somewhere in the 3×3 grid, hit it before it drops again. 30 seconds per round, it gets faster with every hit. Embed it with one line of code: no dependencies, no build step. Small Snippet, 50 lines, MIT licensed.">
   <meta property="og:url" content="https://monsterminister.github.io/gmlets/games/whack/">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="../../assets/app.css?v=16">
+  <link rel="stylesheet" href="../../assets/app.css?v=18">
   <script>document.documentElement.dataset.theme = localStorage.gmletsTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Whack-a-Block (Gmlet)", "description": "A block pops up somewhere in the 3×3 grid, hit it before it drops again. 30 seconds per round, it gets faster with every hit.", "url": "https://monsterminister.github.io/gmlets/games/whack/", "codeRepository": "https://github.com/monsterminister/gmlets", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "JavaScript", "author": {"@type": "Person", "name": "Martin Schenk", "url": "https://monsterminister.github.io/"}}</script>
 </head>
@@ -40,7 +40,7 @@
     </div>
 
     <div class="stage"><div id="game" class="page-game"></div></div>
-    <p class="facts"><b>50</b> lines · <b>1.8 kB</b> gzipped · Reaction · Mouse · Touch · Keyboard · Rounds · no dependencies · MIT license</p>
+    <p class="facts"><b>50</b> lines · <b>1.9 kB</b> gzipped · Reaction · Mouse · Touch · Keyboard · Rounds · no dependencies · MIT license</p>
 
     <section class="code-box">
       <h2>Copy the whole game (50 lines)</h2>
@@ -81,7 +81,7 @@ Gmlet.whack = function (el, o = {}) {
   }
   function tick() { // a new block pops up when the old one times out; it gets faster with every hit
     const n = performance.now();
-    if (n &gt; end) { state = &#x27;over&#x27;; cur = -1; if (score &gt; best) localStorage.gmletWhack = best = score; stop(); }
+    if (n &gt; end) { state = &#x27;over&#x27;; cur = -1; if (score &gt; best) localStorage.gmletWhack = best = score; stop(); o.onEnd &amp;&amp; o.onEnd(score); }
     else if (n &gt; until) { let i; do i = Math.random() * 9 | 0; while (i == cur); cur = i; until = n + Math.max(450, 1100 - score * 20); }
     draw();
   }
@@ -121,6 +121,19 @@ Gmlet.whack(document.getElementById(&#x27;gmlet&#x27;));
       <pre><code id="bored">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/bored.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;Gmlet.bored({ games: [&#x27;whack&#x27;] });&lt;/script&gt;</code></pre>
       <div class="code-actions"><button class="btn primary" data-copy="bored">Copy</button></div>
+    </section>
+
+    <section class="code-box">
+      <h2>With a highscore list</h2>
+      <p class="tab-info">A highscore list for your own website: a bar below Whack-a-Block links to it, and it appears at the end of every game. Players roll a name with the dice instead of typing one. Put <code>highscore.php</code> on your web space (PHP, no database needed); without <code>url</code> the list only exists in each player's browser.</p>
+      <pre><code id="highscore">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/games/whack/whack.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/highscore.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;Gmlet.highscore(&#x27;whack&#x27;, document.getElementById(&#x27;gmlet&#x27;), { url: &#x27;/highscore.php&#x27; });&lt;/script&gt;</code></pre>
+      <div class="code-actions">
+        <button class="btn primary" data-copy="highscore">Copy</button>
+        <a class="btn" href="../../extras/highscore.php" download>⬇ highscore.php</a>
+      </div>
     </section>
 
     <section class="code-box">

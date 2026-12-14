@@ -27,7 +27,8 @@ You are of course free to build your own Gmlets for your own projects, based on 
 11. **Licence header**: first line `/*! Gmlet "Name" · MIT License · https://github.com/monsterminister/gmlets */`.
 12. **Your own ideas**: genres and game mechanics are free to use, but please no clones of specific games with their names, characters or graphics.
 13. **High scores** only in `localStorage`, under a unique key such as `gmletSnake`.
-14. **Code comments in English.**
+14. **Report the score**: call `o.onEnd && o.onEnd(score)` once at the end of every game. The highscore extension relies on it. New games also need an entry in `GAMES` in `extras/highscore.php`.
+15. **Code comments in English.**
 
 ## Categories
 

@@ -49,6 +49,7 @@ Gmlet.cubehop = function (el, o = {}) {
   function die(text) {
     state = 'over'; why = text; overAt = performance.now();
     if (score > best) localStorage.gmletCubehop = best = score;
+    o.onEnd && o.onEnd(score);
   }
 
   // --- Game logic --------------------------------------------------------------

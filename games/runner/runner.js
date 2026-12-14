@@ -53,6 +53,7 @@ Gmlet.runner = function (el, o = {}) {
         if (score() > best) localStorage.gmletRunner = best = score();
       }
     }
+    if (state == 'over') o.onEnd && o.onEnd(score());
   }
 
   // --- Drawing ------------------------------------------------------------

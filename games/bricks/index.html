@@ -13,7 +13,7 @@
   <meta property="og:description" content="Knock out the wall of bricks with the ball. The angle depends on where the ball hits your paddle. Every new wall is a little faster. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 101 lines, MIT licensed.">
   <meta property="og:url" content="https://monsterminister.github.io/gmlets/games/bricks/">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="../../assets/app.css?v=16">
+  <link rel="stylesheet" href="../../assets/app.css?v=18">
   <script>document.documentElement.dataset.theme = localStorage.gmletsTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Brick Bash (Gmlet)", "description": "Knock out the wall of bricks with the ball. The angle depends on where the ball hits your paddle. Every new wall is a little faster.", "url": "https://monsterminister.github.io/gmlets/games/bricks/", "codeRepository": "https://github.com/monsterminister/gmlets", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "JavaScript", "author": {"@type": "Person", "name": "Martin Schenk", "url": "https://monsterminister.github.io/"}}</script>
 </head>
@@ -40,7 +40,7 @@
     </div>
 
     <div class="stage"><div id="game" class="page-game"></div></div>
-    <p class="facts"><b>101</b> lines · <b>2.3 kB</b> gzipped · Mouse · Touch · Keyboard · Lives · no dependencies · MIT license</p>
+    <p class="facts"><b>101</b> lines · <b>2.4 kB</b> gzipped · Mouse · Touch · Keyboard · Lives · no dependencies · MIT license</p>
 
     <section class="code-box">
       <h2>Copy the whole game (101 lines)</h2>
@@ -88,7 +88,7 @@ Gmlet.bricks = function (el, o = {}) {
       const s = Math.hypot(b.vx, b.vy), a = (b.x - px) / (PW / 2) * 1.1;
       b.vx = Math.sin(a) * s; b.vy = -Math.cos(a) * s; b.y = PY;
     }
-    if (b.y &gt; H + 4) { if (--lives) serve(); else state = &#x27;over&#x27;; }
+    if (b.y &gt; H + 4) { if (--lives) serve(); else { state = &#x27;over&#x27;; o.onEnd &amp;&amp; o.onEnd(score); } }
     if (!bricks.includes(1)) build();
   }
   function text(s, y, size) { x.font = `bold ${size}px system-ui,sans-serif`; x.fillText(s, W / 2, y); }
@@ -172,6 +172,19 @@ Gmlet.bricks(document.getElementById(&#x27;gmlet&#x27;));
       <pre><code id="bored">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/bored.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;Gmlet.bored({ games: [&#x27;bricks&#x27;] });&lt;/script&gt;</code></pre>
       <div class="code-actions"><button class="btn primary" data-copy="bored">Copy</button></div>
+    </section>
+
+    <section class="code-box">
+      <h2>With a highscore list</h2>
+      <p class="tab-info">A highscore list for your own website: a bar below Brick Bash links to it, and it appears at the end of every game. Players roll a name with the dice instead of typing one. Put <code>highscore.php</code> on your web space (PHP, no database needed); without <code>url</code> the list only exists in each player's browser.</p>
+      <pre><code id="highscore">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/games/bricks/bricks.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/highscore.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;Gmlet.highscore(&#x27;bricks&#x27;, document.getElementById(&#x27;gmlet&#x27;), { url: &#x27;/highscore.php&#x27; });&lt;/script&gt;</code></pre>
+      <div class="code-actions">
+        <button class="btn primary" data-copy="highscore">Copy</button>
+        <a class="btn" href="../../extras/highscore.php" download>⬇ highscore.php</a>
+      </div>
     </section>
 
     <section class="code-box">

@@ -5,15 +5,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Paddle Duel: free embeddable JavaScript mini game | Gmlets</title>
-  <meta name="description" content="Your paddle against the computer. The further out you hit the ball, the steeper it flies. First to 7 points wins. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 93 lines, MIT licensed.">
+  <meta name="description" content="Your paddle against the computer. The further out you hit the ball, the steeper it flies. First to 7 points wins. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 94 lines, MIT licensed.">
   <link rel="canonical" href="https://monsterminister.github.io/gmlets/games/paddle/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gmlets">
   <meta property="og:title" content="Paddle Duel: embeddable mini game">
-  <meta property="og:description" content="Your paddle against the computer. The further out you hit the ball, the steeper it flies. First to 7 points wins. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 93 lines, MIT licensed.">
+  <meta property="og:description" content="Your paddle against the computer. The further out you hit the ball, the steeper it flies. First to 7 points wins. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 94 lines, MIT licensed.">
   <meta property="og:url" content="https://monsterminister.github.io/gmlets/games/paddle/">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="../../assets/app.css?v=16">
+  <link rel="stylesheet" href="../../assets/app.css?v=18">
   <script>document.documentElement.dataset.theme = localStorage.gmletsTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Paddle Duel (Gmlet)", "description": "Your paddle against the computer. The further out you hit the ball, the steeper it flies. First to 7 points wins.", "url": "https://monsterminister.github.io/gmlets/games/paddle/", "codeRepository": "https://github.com/monsterminister/gmlets", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "JavaScript", "author": {"@type": "Person", "name": "Martin Schenk", "url": "https://monsterminister.github.io/"}}</script>
 </head>
@@ -40,10 +40,10 @@
     </div>
 
     <div class="stage"><div id="game" class="page-game"></div></div>
-    <p class="facts"><b>93</b> lines · <b>2.2 kB</b> gzipped · Mouse · Touch · Keyboard · Rounds · no dependencies · MIT license</p>
+    <p class="facts"><b>94</b> lines · <b>2.2 kB</b> gzipped · Mouse · Touch · Keyboard · Rounds · no dependencies · MIT license</p>
 
     <section class="code-box">
-      <h2>Copy the whole game (93 lines)</h2>
+      <h2>Copy the whole game (94 lines)</h2>
       <p class="tab-info">Everything in one block, no external requests. Paste it into your HTML page.</p>
       <pre><code id="inline">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
@@ -55,7 +55,7 @@ Gmlet.paddle = function (el, o = {}) {
     ? [&#x27;Paddle Duel&#x27;, &#x27;Pause&#x27;, &#x27;Gewonnen!&#x27;, &#x27;Verloren&#x27;, `Maus, Finger oder ↑ ↓ · Wer zuerst ${WIN} hat`, &#x27;Tippen oder Leertaste zum Spielen&#x27;]
     : [&#x27;Paddle Duel&#x27;, &#x27;Paused&#x27;, &#x27;You win!&#x27;, &#x27;You lose&#x27;, `Mouse, finger or ↑ ↓ · First to ${WIN}`, &#x27;Tap or press space to play&#x27;];
   const c = document.createElement(&#x27;canvas&#x27;), x = c.getContext(&#x27;2d&#x27;);
-  let k, ox, oy, fg, bg, ac, raf = 0, last = 0, state = &#x27;ready&#x27;, me, cpu, py, cy, b, up = 0, down = 0;
+  let k, ox, oy, fg, bg, ac, raf = 0, last = 0, state = &#x27;ready&#x27;, time, me, cpu, py, cy, b, up = 0, down = 0;
   if (getComputedStyle(el).position == &#x27;static&#x27;) el.style.position = &#x27;relative&#x27;;
   if (!el.clientHeight) el.style.aspectRatio = W + &#x27;/&#x27; + H;
   c.style.cssText = &#x27;position:absolute;inset:0;width:100%;height:100%;touch-action:none&#x27;;
@@ -70,13 +70,14 @@ Gmlet.paddle = function (el, o = {}) {
     fg = css(&#x27;--gm-fg&#x27;) || &#x27;#222&#x27;; bg = css(&#x27;--gm-bg&#x27;) || &#x27;#fff&#x27;; ac = css(&#x27;--gm-accent&#x27;) || &#x27;#e4572e&#x27;;
     draw();
   }
-  function reset() { me = cpu = 0; py = cy = H / 2; serve(1); }
+  function reset() { me = cpu = time = 0; py = cy = H / 2; serve(1); }
   function serve(d) { const a = Math.random() - .5; b = { x: W / 2, y: H / 2, vx: Math.cos(a) * 100 * d, vy: Math.sin(a) * 100 }; }
   function bounce(p, d) { // the angle depends on where the ball hits the paddle
     const s = Math.min(Math.hypot(b.vx, b.vy) * 1.07, 280), a = (b.y - p) / (P / 2);
     b.vx = Math.cos(a) * s * d; b.vy = Math.sin(a) * s;
   }
   function update(dt) {
+    time += dt;
     py = clamp(py + (down - up) * 170 * dt, P / 2, H - P / 2);
     const target = b.vx &gt; 0 ? b.y : H / 2; // the CPU follows the ball, but with limited speed
     cy = clamp(cy + clamp((target - cy) * 5, -80, 80) * dt, P / 2, H - P / 2);
@@ -87,7 +88,7 @@ Gmlet.paddle = function (el, o = {}) {
     if (b.vx &gt; 0 &amp;&amp; px &lt;= W - 12 &amp;&amp; b.x &gt; W - 12 &amp;&amp; Math.abs(b.y - cy) &lt; P / 2 + 2) { b.x = W - 12; bounce(cy, -1); }
     if (b.x &lt; -4) { cpu++; serve(-1); }
     if (b.x &gt; W + 4) { me++; serve(1); }
-    if (me == WIN || cpu == WIN) state = &#x27;over&#x27;;
+    if (me == WIN || cpu == WIN) { state = &#x27;over&#x27;; o.onEnd &amp;&amp; o.onEnd(me == WIN ? Math.round(time * 1000) : 0); } // fastest win in ms, 0 = lost
   }
   function text(s, y, size) { x.font = `bold ${size}px system-ui,sans-serif`; x.fillText(s, W / 2, y); }
   function draw() {
@@ -164,6 +165,19 @@ Gmlet.paddle(document.getElementById(&#x27;gmlet&#x27;));
       <pre><code id="bored">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/bored.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;Gmlet.bored({ games: [&#x27;paddle&#x27;] });&lt;/script&gt;</code></pre>
       <div class="code-actions"><button class="btn primary" data-copy="bored">Copy</button></div>
+    </section>
+
+    <section class="code-box">
+      <h2>With a highscore list</h2>
+      <p class="tab-info">A highscore list for your own website: a bar below Paddle Duel links to it, and it appears at the end of every game. Players roll a name with the dice instead of typing one. Put <code>highscore.php</code> on your web space (PHP, no database needed); without <code>url</code> the list only exists in each player's browser.</p>
+      <pre><code id="highscore">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/games/paddle/paddle.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/highscore.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;Gmlet.highscore(&#x27;paddle&#x27;, document.getElementById(&#x27;gmlet&#x27;), { url: &#x27;/highscore.php&#x27; });&lt;/script&gt;</code></pre>
+      <div class="code-actions">
+        <button class="btn primary" data-copy="highscore">Copy</button>
+        <a class="btn" href="../../extras/highscore.php" download>⬇ highscore.php</a>
+      </div>
     </section>
 
     <section class="code-box">
