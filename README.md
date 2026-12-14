@@ -56,6 +56,7 @@ Gmlet.bored({
   remind: 300,             // seconds of playing between reminders
   games: ['snake', 'cubehop'], // pick from these; default: all games
   mood: 'wait',            // reminder texts: 'work' (default, "back to work") or 'wait' (support page, hotline queue)
+  credit: false,           // removes the small "Gmlets" link in the overlay
   lang: 'de'               // default: <html lang>, otherwise English
 });
 ```
@@ -81,6 +82,7 @@ An optional extension that works with every game: a bar below the game links to 
 - **Ranking:** the highest score wins. In Quick Tap it is the shortest reaction time, in Paddle Duel the fastest win.
 - **Deleting entries:** set `ADMIN_KEY` in `highscore.php` and open `highscore.php?admin`.
 - **Privacy:** only the rolled name and the score are stored, no IP address, no time and no player id. The player's browser remembers the rolled name. (Your web server may still keep its usual log files.)
+- **Link:** a small "Gmlets" link above the list leads to this project. `credit: false` removes it.
 - **Cheating:** scores come from the browser and can be faked. The script only rejects implausible ones, so don't use the list for competitions with prizes.
 
 ## The playground

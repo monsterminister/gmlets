@@ -3,6 +3,7 @@ window.Gmlet = window.Gmlet || {};
 Gmlet.bored = (base => function (o = {}) {
   // After `after` seconds on the page (only while the tab is visible) a floating button appears.
   // It opens a random Gmlet; every `remind` seconds of playing, a reminder asks to stop, a little more insistently each time.
+  // A small link to the Gmlets website is shown in the overlay; credit: false removes it.
   const after = o.after ?? 180, remind = o.remind ?? 300, root = o.root || document.body, fixed = !o.root;
   base = o.base || base || 'https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/';
   const de = /^de/.test(o.lang || document.documentElement.lang);
@@ -35,13 +36,14 @@ Gmlet.bored = (base => function (o = {}) {
 .gmb-back{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.5)}
 .gmb-panel{width:min(92%,640px);background:var(--gm-bg,#fff);color:var(--gm-fg,#222);border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .gmb-bar{display:flex;justify-content:space-between;padding:4px}
-.gmb-bar button,.gmb-nag button{all:unset;cursor:pointer;padding:6px 10px;border-radius:8px}.gmb-bar button+button{margin-left:auto}.gmb-bar button:hover{background:rgba(127,127,127,.15)}
+.gmb-bar button,.gmb-nag button{all:unset;cursor:pointer;padding:6px 10px;border-radius:8px}.gmb-bar button+button,.gmb-bar a{margin-left:auto}.gmb-bar a{padding:6px 10px;color:inherit;font-size:12px;font-weight:400;opacity:.75}.gmb-bar button:hover{background:rgba(127,127,127,.15)}
 .gmb-game{position:relative;aspect-ratio:5/3}
 .gmb-nag{position:absolute;inset:0;z-index:1;display:grid;place-content:center;gap:12px;padding:16px;text-align:center;background:var(--gm-bg,#fff)}
 .gmb-back [hidden]{display:none!important}.gmb-nag p{margin:0;font-size:16px}.gmb-nag div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .gmb-nag button{border:2px solid var(--gm-accent,#e4572e)}.gmb-nag button:first-child{background:var(--gm-accent,#e4572e);color:#fff}
 @keyframes gmb-in{from{transform:translateY(120px)}}@keyframes gmb-float{50%{transform:translateY(-6px) rotate(-2deg)}}
 </style>`);
+  const credit = o.credit === false ? '' : '<a href="https://monsterminister.github.io/gmlets/" target="_blank" rel="nofollow noopener">Gmlets</a>';
   const make = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; if (!fixed) d.style.position = 'absolute'; return d; };
   let btn, back, game, gel, games, last, idle = 0, play = 0, next = remind, level = 0, gone = false;
 
@@ -54,7 +56,7 @@ Gmlet.bored = (base => function (o = {}) {
   async function open() {
     if (btn) { btn.remove(); btn = null; }
     if (back) return;
-    back = make('gmb-back', `<div class="gmb-panel"><div class="gmb-bar"><button>${T.next}</button><button aria-label="${T.close}">✕</button></div>
+    back = make('gmb-back', `<div class="gmb-panel"><div class="gmb-bar"><button>${T.next}</button>${credit}<button aria-label="${T.close}">✕</button></div>
       <div class="gmb-game"><div class="gmb-nag" hidden><p></p><div><button></button><button></button></div></div></div></div>`);
     back.onclick = e => e.target == back && close();
     back.onkeydown = e => e.key == 'Escape' && close();
@@ -75,7 +77,7 @@ Gmlet.bored = (base => function (o = {}) {
     if (!back || !Gmlet[id]) return;
     if (game) { game.destroy(); gel.remove(); }
     gel = document.createElement('div'); gel.style.cssText = 'position:absolute;inset:0'; box.append(gel);
-    const opts = { lang: de ? 'de' : 'en', url: o.highscore }; // o.highscore: address of highscore.php, needs extras/highscore.js
+    const opts = { lang: de ? 'de' : 'en', url: o.highscore, credit: false }; // o.highscore: address of highscore.php, needs extras/highscore.js
     game = o.highscore && Gmlet.highscore ? Gmlet.highscore(id, gel, opts) : Gmlet[id](gel, opts);
     gel.focus({ preventScroll: true });
   }

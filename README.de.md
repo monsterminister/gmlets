@@ -60,6 +60,7 @@ Gmlet.bored({
   remind: 300,             // Sekunden Spielzeit zwischen den Erinnerungen
   games: ['snake', 'cubehop'], // aus diesen auswählen; Standard: alle Spiele
   mood: 'wait',            // Erinnerungstexte: 'work' (Standard, „zurück an die Arbeit“) oder 'wait' (Supportseite, Warteschleife)
+  credit: false,           // entfernt den kleinen Link „Gmlets“ im Overlay
   lang: 'de'               // Standard: <html lang>, sonst Englisch
 });
 ```
@@ -85,6 +86,7 @@ Eine optionale Erweiterung für alle Spiele: Eine Leiste unter dem Spiel führt 
 - **Wertung:** Die höchste Punktezahl gewinnt. Bei Quick Tap zählt die kürzeste Reaktionszeit, bei Paddle Duel der schnellste Sieg.
 - **Einträge löschen:** `ADMIN_KEY` in `highscore.php` setzen und `highscore.php?admin` öffnen.
 - **Datenschutz:** Gespeichert werden nur der gewürfelte Name und die Punkte, keine IP-Adresse, kein Zeitpunkt und keine Kennung des Spielers. Den gewürfelten Namen merkt sich der Browser des Spielers. (Die üblichen Logdateien deines Webservers sind davon unabhängig.)
+- **Link:** Über der Liste steht ein kleiner Link „Gmlets“ zu diesem Projekt. Mit `credit: false` verschwindet er.
 - **Schummeln:** Die Punkte kommen aus dem Browser und lassen sich fälschen. Das Script weist nur unplausible Werte ab, für Gewinnspiele ist die Liste also nicht geeignet.
 
 ## Die Spielwiese
