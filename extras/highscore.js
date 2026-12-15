@@ -1,9 +1,10 @@
-/*! Gmlet "Highscore" extension · MIT License · https://github.com/monsterminister/gmlets */
+/*! Gmlet "Highscore" extension v1.6.1 · MIT License · https://github.com/monsterminister/gmlets */
 window.Gmlet = window.Gmlet || {};
 Gmlet.highscore = function (id, el, o = {}) {
   // Starts the game `id` in `el`, with a highscore bar below it and the list at the end of every game.
   // o.url: address of highscore.php on your own site. Without it, the list only exists in this browser.
-  // A small link to the Gmlets website is shown above the list; credit: false removes it.
+  // A small link to the Gmlets website (with the version) is shown above the list; credit: false removes it.
+  const VERSION = '1.6.1';
   const de = /^de/.test(o.lang || document.documentElement.lang), TOP = 10;
   const T = de ? { title: 'Highscore', save: 'Eintragen', again: 'Nochmal', back: 'Zurück zum Spiel', roll: 'Anderen Namen würfeln', close: 'Schließen',
     you: 'Dein Ergebnis: ', dup: 'mit diesem Namen schon ', empty: 'Noch keine Einträge', local: 'Nur in diesem Browser', load: 'Wird geladen …', err: 'Highscore gerade nicht erreichbar', lost: 'Nur Siege kommen in die Liste' }
@@ -64,7 +65,7 @@ Gmlet.highscore = function (id, el, o = {}) {
 .gmh-bar span{white-space:nowrap}.gmh-bar span+span{overflow:hidden;text-overflow:ellipsis;font-weight:400;line-height:1.4;opacity:.75}
 .gmh-panel{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;gap:6px;padding:8px 12px;outline:0}
 .gmh-panel[hidden]{display:none}.gmh-head{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}
-.gmh-head a{margin-left:auto;padding:2px 10px;color:inherit;font-size:12px;font-weight:400;opacity:.75}
+.gmh-head a{margin-left:auto;padding:2px 10px;color:inherit;font-size:12px;font-weight:400;opacity:.75}.gmh-head small{display:inline-block;font-size:10px;opacity:.6}
 .gmh-panel ol{flex:1;min-height:0;overflow:auto;margin:0;padding:0;list-style:none}
 .gmh-panel li{display:flex;gap:8px;padding:2px 6px;border-radius:6px}.gmh-panel li b{width:1.6em;text-align:right}.gmh-panel li span{flex:1;min-width:0}.gmh-panel li em{font-style:normal}
 .gmh-panel li.me{box-shadow:inset 0 0 0 2px var(--gm-accent,#e4572e);font-weight:700;padding:4px 6px}
@@ -93,7 +94,7 @@ Gmlet.highscore = function (id, el, o = {}) {
     const head = make('div', 'gmh-head', '🏆 ' + T.title), ol = make('ol', ''), foot = make('div', 'gmh-foot');
     const x = make('button', '', '✕', close); x.setAttribute('aria-label', T.close);
     if (o.credit !== false) {
-      const a = make('a', '', 'Gmlets'); a.href = 'https://monsterminister.github.io/gmlets/'; a.target = '_blank'; a.rel = 'nofollow noopener'; head.append(a);
+      const a = make('a', '', 'Gmlets '); a.append(make('small', '', VERSION)); a.href = 'https://monsterminister.github.io/gmlets/'; a.target = '_blank'; a.rel = 'nofollow noopener'; head.append(a);
     }
     head.append(x);
     rows.forEach((e, i) => {
