@@ -45,7 +45,7 @@ Gmlet.bored = (base => function (o = {}) {
 </style>`);
   const credit = o.credit === false ? '' : '<a href="https://monsterminister.github.io/gmlets/" target="_blank" rel="nofollow noopener">Gmlets</a>';
   const make = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; if (!fixed) d.style.position = 'absolute'; return d; };
-  let btn, back, game, gel, games, last, idle = 0, play = 0, next = remind, level = 0, gone = false;
+  let btn, back, game, gel, games, last, seen = [], idle = 0, play = 0, next = remind, level = 0, gone = false;
 
   function show() {
     btn = make('gmb-btn', `<button>🥱 ${T.btn}</button><button aria-label="${T.close}">✕</button>`);
@@ -69,8 +69,10 @@ Gmlet.bored = (base => function (o = {}) {
     pick();
   }
   async function pick() {
-    const box = back.querySelector('.gmb-game'), pool = games.filter(g => g != last);
-    const id = last = pool[Math.random() * pool.length | 0] || games[0];
+    const box = back.querySelector('.gmb-game');
+    let pool = games.filter(g => !seen.includes(g)); // every game once before any comes back
+    if (!pool.length) { seen = []; pool = games.filter(g => g != last); }
+    const id = last = pool[Math.random() * pool.length | 0] || games[0]; seen.push(id);
     if (!Gmlet[id]) await new Promise((ok, fail) => { // load the game from base, e.g. jsDelivr
       const s = document.createElement('script'); s.src = `${base}games/${id}/${id}.js`; s.onload = ok; s.onerror = fail; document.head.append(s);
     }).catch(() => {});

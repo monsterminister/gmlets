@@ -3,10 +3,10 @@ window.Gmlet = window.Gmlet || {};
 Gmlet.blockrush = function (el, o = {}) {
   const W = 200, H = 120, HOR = 25, F = 70, CH = 1.6; // board, horizon, focal length, camera height
   const T = /^de/.test(o.lang || document.documentElement.lang) // texts: German or English
-    ? ['Pause', 'Crash!', 'Rekord', '← → oder links/rechts tippen']
-    : ['Paused', 'Crash!', 'Best', '← → or tap left/right'];
+    ? ['Pause', 'Crash!', 'Rekord', '← →, links/rechts tippen oder wischen']
+    : ['Paused', 'Crash!', 'Best', '← →, tap left/right or swipe'];
   const c = document.createElement('canvas'), x = c.getContext('2d');
-  let k, ox, oy, fg, bg, ac, raf = 0, last = 0, state = 'ready', overAt = 0, lane, px, blocks, speed, dist, next;
+  let sx = null, from = 0, swiped = false, k, ox, oy, fg, bg, ac, raf = 0, last = 0, state = 'ready', overAt = 0, lane, px, blocks, speed, dist, next;
   let best = +localStorage.gmletBlockrush || 0;
   if (getComputedStyle(el).position == 'static') el.style.position = 'relative';
   if (!el.clientHeight) el.style.aspectRatio = W + '/' + H;
@@ -93,7 +93,15 @@ Gmlet.blockrush = function (el, o = {}) {
     if (d) { e.preventDefault(); move(d); }
     else if (e.key == ' ' || e.key == 'Enter') { e.preventDefault(); state == 'play' ? pause() : move(0); }
   }
-  c.onpointerdown = e => { el.focus({ preventScroll: true }); move(e.offsetX < el.clientWidth / 2 ? -1 : 1); };
+  c.onpointerdown = e => { // tap: left or right half; a swipe then overrides it with its own direction
+    el.focus({ preventScroll: true }); const r = c.getBoundingClientRect();
+    sx = e.clientX; from = lane; swiped = false; move(e.clientX < r.left + r.width / 2 ? -1 : 1);
+  };
+  c.onpointermove = e => {
+    if (sx == null || swiped || state != 'play' || Math.abs(e.clientX - sx) < 20) return;
+    swiped = true; lane = Math.max(-1, Math.min(1, from + Math.sign(e.clientX - sx)));
+  };
+  c.onpointerup = c.onpointercancel = () => { sx = null; };
   el.addEventListener('keydown', onKey); el.addEventListener('blur', pause);
   reset(); fit();
   const ro = new ResizeObserver(fit); ro.observe(el);

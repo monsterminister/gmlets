@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Block Rush: free embeddable JavaScript mini game | Gmlets</title>
-  <meta name="description" content="Pseudo-3D: rows of blocks race towards you in three lanes. Switch lanes to dodge them, the speed keeps increasing. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 105 lines, MIT licensed.">
+  <meta name="description" content="Pseudo-3D: rows of blocks race towards you in three lanes. Switch lanes to dodge them, the speed keeps increasing. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 113 lines, MIT licensed.">
   <link rel="canonical" href="https://monsterminister.github.io/gmlets/games/blockrush/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gmlets">
   <meta property="og:title" content="Block Rush: embeddable mini game">
-  <meta property="og:description" content="Pseudo-3D: rows of blocks race towards you in three lanes. Switch lanes to dodge them, the speed keeps increasing. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 105 lines, MIT licensed.">
+  <meta property="og:description" content="Pseudo-3D: rows of blocks race towards you in three lanes. Switch lanes to dodge them, the speed keeps increasing. Embed it with one line of code: no dependencies, no build step. Medium Snippet, 113 lines, MIT licensed.">
   <meta property="og:url" content="https://monsterminister.github.io/gmlets/games/blockrush/">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="../../assets/app.css?v=19">
@@ -34,16 +34,16 @@
       <div>
         <h1>Block Rush</h1>
         <p>Pseudo-3D: rows of blocks race towards you in three lanes. Switch lanes to dodge them, the speed keeps increasing.</p>
-        <p class="controls"><span>Controls:</span> ← → or A D, tap the left or right half on phones. Space pauses.</p>
+        <p class="controls"><span>Controls:</span> ← → or A D, on phones tap the left or right half or swipe. Space pauses.</p>
       </div>
       <span class="badge snippet-m">Medium Snippet</span>
     </div>
 
     <div class="stage"><div id="game" class="page-game"></div></div>
-    <p class="facts"><b>105</b> lines · <b>2.5 kB</b> gzipped · Pseudo-3D · Keyboard · Touch · Endless · no dependencies · MIT license</p>
+    <p class="facts"><b>113</b> lines · <b>2.7 kB</b> gzipped · Pseudo-3D · Keyboard · Touch · Endless · no dependencies · MIT license</p>
 
     <section class="code-box">
-      <h2>Copy the whole game (105 lines)</h2>
+      <h2>Copy the whole game (113 lines)</h2>
       <p class="tab-info">Everything in one block, no external requests. Paste it into your HTML page.</p>
       <pre><code id="inline">&lt;div id=&quot;gmlet&quot; style=&quot;width:400px;height:300px&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
@@ -52,10 +52,10 @@ window.Gmlet = window.Gmlet || {};
 Gmlet.blockrush = function (el, o = {}) {
   const W = 200, H = 120, HOR = 25, F = 70, CH = 1.6; // board, horizon, focal length, camera height
   const T = /^de/.test(o.lang || document.documentElement.lang) // texts: German or English
-    ? [&#x27;Pause&#x27;, &#x27;Crash!&#x27;, &#x27;Rekord&#x27;, &#x27;← → oder links/rechts tippen&#x27;]
-    : [&#x27;Paused&#x27;, &#x27;Crash!&#x27;, &#x27;Best&#x27;, &#x27;← → or tap left/right&#x27;];
+    ? [&#x27;Pause&#x27;, &#x27;Crash!&#x27;, &#x27;Rekord&#x27;, &#x27;← →, links/rechts tippen oder wischen&#x27;]
+    : [&#x27;Paused&#x27;, &#x27;Crash!&#x27;, &#x27;Best&#x27;, &#x27;← →, tap left/right or swipe&#x27;];
   const c = document.createElement(&#x27;canvas&#x27;), x = c.getContext(&#x27;2d&#x27;);
-  let k, ox, oy, fg, bg, ac, raf = 0, last = 0, state = &#x27;ready&#x27;, overAt = 0, lane, px, blocks, speed, dist, next;
+  let sx = null, from = 0, swiped = false, k, ox, oy, fg, bg, ac, raf = 0, last = 0, state = &#x27;ready&#x27;, overAt = 0, lane, px, blocks, speed, dist, next;
   let best = +localStorage.gmletBlockrush || 0;
   if (getComputedStyle(el).position == &#x27;static&#x27;) el.style.position = &#x27;relative&#x27;;
   if (!el.clientHeight) el.style.aspectRatio = W + &#x27;/&#x27; + H;
@@ -142,7 +142,15 @@ Gmlet.blockrush = function (el, o = {}) {
     if (d) { e.preventDefault(); move(d); }
     else if (e.key == &#x27; &#x27; || e.key == &#x27;Enter&#x27;) { e.preventDefault(); state == &#x27;play&#x27; ? pause() : move(0); }
   }
-  c.onpointerdown = e =&gt; { el.focus({ preventScroll: true }); move(e.offsetX &lt; el.clientWidth / 2 ? -1 : 1); };
+  c.onpointerdown = e =&gt; { // tap: left or right half; a swipe then overrides it with its own direction
+    el.focus({ preventScroll: true }); const r = c.getBoundingClientRect();
+    sx = e.clientX; from = lane; swiped = false; move(e.clientX &lt; r.left + r.width / 2 ? -1 : 1);
+  };
+  c.onpointermove = e =&gt; {
+    if (sx == null || swiped || state != &#x27;play&#x27; || Math.abs(e.clientX - sx) &lt; 20) return;
+    swiped = true; lane = Math.max(-1, Math.min(1, from + Math.sign(e.clientX - sx)));
+  };
+  c.onpointerup = c.onpointercancel = () =&gt; { sx = null; };
   el.addEventListener(&#x27;keydown&#x27;, onKey); el.addEventListener(&#x27;blur&#x27;, pause);
   reset(); fit();
   const ro = new ResizeObserver(fit); ro.observe(el);
