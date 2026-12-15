@@ -138,14 +138,14 @@ def page(g):
 
     <section class="code-box">
       <h2>"I'm bored" button</h2>
-      <p class="tab-info">For waits without a loading bar, like a support page while visitors are stuck in the hotline queue: after 3 minutes on your page a floating "I'm bored" button appears and opens {esc(name)}. After 5 minutes of playing, and every 5 minutes after that, a reminder suggests getting back to work. Leave out <code>games</code> for a random game from the whole collection, and add <code>mood: 'wait'</code> for reminders written for people on hold instead of people at work.</p>
+      <p class="tab-info">For waits without a loading bar, like a support page while visitors are stuck in the hotline queue: after 3 minutes on your page a floating "I'm bored" button appears and opens {esc(name)}. After 5 minutes of playing, and every 5 minutes after that, a reminder suggests getting back to work. Leave out <code>games</code> for a random game from the whole collection, and add <code>mood: 'wait'</code> for reminders written for people on hold instead of people at work. A small "Gmlets" link in the overlay leads to this project; <code>credit: false</code> removes it.</p>
       <pre><code id="bored">{esc(bored_code)}</code></pre>
       <div class="code-actions"><button class="btn primary" data-copy="bored">Copy</button></div>
     </section>
 
     <section class="code-box">
       <h2>With a highscore list</h2>
-      <p class="tab-info">A highscore list for your own website: a bar below {esc(name)} links to it, and it appears at the end of every game. Players roll a name with the dice instead of typing one. Put <code>highscore.php</code> on your web space (PHP, no database needed); without <code>url</code> the list only exists in each player's browser.</p>
+      <p class="tab-info">A highscore list for your own website: a bar below {esc(name)} links to it, and it appears at the end of every game. Players roll a name with the dice instead of typing one. Put <code>highscore.php</code> on your web space (PHP, no database needed); without <code>url</code> the list only exists in each player's browser. A small "Gmlets" link above the list leads to this project; <code>credit: false</code> removes it.</p>
       <pre><code id="highscore">{esc(highscore_code)}</code></pre>
       <div class="code-actions">
         <button class="btn primary" data-copy="highscore">Copy</button>

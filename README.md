@@ -41,7 +41,7 @@ Every snippet can also be pasted straight into the `<script>` block, so you don'
 
 ## "I'm bored" button
 
-For waits without a loading bar: a support page while visitors are stuck in the hotline queue, a booking that takes a while, or plain boredom. After a few minutes on your page (default 3), a floating "I'm bored" button appears. It opens a random Gmlet in an overlay. After 5 minutes of playing, and every 5 minutes after that, a reminder suggests getting back to work, with a choice to keep playing. Only playing time counts, and each reminder is a little more insistent than the last. With `mood: 'wait'` the reminders are written for people waiting, e.g. in a hotline queue, instead of people who should be working.
+For waits without a loading bar: a support page while visitors are stuck in the hotline queue, a booking that takes a while, or plain boredom. After a few minutes on your page (default 3), a floating "I'm bored" button appears. It opens a random Gmlet in an overlay. After 5 minutes of playing, and every 5 minutes after that, a reminder suggests getting back to work, with a choice to keep playing. Only playing time counts, and each reminder is a little more insistent than the last. A small "Gmlets" link in the overlay leads to this project, see `credit` below. With `mood: 'wait'` the reminders are written for people waiting, e.g. in a hotline queue, instead of people who should be working.
 
 ```html
 <script src="https://cdn.jsdelivr.net/gh/monsterminister/gmlets@1/extras/bored.js"></script>
